@@ -17,9 +17,11 @@
        in the evening for want of an earlier nudge.
 
        Friday 12:00 CT, once: it leaves the afternoon to write and review, and
-       nine hours before the sweep that schedules. Deliberately NOT RunAtLoad: a
-       login on Tuesday would alert about a letter that is not due yet. Not an
-       array, because the schedule is one moment a week. -->
+       sits nine hours before the sweep that schedules. RunAtLoad is on for the
+       machine that was off or rebooting at noon: launchd runs a missed calendar
+       event on wake, not at boot. The checker refuses to judge before the
+       deadline, so a Tuesday login says "not due" and exits 0. Not an array,
+       because the schedule is one moment a week. -->
   <key>StartCalendarInterval</key>
   <dict>
     <key>Weekday</key>
@@ -29,6 +31,8 @@
     <key>Minute</key>
     <integer>0</integer>
   </dict>
+  <key>RunAtLoad</key>
+  <true/>
   <key>WorkingDirectory</key>
   <string>/Users/prh/Developer/huffmanwrites</string>
   <key>StandardOutPath</key>

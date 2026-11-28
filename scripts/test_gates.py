@@ -9255,9 +9255,24 @@ class TestDigestDraftWatch(unittest.TestCase):
     def test_a_published_letter_for_the_coming_saturday_passes(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.letter(tmp)
-            rc, out = self.run_watch("2026-12-03T12:00:00-06:00", tmp)
+            rc, out = self.run_watch("2026-12-04T13:00:00-06:00", tmp)
         self.assertEqual(rc, 0, out)
         self.assertIn("2026-12-05", out)
+
+    def test_a_login_before_friday_noon_is_not_due(self):
+        # RunAtLoad makes every login a possible check, and a Tuesday must not
+        # raise a banner about a letter that is not yet wanted.
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, out = self.run_watch("2026-12-02T09:00:00-06:00", tmp)
+        self.assertEqual(rc, 0)
+        self.assertIn("not due", out)
+
+    def test_a_friday_morning_login_before_the_deadline_is_not_due(self):
+        # The 12:00 fire is the deadline; a 07:00 login is early, not late.
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, out = self.run_watch("2026-12-04T07:00:00-06:00", tmp)
+        self.assertEqual(rc, 0)
+        self.assertIn("not due", out)
 
     def test_a_missing_letter_is_a_finding_that_names_the_date(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -9292,8 +9307,10 @@ class TestDigestDraftWatch(unittest.TestCase):
         self.assertEqual(d["Label"], "com.huffmanwrites.digest-draft-watch")
         self.assertEqual(d["StartCalendarInterval"],
                          {"Weekday": 5, "Hour": 12, "Minute": 0})
-        # A login on a Tuesday must not alert about a letter that is not due.
-        self.assertNotIn("RunAtLoad", d)
+        # RunAtLoad covers the machine that was OFF or rebooting at noon: launchd
+        # runs a missed calendar event on wake, not at boot. The checker's own
+        # `is_due` guard is what keeps a Tuesday login silent.
+        self.assertIs(d.get("RunAtLoad"), True)
         self.assertTrue(d["ProgramArguments"][1].endswith("digest-draft-watch-runner.sh"))
 
     def test_the_runner_routes_a_finding_to_the_shared_alert(self):
