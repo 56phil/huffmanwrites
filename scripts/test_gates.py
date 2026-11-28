@@ -7557,6 +7557,15 @@ class TestWeeklyIntegrityJob(unittest.TestCase):
         text = (SCRIPTS / "weekly-integrity-check.sh").read_text(encoding="utf-8")
         self.assertIn("run_corpus_gates run run_soft", text)
 
+    def test_the_sweep_asks_whether_the_next_letter_will_send(self):
+        # 28NOV26: the letter's page released at 05:53 and no inbox got it,
+        # because `--schedule` is a hand step and nothing asked whether it had
+        # been run. The Friday fire is the one with lead time; "no letter yet"
+        # is exit 2 and normal, so only a letter with nothing scheduled fails.
+        text = (SCRIPTS / "weekly-integrity-check.sh").read_text(encoding="utf-8")
+        self.assertIn("digest-campaign.py --check --next", text)
+        self.assertIn('if [ "$rc" -eq 2 ]; then rc=0; fi', text)
+
 
 # --------------------------------------------------------------------------
 class TestHugoVersionPin(unittest.TestCase):
@@ -7975,9 +7984,11 @@ class TestDigestRelease(unittest.TestCase):
         path.write_text(f'---\ntitle: "{title}"\ndate: {when}\ndraft: {str(draft).lower()}\n---\n\nBody.\n')
         return path
 
-    def run_main(self, argv, served=False, verify_rc=0, dispatch_rc=0, mirror_rc=0):
+    def run_main(self, argv, served=False, verify_rc=0, dispatch_rc=0, mirror_rc=0,
+                 campaign_rc=0):
         import unittest.mock as mock
-        calls = {"dispatch": 0, "verify": 0, "mirror": 0, "mirrored": []}
+        calls = {"dispatch": 0, "verify": 0, "mirror": 0, "mirrored": [],
+                 "campaign": 0}
         def fake_served(url, timeout=20):
             return served
         def fake_dispatch(branch="main"):
@@ -7990,8 +8001,12 @@ class TestDigestRelease(unittest.TestCase):
             calls["mirror"] += 1
             calls["mirrored"].append(article)
             return mirror_rc
+        def fake_campaign(day, section=None):
+            calls["campaign"] += 1
+            return campaign_rc
         with mock.patch.multiple(drel, served=fake_served, dispatch=fake_dispatch,
-                                 verify=fake_verify, mirror=fake_mirror):
+                                 verify=fake_verify, mirror=fake_mirror,
+                                 campaign_check=fake_campaign):
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 rc = drel.main(argv + ["--section", str(self.section)])
         return rc, calls, out.getvalue()
@@ -8022,6 +8037,67 @@ class TestDigestRelease(unittest.TestCase):
         self.assertEqual(calls["dispatch"], 1)
         self.assertEqual(calls["verify"], 1)
         self.assertIn("released", out)
+
+    def test_a_released_letter_with_nothing_scheduled_fails_and_names_the_remedy(self):
+        # 28NOV26: the page released at 05:53, the letter was reviewed, and no
+        # campaign had ever been created, so the site got it and no inbox did.
+        # The release is still performed — the page is worth having — but the
+        # run no longer reports success for a letter nothing will send.
+        self.letter()
+        rc, calls, out = self.run_main(["--date", "2026-10-31", "--now", "2026-10-31T05:55:00"],
+                                       campaign_rc=3)
+        self.assertEqual(calls["dispatch"], 1)
+        self.assertEqual(calls["mirror"], 1)
+        self.assertEqual(rc, 1)
+        self.assertIn("NOTHING WILL SEND", out)
+        self.assertIn("digest-campaign.py --schedule", out)
+
+    def test_the_campaign_is_checked_for_the_letter_that_was_released(self):
+        import unittest.mock as mock
+        self.letter()
+        seen = []
+        def fake_campaign(day, section=None):
+            seen.append(day)
+            return 0
+        with mock.patch.object(drel, "campaign_check", fake_campaign), \
+                mock.patch.multiple(drel, served=lambda url, timeout=20: True,
+                                    mirror=lambda article: 0):
+            with contextlib.redirect_stdout(io.StringIO()):
+                drel.main(["--date", "2026-10-31", "--now", "2026-10-31T05:55:00",
+                           "--section", str(self.section)])
+        self.assertEqual([d.isoformat() for d in seen], ["2026-10-31"])
+
+    def test_a_served_page_is_still_checked_for_its_campaign(self):
+        # A page that answers because another push deployed it is exactly the
+        # 28NOV26 state: everything visible was fine and the send was missing.
+        self.letter()
+        rc, calls, out = self.run_main(["--date", "2026-10-31", "--now", "2026-10-31T05:55:00"],
+                                       served=True, campaign_rc=3)
+        self.assertEqual(calls["campaign"], 1)
+        self.assertEqual(rc, 1)
+        self.assertIn("NOTHING WILL SEND", out)
+
+    def test_nothing_to_release_does_not_ask_sendfox(self):
+        # No letter dated today is normal, and a weekly alert about that would
+        # train the banner into noise.
+        rc, calls, _ = self.run_main(["--date", "2026-10-31"])
+        self.assertEqual(rc, 0)
+        self.assertEqual(calls["campaign"], 0)
+
+    def test_a_dry_run_does_not_ask_sendfox(self):
+        # A dry run exercises the release path without touching the network,
+        # and the campaign question is a network call.
+        self.letter()
+        rc, calls, _ = self.run_main(["--date", "2026-10-31", "--now", "2026-10-31T05:55:00",
+                                      "--dry-run"])
+        self.assertEqual(rc, 0)
+        self.assertEqual(calls["campaign"], 0)
+
+    def test_the_campaign_check_reuses_the_one_definition(self):
+        # A second copy of "which campaign is this letter" would drift from the
+        # guard that prints the remedy.
+        source = (SCRIPTS / "digest-release.py").read_text(encoding="utf-8")
+        self.assertIn('"digest-campaign.py"', source)
 
     def test_a_page_that_never_answers_fails_the_run(self):
         self.letter()
@@ -8925,8 +9001,9 @@ class TestDigestCampaign(unittest.TestCase):
     def setUpClass(cls):
         cls.mod = load("digest-campaign")
 
-    def letter(self, directory, stamp="2026-11-14", subject="Stoic Saturday: Fixture"):
-        path = Path(directory) / "stoic-saturday-fixture.md"
+    def letter(self, directory, stamp="2026-11-14", subject="Stoic Saturday: Fixture",
+               name="stoic-saturday-fixture.md"):
+        path = Path(directory) / name
         path.write_text(
             f'---\ntitle: "{subject}"\nsendfox_subject: "{subject}"\n'
             f'date: {stamp}T05:53:00-06:00\n---\n\nbody\n', encoding="utf-8")
@@ -9040,6 +9117,49 @@ class TestDigestCampaign(unittest.TestCase):
         self.assertIn("check-secrets.py", source)
         self.assertIn("SENDFOX_CLIENT_SECRET", source)
         self.assertIn("resolve_homes", source)
+
+    def test_the_next_letter_is_the_soonest_dated_one(self):
+        # The Friday sweep asks about the letter that will send tomorrow, and
+        # asking by fixed date would name a letter that does not exist yet on
+        # every run but one.
+        import datetime as _dt
+        with tempfile.TemporaryDirectory() as tmp:
+            self.letter(tmp, name="stoic-saturday-old.md", stamp="2026-11-07",
+                        subject="Stoic Saturday: Older")
+            self.letter(tmp, name="stoic-saturday-near.md", stamp="2026-11-14",
+                        subject="Stoic Saturday: Near")
+            self.letter(tmp, name="stoic-saturday-far.md", stamp="2026-11-21",
+                        subject="Stoic Saturday: Far")
+            day, path = self.mod.upcoming(Path(tmp), today=_dt.date(2026, 11, 10))
+        self.assertEqual(day, "2026-11-14")
+        self.assertEqual(path.name, "stoic-saturday-near.md")
+
+    def test_letters_already_past_are_not_upcoming(self):
+        import datetime as _dt
+        with tempfile.TemporaryDirectory() as tmp:
+            self.letter(tmp, stamp="2026-11-14")
+            self.assertIsNone(self.mod.upcoming(Path(tmp), today=_dt.date(2026, 11, 15)))
+
+    def test_no_upcoming_letter_is_not_a_failure(self):
+        # On a Monday the coming Saturday's letter has not been written; a
+        # non-zero exit there would alert the weekly job about nothing.
+        with tempfile.TemporaryDirectory() as tmp:
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                code = self.mod.main(["--check", "--next", "--section", tmp])
+        self.assertEqual(code, 2)
+        self.assertIn("nothing to check", out.getvalue())
+
+    def test_next_checks_the_upcoming_letters_campaign(self):
+        import unittest.mock as mock
+        with tempfile.TemporaryDirectory() as tmp:
+            self.letter(tmp, stamp="2099-01-02")
+            out = io.StringIO()
+            with mock.patch.object(self.mod, "campaigns", return_value=[]), \
+                    mock.patch.object(self.mod, "resolve_token", return_value="k"), \
+                    contextlib.redirect_stdout(out):
+                code = self.mod.main(["--check", "--next", "--section", tmp])
+        self.assertEqual(code, 3)
+        self.assertIn("NOTHING WILL SEND", out.getvalue())
 
 
 # --------------------------------------------------------------------------

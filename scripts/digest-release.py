@@ -35,6 +35,7 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import importlib.util
 import os
 import re
 import subprocess
@@ -182,6 +183,20 @@ def in_vault(article: Path) -> bool:
             and (root / "archive" / f"{slug}.md").is_file())
 
 
+def campaign_check(day: dt.date, section: Path = SECTION) -> int:
+    """Exit code of `digest-campaign.py --check` for this day (0 = it will send).
+
+    Loaded, not re-implemented: `digest-campaign.py` owns the one definition of
+    which campaign is this letter, and a second copy of that match would drift
+    from the guard that prints the remedy.
+    """
+    spec = importlib.util.spec_from_file_location(
+        "digest_campaign", REPO / "scripts" / "digest-campaign.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.check(day.isoformat(), section)
+
+
 def main(argv: "list[str] | None" = None) -> int:
     ap = argparse.ArgumentParser(description="Release an embargoed Stoic Saturday page.")
     ap.add_argument("--date", help="CT date to release (YYYY-MM-DD; default today)")
@@ -216,11 +231,28 @@ def main(argv: "list[str] | None" = None) -> int:
               f"the clock ({now.isoformat()}); nothing to release")
         return 0
 
+    # Released is only half the letter. On 28NOV26 the page went live at 05:53
+    # and no inbox got it: `--schedule` is a hand step and nothing ran it. This
+    # job is the only thing awake on the send's own morning, so it asks SendFox
+    # the question `--check` asks, and a letter with nothing scheduled fails the
+    # run instead of being logged as a release.
+    gap = 0 if args.dry_run else campaign_check(day, section)
+
+    def verdict(release_rc: int) -> int:
+        if gap == 0:
+            return release_rc
+        subject = fields.get("sendfox_subject") or fields.get("title") or path.stem
+        print(f"digest-release: {path.name} is published but NOTHING WILL SEND it — "
+              f"no SendFox campaign exists for {subject!r}\n"
+              f"  remedy: python3 scripts/digest-campaign.py --schedule "
+              f"--file {path} --slug {path.stem}")
+        return 1
+
     url = url_for(path)
     if served(url):
         print(f"digest-release: {url} already answers 200; nothing to release")
         mirror(path)
-        return 0
+        return verdict(0)
 
     if args.dry_run:
         print(f"digest-release: would dispatch hugo.yml on {args.branch} for {path.name}, "
@@ -230,16 +262,16 @@ def main(argv: "list[str] | None" = None) -> int:
     code, detail = dispatch(args.branch)
     if code != 0:
         print(f"digest-release: dispatching the deploy failed (exit {code}): {detail}")
-        return 1
+        return verdict(1)
     print(f"digest-release: dispatched hugo.yml on {args.branch}; verifying {url}")
 
     rc = verify(path)
     if rc != 0:
         print(f"digest-release: {url} did not answer with {fields.get('title', path.stem)!r}")
-        return 1
+        return verdict(1)
     print(f"digest-release: released {url}")
     mirror(path)
-    return 0
+    return verdict(0)
 
 
 if __name__ == "__main__":
