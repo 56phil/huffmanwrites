@@ -12,6 +12,15 @@
 
 ---
 
+### Ops — 28NOV26 — The letter published and no inbox received it, again
+
+- **The 28NOV26 Stoic Saturday reached the site at 05:53 and no email was sent, because no campaign existed.** Measured at 06:25: `digest-release` logged `released https://www.huffmanwrites.org/posts/digests/stoic-saturday-the-interval/` and exit 0, `pending/stoic-saturday-the-interval.md` was still in `pending/` (every sent letter is moved to `pending/archive/`, and this one was not there), and `digest-campaign.py --check --date 2026-11-28` exited 3 — the SendFox list's newest campaign was 2026-11-20. The 27NOV26 entry says why the campaign was absent: it was held for review, and the schedule step that follows a review is a hand step that was never run. That is the same shape as 07NOV26, so this is the second occurrence, not a new failure.
+- **Fixed by scheduling the campaign, then by giving the absence an owner in two places.** Campaign `3138591` was created from the pending draft and set to `2026-11-28 12:34:00` UTC (the letter's 06:00 CT was already past when the report came in). The guards, added rather than promised: `digest-release.py` now loads `digest-campaign.py` and runs its `check()` for the letter it releases, failing the run (and so alerting through the runner's `alert-failure.sh`) when nothing will send — the page is still released, because a published page is worth having either way; and `weekly-integrity-check.sh` gained a `digest (next campaign)` phase that runs the new `digest-campaign.py --check --next`, which asks about the soonest letter dated today or later, so the Friday 21:00 fire names a Friday letter while there is still time to schedule it. Measured after the campaign existed: `--check --next` printed `campaign 3138591 is scheduled for 2026-11-28 12:34:00` and exit 0; exit 2 is reserved for the honest "no letter is dated today or later" state, which a Monday fire reaches.
+- **Exit 2 is deliberately not a failure.** On a Monday the coming Saturday's letter has not been written, and a weekly alert about that would train the banner into noise; only exit 3 (a letter exists and nothing will send it) fails the job.
+- **Gates:** `python3 scripts/test_gates.py -k DigestRelease -k DigestCampaign -k WeeklyIntegrity` 45 tests OK; `digest-release.py --date 2026-11-28` re-run live and exit 0; `campaign_check()` against a fixture letter with no campaign returned 3 and printed the remedy. The pending draft was archived once SendFox reported the campaign sent.
+
+---
+
 ### Content — 27NOV26 — Stoic Saturday: The Interval
 
 - **The 28NOV26 letter is drafted and published ahead of its send**, 2,728 words, at `pending/stoic-saturday-the-interval.md` and `content/posts/digests/stoic-saturday-the-interval.md`, dated `2026-11-28T05:53:00-06:00` so `com.huffmanwrites.digest-release` lifts the embargo. **The SendFox campaign has not been created**, so `digest-campaign.py --check --date 2026-11-28` still exits 3: the letter is waiting on Philip's read, and scheduling an unreviewed draft would freeze the body before he can edit it.

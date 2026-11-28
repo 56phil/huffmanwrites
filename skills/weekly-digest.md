@@ -254,7 +254,14 @@ These rules are enforced, and each names its gate.
   campaign had never been created, because the previous day's session treated the send as
   something Philip would do on Saturday morning. Nothing schedules a campaign by itself, and
   no job could see the absence, since every alert in this repo is raised from inside a run.
-  The rule is that a letter is not finished until `--check` exits 0 for its date.
+  **The rule is that a letter is not finished until `--check` exits 0 for its date.**
+  **It happened again on 28NOV26** — the same shape, `--schedule` simply not run — and that
+  is what changed the rule from a sentence into two guards: `digest-release` now runs the
+  same `--check` on the morning it releases the page and fails the run when nothing will
+  send, and `weekly-integrity`'s Friday 21:00 fire runs `--check --next` on the soonest
+  dated letter, which is the one with lead time (a Friday letter with no campaign can still
+  be scheduled; a Saturday one cannot). Neither guard schedules anything for you: they name
+  the letter and the remedy, and `--schedule` stays a hand step on a reviewed letter.
 - **Send:** the `pending/` file is the newsletter body and the page source at once; it goes
   out through the SendFox API, whose `form-action` the site CSP whitelists.
 - **The email body is rendered by `scripts/digest-email.py`, not by hand.** It converts the

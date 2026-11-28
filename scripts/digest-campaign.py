@@ -35,6 +35,7 @@ acquire a second idea of where the SendFox key lives. It is never printed.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import importlib.util
 import json
 import re
@@ -158,6 +159,30 @@ def letter_for(date: str, section: Path = SECTION) -> "Path | None":
     return None
 
 
+def upcoming(section: Path = SECTION,
+             today: "dt.date | None" = None) -> "tuple[str, Path] | None":
+    """The soonest letter dated today or later, with its own day.
+
+    Added 28NOV26 for the Friday sweep. The campaign is scheduled on Friday for
+    the next morning, so the guard has to ask about "the next letter" rather
+    than about a date: on every run but one, a fixed date names a letter that
+    does not exist yet.
+    """
+    start = today or dt.date.today()
+    found: "tuple[dt.date, Path] | None" = None
+    for path in sorted(section.glob("*.md")):
+        if path.name.startswith("_"):
+            continue
+        stamp = (read_frontmatter(path).get("date") or "")[:10]
+        try:
+            day = dt.date.fromisoformat(stamp)
+        except ValueError:
+            continue
+        if day >= start and (found is None or day < found[0]):
+            found = (day, path)
+    return (found[0].isoformat(), found[1]) if found else None
+
+
 def subject_for(path: Path) -> str:
     fields = read_frontmatter(path)
     return (fields.get("sendfox_subject") or fields.get("title") or "").strip()
@@ -277,6 +302,8 @@ def main(argv: "list[str] | None" = None) -> int:
     ap.add_argument("--check", action="store_true",
                     help="report whether a campaign exists for the letter dated --date")
     ap.add_argument("--date", help="YYYY-MM-DD of the letter to check")
+    ap.add_argument("--next", action="store_true",
+                    help="check the soonest letter dated today or later, instead of --date")
     ap.add_argument("--schedule", action="store_true",
                     help="create and schedule the campaign for --file")
     ap.add_argument("--file", help="the draft to send (pending/<name>.md)")
@@ -288,9 +315,16 @@ def main(argv: "list[str] | None" = None) -> int:
     args = ap.parse_args(argv)
 
     if args.check:
-        if not args.date:
-            ap.error("--check needs --date")
         section = Path(args.section) if args.section else SECTION
+        if args.next:
+            found = upcoming(section)
+            if found is None:
+                print(f"digest-campaign: no letter dated today or later in {section}; "
+                      f"nothing to check")
+                return 2
+            return check(found[0], section)
+        if not args.date:
+            ap.error("--check needs --date or --next")
         return check(args.date, section)
     if args.schedule:
         if not args.file:

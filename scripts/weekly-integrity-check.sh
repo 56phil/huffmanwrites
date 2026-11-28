@@ -103,8 +103,33 @@ cd "$REPO" || { "$ALERT" "weekly-integrity" 2 "cannot cd to $REPO"; exit 2; }
 run_corpus_gates run run_soft
 
 
+# The letter's campaign has no job of its own. Until 28NOV26 the only thing that
+# asked "will this send?" was a human running `digest-campaign.py --check`, and
+# on 28NOV26 the letter reached the site at 05:53 and no inbox, because
+# `--schedule` was never run and nothing looked. The Friday 21:00 fire is the
+# one with lead time: the campaign is scheduled on Friday for a 06:00 Saturday
+# send, so a letter that exists with no campaign is still fixable here, and is a
+# lost week anywhere later.
+#
+# Exit 2 is "no letter is dated today or later", which is normal — on a Monday
+# the coming Saturday's letter has not been written — and must not fail the job.
+# Only exit 3 (a letter exists and nothing will send it) is a finding.
+digest_schedule_phase() {
+  local out rc
+  echo "=== digest (next campaign) ($(stamp)) ==="
+  out="$(python3 scripts/digest-campaign.py --check --next 2>&1)"; rc=$?
+  log_output "$out" "$rc" 10
+  if [ "$rc" -eq 2 ]; then rc=0; fi
+  echo "--- digest (next campaign) exit $rc"
+  [ "$rc" -ne 0 ] && rc_total=1
+  return 0
+}
+
+digest_schedule_phase
+
+
 if [ "$rc_total" -ne 0 ]; then
-  "$ALERT" "weekly-integrity" 1 "link, citation, credential, or vault-currency problems; see $LOG"
+  "$ALERT" "weekly-integrity" 1 "link, citation, credential, vault-currency, or newsletter-schedule problems; see $LOG"
   echo "weekly-integrity: PROBLEMS FOUND"
 else
   echo "weekly-integrity: clean"
