@@ -59,6 +59,19 @@ def coming_saturday(now: dt.datetime) -> dt.date:
     return today + dt.timedelta(days=(SATURDAY - today.weekday()) % 7)
 
 
+def is_due(now: dt.datetime) -> bool:
+    """Whether a check at `now` is one the schedule asked for.
+
+    The plist fires Friday 12:00 and also at load, because launchd runs a missed
+    calendar event on wake but not at boot: a machine off or rebooting at noon
+    would otherwise skip the week silently. At load, only a Friday after the
+    deadline is due — a Tuesday login must not raise a banner about a letter
+    that is not yet wanted.
+    """
+    local = now.astimezone(CT) if now.tzinfo else now.replace(tzinfo=CT)
+    return local.weekday() == SATURDAY - 1 and local.time() >= dt.time(12, 0)
+
+
 def pending_draft(day: dt.date, pending: Path) -> "Path | None":
     """A draft in `pending/` stamped to this Saturday, if one is waiting."""
     if not pending.is_dir():
@@ -89,6 +102,10 @@ def main(argv: "list[str] | None" = None) -> int:
     section = Path(args.section) if args.section else SECTION
     pending = Path(args.pending) if args.pending else PENDING
     day = coming_saturday(now)
+
+    if not is_due(now):
+        print(f"digest-draft-watch: not due — Friday 12:00 CT is the deadline for {day}")
+        return 0
 
     published = _campaign_module().letter_for(day.isoformat(), section)
     if published is not None:
