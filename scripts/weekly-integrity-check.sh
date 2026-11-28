@@ -103,21 +103,20 @@ cd "$REPO" || { "$ALERT" "weekly-integrity" 2 "cannot cd to $REPO"; exit 2; }
 run_corpus_gates run run_soft
 
 
-# The letter's campaign has no job of its own. Until 28NOV26 the only thing that
-# asked "will this send?" was a human running `digest-campaign.py --check`, and
-# on 28NOV26 the letter reached the site at 05:53 and no inbox, because
-# `--schedule` was never run and nothing looked. The Friday 21:00 fire is the
-# one with lead time: the campaign is scheduled on Friday for a 06:00 Saturday
-# send, so a letter that exists with no campaign is still fixable here, and is a
-# lost week anywhere later.
+# The letter's campaign has no separate owner, and it does not need one: Philip,
+# 28NOV26 — "if something is good enough to publish, it's good enough to send."
+# 27NOV26's letter was published and held, the hold was never lifted, and no
+# inbox received a letter that had been live since 05:53. So the Friday 21:00
+# fire — the last run with lead time before Saturday's 06:00 send — asks about
+# the soonest dated letter and schedules its campaign if none exists. The command
+# is idempotent: a campaign already scheduled or sent is reported, not duplicated.
 #
 # Exit 2 is "no letter is dated today or later", which is normal — on a Monday
 # the coming Saturday's letter has not been written — and must not fail the job.
-# Only exit 3 (a letter exists and nothing will send it) is a finding.
 digest_schedule_phase() {
   local out rc
   echo "=== digest (next campaign) ($(stamp)) ==="
-  out="$(python3 scripts/digest-campaign.py --check --next 2>&1)"; rc=$?
+  out="$(python3 scripts/digest-campaign.py --schedule --next 2>&1)"; rc=$?
   log_output "$out" "$rc" 10
   if [ "$rc" -eq 2 ]; then rc=0; fi
   echo "--- digest (next campaign) exit $rc"

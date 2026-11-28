@@ -201,6 +201,21 @@ def schedule_moment(date_field: str, hour: int = 6) -> str:
     return local.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
 
 
+def not_before_now(when: str, now: "datetime | None" = None) -> str:
+    """A moment SendFox will accept: the send hour, or two minutes from now.
+
+    Added 28NOV26 with the auto-scheduling policy. A job that fires late — the
+    release job at 05:53 normally, but launchd runs a missed job on wake — would
+    otherwise name a scheduled_at already in the past, and a campaign set to a
+    past minute is a campaign whose send is not the one that was asked for.
+    """
+    target = datetime.strptime(when, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+    clock = now or datetime.now(timezone.utc)
+    if target > clock:
+        return when
+    return (clock + timedelta(minutes=2)).strftime("%Y-%m-%d %H:%M:%S")
+
+
 def render_html(draft: Path, slug: str) -> str:
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp) / "letter.html"
@@ -250,6 +265,7 @@ def schedule(file: Path, slug: str, at: "str | None" = None, dry_run: bool = Fal
         return 3
     fields = read_frontmatter(file)
     when = at or schedule_moment(fields.get("date") or "", hour=6)
+    when = not_before_now(when)
     key = None if dry_run else (token or resolve_token())
     if not dry_run and not key:
         print("digest-campaign: no SendFox key in the keychain or ~/.secrets")
@@ -303,7 +319,7 @@ def main(argv: "list[str] | None" = None) -> int:
                     help="report whether a campaign exists for the letter dated --date")
     ap.add_argument("--date", help="YYYY-MM-DD of the letter to check")
     ap.add_argument("--next", action="store_true",
-                    help="check the soonest letter dated today or later, instead of --date")
+                    help="use the soonest letter dated today or later, instead of --date/--file")
     ap.add_argument("--schedule", action="store_true",
                     help="create and schedule the campaign for --file")
     ap.add_argument("--file", help="the draft to send (pending/<name>.md)")
@@ -327,11 +343,22 @@ def main(argv: "list[str] | None" = None) -> int:
             ap.error("--check needs --date or --next")
         return check(args.date, section)
     if args.schedule:
-        if not args.file:
-            ap.error("--schedule needs --file")
-        if not args.slug:
-            ap.error("--schedule needs --slug")
-        return schedule(Path(args.file), args.slug, args.at, args.dry_run)
+        file = Path(args.file) if args.file else None
+        slug = args.slug
+        if args.next:
+            section = Path(args.section) if args.section else SECTION
+            found = upcoming(section)
+            if found is None:
+                print(f"digest-campaign: no letter dated today or later in {section}; "
+                      f"nothing to schedule")
+                return 2
+            file = file or found[1]
+            slug = slug or found[1].stem
+        if not file:
+            ap.error("--schedule needs --file or --next")
+        if not slug:
+            ap.error("--schedule needs --slug or --next")
+        return schedule(file, slug, args.at, args.dry_run)
     ap.error("choose --check or --schedule")
 
 

@@ -7557,13 +7557,13 @@ class TestWeeklyIntegrityJob(unittest.TestCase):
         text = (SCRIPTS / "weekly-integrity-check.sh").read_text(encoding="utf-8")
         self.assertIn("run_corpus_gates run run_soft", text)
 
-    def test_the_sweep_asks_whether_the_next_letter_will_send(self):
+    def test_the_sweep_schedules_the_next_letter(self):
         # 28NOV26: the letter's page released at 05:53 and no inbox got it,
-        # because `--schedule` is a hand step and nothing asked whether it had
-        # been run. The Friday fire is the one with lead time; "no letter yet"
-        # is exit 2 and normal, so only a letter with nothing scheduled fails.
+        # because the published letter was held and the hold was never lifted.
+        # Philip's rule is that publishing is the approval, so the Friday fire
+        # schedules the campaign rather than reporting its absence.
         text = (SCRIPTS / "weekly-integrity-check.sh").read_text(encoding="utf-8")
-        self.assertIn("digest-campaign.py --check --next", text)
+        self.assertIn("digest-campaign.py --schedule --next", text)
         self.assertIn('if [ "$rc" -eq 2 ]; then rc=0; fi', text)
 
 
@@ -7985,10 +7985,11 @@ class TestDigestRelease(unittest.TestCase):
         return path
 
     def run_main(self, argv, served=False, verify_rc=0, dispatch_rc=0, mirror_rc=0,
-                 campaign_rc=0):
+                 campaign_rc=0, schedule_rc=0):
         import unittest.mock as mock
         calls = {"dispatch": 0, "verify": 0, "mirror": 0, "mirrored": [],
-                 "campaign": 0}
+                 "campaign": 0, "schedule": 0}
+        state = {"scheduled": False}
         def fake_served(url, timeout=20):
             return served
         def fake_dispatch(branch="main"):
@@ -8003,10 +8004,16 @@ class TestDigestRelease(unittest.TestCase):
             return mirror_rc
         def fake_campaign(day, section=None):
             calls["campaign"] += 1
-            return campaign_rc
+            return 0 if state["scheduled"] else campaign_rc
+        def fake_schedule(article):
+            calls["schedule"] += 1
+            if schedule_rc == 0:
+                state["scheduled"] = True
+            return schedule_rc
         with mock.patch.multiple(drel, served=fake_served, dispatch=fake_dispatch,
                                  verify=fake_verify, mirror=fake_mirror,
-                                 campaign_check=fake_campaign):
+                                 campaign_check=fake_campaign,
+                                 campaign_schedule=fake_schedule):
             with contextlib.redirect_stdout(io.StringIO()) as out:
                 rc = drel.main(argv + ["--section", str(self.section)])
         return rc, calls, out.getvalue()
@@ -8038,19 +8045,50 @@ class TestDigestRelease(unittest.TestCase):
         self.assertEqual(calls["verify"], 1)
         self.assertIn("released", out)
 
-    def test_a_released_letter_with_nothing_scheduled_fails_and_names_the_remedy(self):
-        # 28NOV26: the page released at 05:53, the letter was reviewed, and no
-        # campaign had ever been created, so the site got it and no inbox did.
-        # The release is still performed — the page is worth having — but the
-        # run no longer reports success for a letter nothing will send.
+    def test_a_released_letter_with_nothing_scheduled_is_scheduled(self):
+        # 28NOV26: the page released at 05:53, the letter had been published the
+        # day before, and no inbox got it — the campaign had been held and the
+        # hold never lifted. Philip, 28NOV26: "If something is good enough to
+        # publish, it's good enough to send." So the release finishes the send.
         self.letter()
         rc, calls, out = self.run_main(["--date", "2026-10-31", "--now", "2026-10-31T05:55:00"],
                                        campaign_rc=3)
         self.assertEqual(calls["dispatch"], 1)
         self.assertEqual(calls["mirror"], 1)
+        self.assertEqual(calls["schedule"], 1)
+        self.assertEqual(rc, 0)
+        self.assertIn("scheduling it now", out)
+
+    def test_a_campaign_sendfox_refuses_fails_the_run_and_names_the_remedy(self):
+        # The only failure left is that the campaign could not be created; the
+        # page is still released, because a page nobody can open is worse.
+        self.letter()
+        rc, calls, out = self.run_main(["--date", "2026-10-31", "--now", "2026-10-31T05:55:00"],
+                                       campaign_rc=3, schedule_rc=3)
+        self.assertEqual(calls["dispatch"], 1)
         self.assertEqual(rc, 1)
-        self.assertIn("NOTHING WILL SEND", out)
+        self.assertIn("no campaign could be scheduled", out)
         self.assertIn("digest-campaign.py --schedule", out)
+
+    def test_the_scheduled_campaign_is_verified_rather_than_assumed(self):
+        # A create call that returns 0 without a campaign existing is the shape
+        # this repo has shipped before; the run asks the API again.
+        import unittest.mock as mock
+        self.letter()
+        seen = []
+        def fake_campaign(day, section=None):
+            seen.append("check")
+            return 3
+        with mock.patch.object(drel, "campaign_check", fake_campaign), \
+                mock.patch.object(drel, "campaign_schedule", lambda article: 0), \
+                mock.patch.multiple(drel, served=lambda url, timeout=20: True,
+                                    mirror=lambda article: 0):
+            with contextlib.redirect_stdout(io.StringIO()) as out:
+                rc = drel.main(["--date", "2026-10-31", "--now", "2026-10-31T05:55:00",
+                                "--section", str(self.section)])
+        self.assertEqual(seen, ["check", "check"])
+        self.assertEqual(rc, 1)
+        self.assertIn("no campaign could be scheduled", out.getvalue())
 
     def test_the_campaign_is_checked_for_the_letter_that_was_released(self):
         import unittest.mock as mock
@@ -8067,15 +8105,15 @@ class TestDigestRelease(unittest.TestCase):
                            "--section", str(self.section)])
         self.assertEqual([d.isoformat() for d in seen], ["2026-10-31"])
 
-    def test_a_served_page_is_still_checked_for_its_campaign(self):
+    def test_a_served_page_still_finishes_its_campaign(self):
         # A page that answers because another push deployed it is exactly the
         # 28NOV26 state: everything visible was fine and the send was missing.
         self.letter()
         rc, calls, out = self.run_main(["--date", "2026-10-31", "--now", "2026-10-31T05:55:00"],
                                        served=True, campaign_rc=3)
-        self.assertEqual(calls["campaign"], 1)
-        self.assertEqual(rc, 1)
-        self.assertIn("NOTHING WILL SEND", out)
+        self.assertEqual(calls["campaign"], 2)
+        self.assertEqual(calls["schedule"], 1)
+        self.assertEqual(rc, 0)
 
     def test_nothing_to_release_does_not_ask_sendfox(self):
         # No letter dated today is normal, and a weekly alert about that would
@@ -9139,6 +9177,27 @@ class TestDigestCampaign(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             self.letter(tmp, stamp="2026-11-14")
             self.assertIsNone(self.mod.upcoming(Path(tmp), today=_dt.date(2026, 11, 15)))
+
+    def test_a_send_hour_already_past_is_moved_ahead(self):
+        # launchd runs a missed job on wake, so the release can fire after 06:00.
+        # Naming a past moment would ask SendFox for a send it cannot perform.
+        import datetime as _dt
+        now = _dt.datetime(2026, 11, 28, 12, 30, tzinfo=_dt.timezone.utc)
+        self.assertEqual(self.mod.not_before_now("2026-11-28 12:00:00", now),
+                         "2026-11-28 12:32:00")
+        self.assertEqual(self.mod.not_before_now("2026-11-28 12:34:00", now),
+                         "2026-11-28 12:34:00")
+
+    def test_schedule_next_uses_the_upcoming_letter(self):
+        import unittest.mock as mock
+        with tempfile.TemporaryDirectory() as tmp:
+            self.letter(tmp, stamp="2099-01-02")
+            out = io.StringIO()
+            with mock.patch.object(self.mod, "schedule", return_value=0) as sched, \
+                    contextlib.redirect_stdout(out):
+                code = self.mod.main(["--schedule", "--next", "--section", tmp])
+        self.assertEqual(code, 0)
+        self.assertEqual(sched.call_args[0][1], "stoic-saturday-fixture")
 
     def test_no_upcoming_letter_is_not_a_failure(self):
         # On a Monday the coming Saturday's letter has not been written; a

@@ -183,6 +183,15 @@ def in_vault(article: Path) -> bool:
             and (root / "archive" / f"{slug}.md").is_file())
 
 
+def _campaign_module():
+    """`digest-campaign.py` itself, so its one definition of the send is reused."""
+    spec = importlib.util.spec_from_file_location(
+        "digest_campaign", REPO / "scripts" / "digest-campaign.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 def campaign_check(day: dt.date, section: Path = SECTION) -> int:
     """Exit code of `digest-campaign.py --check` for this day (0 = it will send).
 
@@ -190,11 +199,30 @@ def campaign_check(day: dt.date, section: Path = SECTION) -> int:
     which campaign is this letter, and a second copy of that match would drift
     from the guard that prints the remedy.
     """
-    spec = importlib.util.spec_from_file_location(
-        "digest_campaign", REPO / "scripts" / "digest-campaign.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod.check(day.isoformat(), section)
+    return _campaign_module().check(day.isoformat(), section)
+
+
+def campaign_schedule(path: Path) -> int:
+    """Create and schedule the campaign for an already-published letter."""
+    return _campaign_module().schedule(path, path.stem)
+
+
+def campaign_ensure(day: dt.date, section: Path, path: Path) -> int:
+    """0 when a campaign will send this letter, scheduling one first if none will.
+
+    Philip, 28NOV26: "If something is good enough to publish, it's good enough
+    to send." The page being released is the approval, so a missing campaign is
+    a step to finish here rather than a finding to report; the only failure left
+    is that SendFox would not take it.
+    """
+    if campaign_check(day, section) == 0:
+        return 0
+    print(f"digest-release: nothing will send {path.name}; scheduling it now — "
+          f"publishing is the approval")
+    rc = campaign_schedule(path)
+    if rc != 0:
+        return rc
+    return 0 if campaign_check(day, section) == 0 else 1
 
 
 def main(argv: "list[str] | None" = None) -> int:
@@ -231,19 +259,16 @@ def main(argv: "list[str] | None" = None) -> int:
               f"the clock ({now.isoformat()}); nothing to release")
         return 0
 
-    # Released is only half the letter. On 28NOV26 the page went live at 05:53
-    # and no inbox got it: `--schedule` is a hand step and nothing ran it. This
-    # job is the only thing awake on the send's own morning, so it asks SendFox
-    # the question `--check` asks, and a letter with nothing scheduled fails the
-    # run instead of being logged as a release.
-    gap = 0 if args.dry_run else campaign_check(day, section)
+    # Publishing is the approval, so a campaign that is missing is finished here
+    # rather than only reported. The ordering keeps the page work first-class:
+    # the letter is released whether or not SendFox accepts the campaign.
+    send_rc = 0 if args.dry_run else campaign_ensure(day, section, path)
 
     def verdict(release_rc: int) -> int:
-        if gap == 0:
+        if send_rc == 0:
             return release_rc
-        subject = fields.get("sendfox_subject") or fields.get("title") or path.stem
-        print(f"digest-release: {path.name} is published but NOTHING WILL SEND it — "
-              f"no SendFox campaign exists for {subject!r}\n"
+        print(f"digest-release: {path.name} is released but no campaign could be "
+              f"scheduled (exit {send_rc})\n"
               f"  remedy: python3 scripts/digest-campaign.py --schedule "
               f"--file {path} --slug {path.stem}")
         return 1
