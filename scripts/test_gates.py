@@ -9222,6 +9222,91 @@ class TestDigestCampaign(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------
+class TestDigestDraftWatch(unittest.TestCase):
+    """Watch the first step the new send path cannot cover: a letter never written.
+
+    Since 28NOV26 publishing is the approval and a published letter's campaign
+    is created by the Friday 21:00 sweep. What that cannot do is write the
+    letter, and the 28NOV26 edition was published in the evening of its send
+    eve. This job is the Friday-morning nudge, so these assertions are about the
+    rules — which Saturday, what counts as present, what the message names — with
+    the clock and both directories pinned.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.mod = load("digest-draft-watch")
+
+    def letter(self, directory, stamp="2026-12-05", name="stoic-saturday-next.md",
+               published=True):
+        path = Path(directory) / name
+        path.write_text(f'---\ntitle: "Stoic Saturday: Next"\ndate: {stamp}T05:53:00-06:00\n'
+                        f'draft: {str(not published).lower()}\n---\n\nbody\n', encoding="utf-8")
+        return path
+
+    def run_watch(self, now, section, pending=None):
+        argv = ["--now", now, "--section", str(section)]
+        if pending is not None:
+            argv += ["--pending", str(pending)]
+        with contextlib.redirect_stdout(io.StringIO()) as out:
+            rc = self.mod.main(argv)
+        return rc, out.getvalue()
+
+    def test_a_published_letter_for_the_coming_saturday_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.letter(tmp)
+            rc, out = self.run_watch("2026-12-03T12:00:00-06:00", tmp)
+        self.assertEqual(rc, 0, out)
+        self.assertIn("2026-12-05", out)
+
+    def test_a_missing_letter_is_a_finding_that_names_the_date(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, out = self.run_watch("2026-12-04T12:00:00-06:00", tmp)
+        self.assertEqual(rc, 1)
+        self.assertIn("no letter dated 2026-12-05", out)
+        self.assertIn("write and publish", out)
+
+    def test_a_draft_waiting_in_pending_is_named_instead(self):
+        # "Written but not published" and "not written" need different next
+        # steps, and the message is the whole of what a reader sees.
+        with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as drafts:
+            self.letter(drafts, name="stoic-saturday-the-waiting.md")
+            rc, out = self.run_watch("2026-12-04T12:00:00-06:00", tmp, pending=drafts)
+        self.assertEqual(rc, 1)
+        self.assertIn("stoic-saturday-the-waiting.md", out)
+        self.assertIn("pending/", out)
+
+    def test_the_coming_saturday_is_read_in_central_time(self):
+        # 2026-12-05T01:00Z is Friday 19:00 CST, so the coming Saturday is the
+        # 5th; read as UTC it would be Saturday already and the date would move.
+        import datetime as _dt
+        now = _dt.datetime.fromisoformat("2026-12-05T01:00:00+00:00")
+        self.assertEqual(self.mod.coming_saturday(now), _dt.date(2026, 12, 5))
+        friday = _dt.datetime.fromisoformat("2026-12-04T12:00:00-06:00")
+        self.assertEqual(self.mod.coming_saturday(friday), _dt.date(2026, 12, 5))
+
+    def test_the_plist_fires_on_friday_at_noon(self):
+        import plistlib
+        p = SCRIPTS / "com.huffmanwrites.digest-draft-watch.plist"
+        d = plistlib.loads(p.read_bytes())
+        self.assertEqual(d["Label"], "com.huffmanwrites.digest-draft-watch")
+        self.assertEqual(d["StartCalendarInterval"],
+                         {"Weekday": 5, "Hour": 12, "Minute": 0})
+        # A login on a Tuesday must not alert about a letter that is not due.
+        self.assertNotIn("RunAtLoad", d)
+        self.assertTrue(d["ProgramArguments"][1].endswith("digest-draft-watch-runner.sh"))
+
+    def test_the_runner_routes_a_finding_to_the_shared_alert(self):
+        raw = (SCRIPTS / "digest-draft-watch-runner.sh").read_text(encoding="utf-8")
+        text = "\n".join(l for l in raw.splitlines() if not l.lstrip().startswith("#"))
+        self.assertIn("alert-failure.sh", text)
+        self.assertIn('exit "$RC"', text)
+        # A hardcoded home path names a missing file in CI.
+        self.assertIn("BASH_SOURCE", text)
+        self.assertNotIn("/Users/prh", text)
+
+
+# --------------------------------------------------------------------------
 class TestGroundStopPack(unittest.TestCase):
     """The daily pass that keeps the ground-stop source pack current.
 

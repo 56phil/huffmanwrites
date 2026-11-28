@@ -12,6 +12,16 @@
 
 ---
 
+### Ops — 28NOV26 — The letter now has a Friday-morning deadline it can miss loudly
+
+- **The send path covers everything but the first step.** With publishing as the approval, `weekly-integrity` (Friday 21:00) and `digest-release` (Saturday 05:53) schedule any published letter, so the only way left to lose an edition is for it never to be published. Nothing watched that, and the 28NOV26 letter was published in the evening of its send eve — which is exactly the window a Friday-morning check closes.
+- **`com.huffmanwrites.digest-draft-watch` added and installed: Fridays 12:00 CT.** `scripts/digest-draft-watch.py` computes the coming Saturday in Central time, asks `digest-campaign.py`'s own `letter_for()` whether a letter dated that day is published, and exits 1 with the date in the sentence when none is. If a draft is sitting in `pending/` stamped to that Saturday, the message names the file instead — "written but not published" and "not written" need different next steps, and the message is the whole of what a reader sees. `--now`, `--section` and `--pending` are all injectable for the same reason `sitrep-watchdog` takes `--now`: a check whose answer depends on today's date cannot be asserted about.
+- **Friday at noon, once, and deliberately not `RunAtLoad`:** a login on a Tuesday would raise a banner about a letter that is not due. Noon leaves the afternoon to write and review, and sits nine hours before the sweep that schedules.
+- **Verified end to end, not just unit-tested.** Installed with `launchctl bootstrap` and confirmed by `launchctl print`; `check-plists.py` reports 22 schedules OK and identical to what is installed; the runner's real path exited 0 and logged `stoic-saturday-the-interval.md is published for 2026-11-28`; a `DIGEST_DRAFT_WATCH_DRY=1` run with `--now 2026-12-04T12:00:00-06:00` exited 1 and logged `would alert: no letter dated 2026-12-05 is published and none is drafted` without posting a banner.
+- **Gates:** 6 new tests OK — the coming Saturday read in Central time (1 a.m. UTC on the 5th is Friday 19:00 CST, so the date must not slip), published/missing/draft-waiting verdicts, the plist's Friday-12:00 shape with no `RunAtLoad`, and the runner's alert routing with no hardcoded home path.
+
+---
+
 ### Ops — 28NOV26 — Publishing is the approval, so the send has no separate owner
 
 - **Philip, after the 28NOV26 letter went out late: "If something is good enough to publish, it's good enough to send."** The hold that caused the miss was a review step sitting *between* publishing and sending — the letter was committed to `content/posts/digests/` on 27NOV26, held for a read, and the read never happened before 06:00. Rather than move the hold, the hold is retired: publication is the approval, and the campaign is created from the published file.

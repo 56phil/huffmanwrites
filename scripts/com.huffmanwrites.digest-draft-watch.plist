@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.huffmanwrites.digest-draft-watch</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/prh/Developer/huffmanwrites/scripts/digest-draft-watch-runner.sh</string>
+  </array>
+  <!-- Watches for the one newsletter failure the new send path cannot catch: a
+       letter that is never published. Since 28NOV26 publishing is the approval,
+       and a published letter's campaign is created by the Friday 21:00 sweep and,
+       as the backstop, by digest-release at 05:53 on the send morning. What
+       nothing watched was the first step, and the 28NOV26 edition was published
+       in the evening for want of an earlier nudge.
+
+       Friday 12:00 CT, once: it leaves the afternoon to write and review, and
+       nine hours before the sweep that schedules. Deliberately NOT RunAtLoad: a
+       login on Tuesday would alert about a letter that is not due yet. Not an
+       array, because the schedule is one moment a week. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>5</integer>
+    <key>Hour</key>
+    <integer>12</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>WorkingDirectory</key>
+  <string>/Users/prh/Developer/huffmanwrites</string>
+  <key>StandardOutPath</key>
+  <string>/Users/prh/Library/Logs/digest-draft-watch.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/prh/Library/Logs/digest-draft-watch.err.log</string>
+</dict>
+</plist>

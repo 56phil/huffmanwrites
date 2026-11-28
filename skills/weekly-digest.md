@@ -256,6 +256,12 @@ These rules are enforced, and each names its gate.
   SendFox refuses. `--schedule --file <draft> --slug <slug>` remains the hand command, and a
   `scheduled_at` that has already passed is moved two minutes ahead rather than named in the
   past, because launchd runs a missed job on wake.
+  **The letter is due on Friday, not Saturday.** `com.huffmanwrites.digest-draft-watch` fires
+  Friday 12:00 CT and alerts when the coming Saturday has no published letter, naming a
+  `pending/` draft if one is waiting there — so the writing window is Friday morning and
+  early afternoon, and the 21:00 sweep has something to schedule. A letter published after
+  21:00 still sends at 06:00, because `digest-release` schedules it at 05:53, but the body is
+  then frozen at 05:53 rather than at 21:00, which is less room to fix a mistake in it.
   **This exists because the send had no owner.** On 2026-11-07 the page released on time at
   05:53 CT, the letter had been reviewed the evening before, and no email arrived: the
   campaign had never been created. The rule became "a letter is not finished until `--check`
