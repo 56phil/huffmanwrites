@@ -3131,6 +3131,110 @@ No row on this day's index is a ground-stop advisory.
 
 coverage: 96 advisory rows, 3 totals tables, 32 watch items (24 verified, 3 saved this pass)
 
+### 29NOV26
+
+**Collected** 29NOV26 08:00 CT by `scripts/faa-ground-stop-pack.py`. Facts only: every line below was read off the page named, and nothing here is analysis.
+
+**Advisories on the index, 2026-11-29** — 49 rows, fetched 08:00 CT. `https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-29&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true`
+
+| No. | Control | Sent | Title |
+|---|---|---|---|
+| 049 | DCC | 11/29/26 13:56 | VOLCANIC ACTIVITY BULLETIN - FUEGO |
+| 048 | SFO/ZOA | 11/29/26 13:42 | CDM PROPOSED GROUND DELAY PROGRAM |
+| 047 | DCC | 11/29/26 12:58 | ATCSCC ADVZY 047 DCC 11/29/26 ROUTE RQD /FL / NAME: SW_FL_TO_NE_ESCAPE / CONSTRAINED AREA: ZJX / VALID: ETD 291430 TO 291900 |
+| 046 | DCC | 11/29/26 12:55 | VOLCANIC ACTIVITY BULLETIN - SANGAY |
+| 045 | DCC | 11/29/26 12:37 | OPERATIONS PLAN |
+| 044 | DCC | 11/29/26 12:08 | ATCSCC ADVZY 044 DCC 11/29/26 ROUTE RMD / NAME: FLORIDA_TO_MIDWEST_2_MODIFIED / CONSTRAINED AREA: ZJX ZMA / VALID: ETD 291400 TO 291800 |
+| 043 | DCC/ZJX | 11/29/26 11:47 | ZJX CAPPING/TUNNELING_RQD |
+| 042 | DCC | 11/29/26 11:37 | EN ROUTE TCA/HOTLINE ISSUE REQUEST PAGE ACTIVATION |
+| 041 | DCC | 11/29/26 11:10 | ATCSCC ADVZY 041 DCC 11/29/26 ROUTE RQD / NAME: DC_METRO_SOUTH_CAPS / CONSTRAINED AREA: ZDC / VALID: ETD 291200 TO 291700 |
+| 040 | DCC | 11/29/26 10:54 | ATCSCC ADVZY 040 DCC 11/29/26 ROUTE RQD /FL / NAME: MIDWEST_TO_FLORIDA_PARTIAL / CONSTRAINED AREA: ZJX/ZMA / VALID: ETD 291200 TO 291700 |
+| 039 | DCC | 11/29/26 10:50 | ATCSCC ADVZY 039 DCC 11/29/26 ROUTE RQD / NAME: PHLYER_SOUTH_PARTIAL / CONSTRAINED AREA: ZDC/ZNY / VALID: ETD 291200 TO 291700 |
+| 038 | DCC | 11/29/26 10:50 | ATCSCC ADVZY 038 DCC 11/29/26 ROUTE RQD / NAME: SERMN_SOUTH_2 / CONSTRAINED AREA: ZDC/ZNY / VALID: ETD 291200 TO 291700 |
+| 037 | DCC | 11/29/26 10:49 | ATCSCC ADVZY 037 DCC 11/29/26 ROUTE RQD / NAME: SERMN_SOUTH_1_PARTIAL / CONSTRAINED AREA: ZDC/ZNY / VALID: ETD 291200 TO 291700 |
+| 036 | DCC | 11/29/26 10:46 | ATCSCC ADVZY 036 DCC 11/29/26 FCA RQD / NAME: FCA008:CAPE_LAUNCH_WEST_COAST_2 / CONSTRAINED AREA: ZJX ZMA / VALID: FCA ENTRY TIME FROM 291515 TO 291715 |
+| 035 | DCC | 11/29/26 10:44 | ATCSCC ADVZY 035 DCC 11/29/26 FCA RQD / NAME: FCA011:FLL_OPF_VIA_PLUMP / CONSTRAINED AREA: ZJX ZMA / VALID: FCA ENTRY TIME FROM 291715 TO 292030 |
+| 034 | DCC | 11/29/26 10:43 | ATCSCC ADVZY 034 DCC 11/29/26 FCA RQD / NAME: FCA007:CAPE_LAUNCH_1B_MODIFIED / CONSTRAINED AREA: ZJX ZMA ZWY / VALID: FCA ENTRY TIME FROM 291540 TO 291643 |
+| 033 | DCC | 11/29/26 10:41 | ATCSCC ADVZY 033 DCC 11/29/26 FCA RQD / NAME: FCA006:NO_AR_ATLANTIC_Y-RTES_TO_MCO_TPA_RSW_AREAS / CONSTRAINED AREA: ZJX ZMA / VALID: FCA ENTRY TIME FROM 291455 TO 291643 |
+| 032 | DCC | 11/29/26 10:30 | ATCSCC ADVZY 032 DCC 11/29/26 FCA RQD / NAME: FCA041:FLL_OPF_VIA_PLUMP / CONSTRAINED AREA: ZJX ZMA / VALID: FCA ENTRY TIME FROM 290200 TO 291515 |
+| 031 | DCC | 11/29/26 10:10 | OPERATIONS PLAN |
+| 030 | DCC | 11/29/26 09:13 | ATCSCC ADVZY 030 DCC 11/29/26 ROUTE RQD /FL / NAME: TX_AND_ZME_TO_NORTHEAST / CONSTRAINED AREA: EAST COAST / VALID: ETD 291300 TO 292200 |
+| 029 | DCC | 11/29/26 08:56 | VOLCANIC ACTIVITY BULLETIN - REVENTADOR |
+| 028 | DCC | 11/29/26 08:38 | VOLCANIC ACTIVITY BULLETIN - PURACE |
+| 027 | LAS/ZLA | 11/29/26 08:36 | CDM GROUND DELAY PROGRAM CNX |
+| 026 | DCC | 11/29/26 07:56 | VOLCANIC ACTIVITY BULLETIN - FUEGO |
+| 025 | DCC | 11/29/26 06:59 | VOLCANIC ACTIVITY BULLETIN - SANGAY |
+| 024 | SFO/ZOA | 11/29/26 04:58 | CDM GROUND DELAY PROGRAM CNX |
+| 023 | DCC | 11/29/26 03:10 | VOLCANIC ACTIVITY BULLETIN - REVENTADOR |
+| 022 | DCC | 11/29/26 02:42 | VOLCANIC ACTIVITY BULLETIN - SANTA |
+| 021 | LAS/ZLA | 11/29/26 02:06 | CDM GROUND DELAY PROGRAM |
+| 020 | DCC | 11/29/26 02:01 | NRP SUSPENSION_RQD |
+| 019 | DCC | 11/29/26 01:58 | VOLCANIC ACTIVITY BULLETIN - FUEGO |
+| 018 | LAS/ZLA | 11/29/26 01:56 | CDM PROPOSED GROUND DELAY PROGRAM |
+| 017 | DCC | 11/29/26 01:01 | ATCSCC ADVZY 017 DCC 11/29/26 FCA RQD / NAME: FCA042:MIA_AND_SATS_VIA_DEEP_WATER / CONSTRAINED AREA: ZJX/ZMA / VALID: FCA ENTRY TIME FROM 290200 TO 292030 |
+| 016 | DCC | 11/29/26 00:58 | ATCSCC ADVZY 016 DCC 11/29/26 FCA RQD / NAME: FCA044:BCT_AREA_NO_GAWKS / CONSTRAINED AREA: ZJX/ZMA / VALID: FCA ENTRY TIME FROM 291400 TO 292030 |
+| 015 | DCC | 11/29/26 00:58 | VOLCANIC ACTIVITY BULLETIN - SANGAY |
+| 014 | DCC | 11/29/26 00:56 | ATCSCC ADVZY 014 DCC 11/29/26 FCA RQD / NAME: FCA041:FLL_OPF_VIA_PLUMP / CONSTRAINED AREA: ZJX ZMA / VALID: FCA ENTRY TIME FROM 290200 TO 292030 |
+| 013 | DCC | 11/29/26 00:54 | ATCSCC ADVZY 013 DCC 11/29/26 FCA RQD / NAME: FCA043:GA_TO_SUA / CONSTRAINED AREA: ZJX ZMA / VALID: FCA ENTRY TIME FROM 291400 TO 292030 |
+| 012 | DCC | 11/29/26 00:52 | ATCSCC ADVZY 012 DCC 11/29/26 FCA RQD / NAME: FCA040:MIA_VIA_MOGAE / CONSTRAINED AREA: ZJX ZMA / VALID: FCA ENTRY TIME FROM 290200 TO 292030 |
+| 011 | DCC | 11/29/26 00:50 | ATCSCC ADVZY 011 DCC 11/29/26 FCA RQD / NAME: FCA039:GA_LIGHT_JETS_TO_MIA_AND_SATS / CONSTRAINED AREA: ZJX/ZMA / VALID: FCA ENTRY TIME FROM 290200 TO 292030 |
+| 010 | DCC | 11/29/26 00:47 | ATCSCC ADVZY 010 DCC 11/29/26 FCA RQD / NAME: FCA038:GA_PROPS_TO_MIA_AND_SATS / CONSTRAINED AREA: ZJX/ZMA / VALID: FCA ENTRY TIME FROM 290200 TO 292030 |
+| 009 | DCC | 11/29/26 00:45 | ATCSCC ADVZY 009 DCC 11/29/26 FCA RQD / NAME: FCA037:GA_TO_MIA_AND_SATS_VIA_MOGAE / CONSTRAINED AREA: ZMA / VALID: FCA ENTRY TIME FROM 290200 TO 292030 |
+| 008 | SFO/ZOA | 11/29/26 00:44 | CDM GROUND DELAY PROGRAM |
+| 007 | DCC | 11/29/26 00:43 | ATCSCC ADVZY 007 DCC 11/29/26 FCA RQD / NAME: FCA036:GA_TO_BCT_AREA / CONSTRAINED AREA: ZJX/ZMA / VALID: FCA ENTRY TIME FROM 290200 TO 292030 |
+| 006 | DCC | 11/29/26 00:40 | ATCSCC ADVZY 006 DCC 11/29/26 FCA RQD / NAME: FCA033:TTZP_TO_ZSU / CONSTRAINED AREA: ZSU / VALID: FCA ENTRY TIME FROM 291400 TO 292200 |
+| 005 | DCC | 11/29/26 00:39 | ATCSCC ADVZY 005 DCC 11/29/26 FCA RQD / NAME: FCA032:ZNY_TO_TNCM_TQPF / CONSTRAINED AREA: ZSU / VALID: FCA ENTRY TIME FROM 291400 TO 292200 |
+| 004 | DCC | 11/29/26 00:38 | ATCSCC ADVZY 004 DCC 11/29/26 FCA RQD / NAME: FCA031:ZSU_TO_TTZP / CONSTRAINED AREA: ZSU / VALID: FCA ENTRY TIME FROM 291400 TO 292200 |
+| 003 | DCC | 11/29/26 00:36 | ATCSCC ADVZY 003 DCC 11/29/26 FCA RQD / NAME: FCA035:HOLIDAY_GULF_ROUTES_PARTIAL / CONSTRAINED AREA: ZHU ZMA ZJX / VALID: FCA ENTRY TIME FROM 291100 TO 300300 |
+| 002 | SFO/ZOA | 11/29/26 00:34 | CDM PROPOSED GROUND DELAY PROGRAM |
+| 001 | DCC | 11/29/26 00:23 | OPERATIONS PLAN |
+
+No row on this day's index is a ground-stop advisory.
+
+**Advisories, 2026-11-30** — the index returned no rows, fetched 08:00 CT. `https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-30&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true`
+
+**FlightAware totals** — fetched 08:00 CT. The tracker's own day is **2026-11-29**: its pages roll at 00:00Z, so between 18:00 CT and midnight it is already on tomorrow, and the date column is read from the day word each page prints. A figure that moved since the previous pass of this date is printed with the earlier reading, because the day settles.
+
+| Day | Cancels (US) | Delays (US) | Cancels (all) | Delays (all) |
+|---|---|---|---|---|
+| Fri 27NOV26 | 171 | 4,385 | 712 | 23,075 |
+| Sat 28NOV26 | 122 | 5,324 | 681 | 20,330 |
+| Sun 29NOV26 | 48 | 812 | 395 | 9,152 |
+
+**Wayback captures** — every snapshot below was fetched and checked for the wording it should carry; `no capture` means no archive holds the document, and the note says whether a save was requested. Fetched 08:00 CT. The advisory index keeps 15 days. 
+
+| Watch | Captured (UTC) | Snapshot | Note |
+|---|---|---|---|
+| 11132026/111 | 20261117053034 | http://web.archive.org/web/20261117053034/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11132026&advn=111 |  |
+| 11132026/119 | 20261125004806 | http://web.archive.org/web/20261125004806/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11132026&advn=119 |  |
+| 11132026/120 | 20261125004908 | http://web.archive.org/web/20261125004908/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11132026&advn=120 |  |
+| 11142026/1 | 20261115140330 | http://web.archive.org/web/20261115140330/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11142026&advn=1 |  |
+| 11142026/5 | 20261125053123 | http://web.archive.org/web/20261125053123/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11142026&advn=5 |  |
+| 11142026/18 | 20261116215302 | http://web.archive.org/web/20261116215302/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11142026&advn=18 |  |
+| index 2026-11-13 | 20261117053121 | http://web.archive.org/web/20261117053121/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-13&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-14 | 20261116220803 | http://web.archive.org/web/20261116220803/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-14&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-15 | 20261117093830 | http://web.archive.org/web/20261117093830/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-15&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-16 | 20261121140112 | http://web.archive.org/web/20261121140112/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-16&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-17 | 20261117093837 | http://web.archive.org/web/20261117093837/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-17&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-18 | 20261122140037 | http://web.archive.org/web/20261122140037/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-18&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-19 | 20261125005027 | http://web.archive.org/web/20261125005027/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-19&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-20 | 20261120140120 | http://web.archive.org/web/20261120140120/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-20&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-21 | 20261121140115 | http://web.archive.org/web/20261121140115/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-21&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-22 | 20261128053106 | http://web.archive.org/web/20261128053106/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-22&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-23 | no capture |  | no capture; save failed (TimeoutError) |
+| index 2026-11-24 | 20261127140349 | http://web.archive.org/web/20261127140349/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-24&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-25 | 20261129053125 | http://web.archive.org/web/20261129053125/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-25&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-26 | 20261129053139 | http://web.archive.org/web/20261129053139/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-26&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-27 | 20261127140305 | http://web.archive.org/web/20261127140305/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-27&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true |  |
+| index 2026-11-28 | 20261129140157 | https://web.archive.org/web/20261129140157/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-28&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true | saved this pass |
+| index 2026-11-29 | 20261129140214 | https://web.archive.org/web/20261129140214/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-29&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true | saved this pass |
+| faa-qa | unverified |  | snapshot did not serve (URLError); save failed (TimeoutError) |
+| 11292026/45 | no capture |  | no capture; save failed (TimeoutError) |
+| 11292026/31 | no capture |  | no capture; save failed (TimeoutError) |
+| 11292026/1 | no capture |  | no capture; save budget spent |
+
+coverage: 49 advisory rows, 3 totals tables, 27 watch items (22 verified, 2 saved this pass)
+
 ## 20. Settled totals — every date read, merged and kept
 
 Every date this job has read, merged and kept. FlightAware shows three days at a time, so a settled figure leaves its pages for good; this table is where it stays. A later reading replaces an earlier one for the same date, and a date is never dropped.
@@ -3151,9 +3255,9 @@ Every date this job has read, merged and kept. FlightAware shows three days at a
 | 2026-11-24 | 84 | 5,923 | 808 | 21,233 | 25NOV26 23:30 |
 | 2026-11-25 | 168 | 7,242 | 861 | 23,198 | 26NOV26 23:30 |
 | 2026-11-26 | 463 | 2,996 | 1,276 | 19,788 | 27NOV26 23:30 |
-| 2026-11-27 | 171 | 4,385 | 712 | 23,075 | 28NOV26 23:30 |
-| 2026-11-28 | 114 | 4,829 | 648 | 19,365 | 28NOV26 23:30 |
-| 2026-11-29 | 19 | 160 | 226 | 2,771 | 28NOV26 23:30 |
+| 2026-11-27 | 171 | 4,385 | 712 | 23,075 | 29NOV26 08:00 |
+| 2026-11-28 | 122 | 5,324 | 681 | 20,330 | 29NOV26 08:00 |
+| 2026-11-29 | 48 | 812 | 395 | 9,152 | 29NOV26 08:00 |
 
 ## 21. Verified citations — generated; do not edit by hand
 
@@ -3161,7 +3265,7 @@ Generated from §19's verified captures — **cite these URLs, not the ones in �
 
 | Document | Cite this URL | Captured (UTC) |
 |---|---|---|
-| 11132026/111 | http://web.archive.org/web/20261125053103/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11132026&advn=111 | 20261125053103 |
+| 11132026/111 | http://web.archive.org/web/20261117053034/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11132026&advn=111 | 20261117053034 |
 | 11132026/119 | http://web.archive.org/web/20261125004806/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11132026&advn=119 | 20261125004806 |
 | 11132026/120 | http://web.archive.org/web/20261125004908/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11132026&advn=120 | 20261125004908 |
 | 11142026/1 | http://web.archive.org/web/20261115140330/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11142026&advn=1 | 20261115140330 |
@@ -3200,7 +3304,8 @@ Generated from §19's verified captures — **cite these URLs, not the ones in �
 | index 2026-11-22 | http://web.archive.org/web/20261128053106/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-22&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true | 20261128053106 |
 | index 2026-11-23 | http://web.archive.org/web/20261123140046/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-23&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true | 20261123140046 |
 | index 2026-11-24 | http://web.archive.org/web/20261127140349/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-24&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true | 20261127140349 |
-| index 2026-11-25 | http://web.archive.org/web/20261125140117/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-25&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true | 20261125140117 |
-| index 2026-11-26 | https://web.archive.org/web/20261129053139/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-26&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true | 20261129053139 |
+| index 2026-11-25 | http://web.archive.org/web/20261129053125/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-25&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true | 20261129053125 |
+| index 2026-11-26 | http://web.archive.org/web/20261129053139/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-26&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true | 20261129053139 |
 | index 2026-11-27 | http://web.archive.org/web/20261127140305/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-27&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true | 20261127140305 |
-| index 2026-11-28 | http://web.archive.org/web/20261128140106/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-28&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true | 20261128140106 |
+| index 2026-11-28 | https://web.archive.org/web/20261129140157/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-28&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true | 20261129140157 |
+| index 2026-11-29 | https://web.archive.org/web/20261129140214/https://www.fly.faa.gov/adv/adv_list?whichAdvisories=ATCSCC&advisoryCategory=All&date=2026-11-29&airflow=true&ctop=true&gStop=true&gDelay=true&route=true&other=true | 20261129140214 |
