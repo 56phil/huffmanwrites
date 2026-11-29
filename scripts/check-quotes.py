@@ -171,8 +171,9 @@ def html_to_text(body: str) -> str:
     return normalize(html.unescape(_ANY_TAG.sub("", spaced)))
 
 
-_QUOTES = str.maketrans({"\u2019": "'", "\u2018": "'", "\u201c": '"',
-                         "\u201d": '"', "\u2032": "'", "\u02bc": "'"})
+_QUOTES = str.maketrans({"\u2019": "'", "\u2018": "'", "\u201c": "'",
+                         "\u201d": "'", "\u2032": "'", "\u02bc": "'",
+                         '"': "'"})
 
 
 def fold(text: str) -> str:
@@ -186,6 +187,13 @@ def fold(text: str) -> str:
     a Marcus Aurelius sentence with a period where the source has a semicolon
     before a following clause. Neither difference changes a single word, which is
     the only thing this gate is entitled to police.
+
+    Quotation marks are the third instance and they fold to ONE character, not
+    to two. *Meditations* 4.7 in Long's 1862 rendering sets the inner complaint
+    as `"I have been harmed."`; the house style nests it in single quotes, and
+    the 28NOV26 letter was accused of citing words its source does not contain
+    on that difference alone. Single, double, curly and straight are the same
+    mark to a reader and none of them is a word.
     """
     return normalize(text.translate(_QUOTES)).lower().rstrip(".,;:!?\"'")
 

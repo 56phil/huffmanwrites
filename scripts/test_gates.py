@@ -222,6 +222,41 @@ class TestQuoteRules(unittest.TestCase):
         # difference is a false accusation of fabrication.
         self.assertEqual(cq.fold("enemy\u2019s"), cq.fold("enemy's"))
 
+    def test_nested_quotation_marks_fold_together(self):
+        # Measured 28NOV26: the citation was George Long's rendering of
+        # *Meditations* 4.7, verbatim, and the gate accused it because the site
+        # nests the inner complaint in single quotes where Wikisource sets it in
+        # double. A quotation mark is punctuation, not a word, and words are the
+        # only thing this check may police.
+        long_1862 = ("Take away thy opinion, and then there is taken away the "
+                     'complaint, "I have been harmed."')
+        house = ("Take away thy opinion, and then there is taken away the "
+                 "complaint, 'I have been harmed.'")
+        self.assertEqual(cq.fold(long_1862), cq.fold(house))
+        for mark in ("\u201c", "\u201d", "\u2018", "\u2019", "'", '"'):
+            with self.subTest(mark=mark):
+                self.assertEqual(cq.fold(f"he said {mark}go{mark}"),
+                                 cq.fold("he said 'go'"))
+
+    def test_the_quote_mark_fold_does_not_forgive_a_changed_word(self):
+        # The guard on the guard: folding punctuation must not turn a
+        # paraphrase into a pass. Same fixture as the case above, one word
+        # altered, and the verdict must still be a mismatch.
+        orig = cq.fetch_text
+        try:
+            cq.fetch_text = lambda url: (
+                "200",
+                '<p>Take away thy opinion, and then there is taken away the '
+                'complaint, "I have been harmed."</p>',
+            )
+            needle = ("Take away thy opinion, and then there is taken away the "
+                      "complaint, 'I have been injured.'")
+            fails = cq.check_online("https://example.org/x", needle, True)
+            self.assertEqual(len(fails), 1, fails)
+            self.assertIn("does not contain", fails[0])
+        finally:
+            cq.fetch_text = orig
+
     def test_a_word_broken_at_a_line_break_is_rejoined(self):
         # A print PDF hyphenates across lines. Ryan Holiday's profile preview
         # sets "everything" as "every‑ thing" (U+2011 plus a space) and
