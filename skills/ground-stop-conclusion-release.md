@@ -31,8 +31,12 @@ runner's contract.
 
 `content/posts/essays/ground-stop-conclusion.md`, dated
 `2026-12-01T10:00:00-06:00`, `draft: false`, `featuredOnHome: true`, hero pair
-`163-ground-stop-conclusion_{16x9,4x5}.webp` in both `static/` and `assets/`
-(the plate is fixed; the writer must not generate or rename one).
+`163-ground-stop-conclusion_{16x9,4x5}.webp` in `static/` only (the plate is
+fixed; the writer must not generate or rename one). The `assets/` copies this
+paragraph used to require were removed on 21NOV26 by `727eb10`, which retired
+every unread `assets/img/articles/` file; `check-report-frontmatter.py`
+resolves a hero only against `static/`, and nothing in a post layout reads a
+plate through `resources.Get`, so a second copy would serve nothing.
 
 ## Rehearsing it
 

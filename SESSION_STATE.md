@@ -12,6 +12,14 @@
 
 ---
 
+### Ops — 30NOV26 — the conclusion runner's contract named a plate home the repo no longer has
+
+- **`skills/ground-stop-conclusion-release.md` told the writer the hero plate lives "in both `static/` and `assets/`".** It does not, and it must not. `727eb10` (21NOV26) deleted the 208 unread `assets/img/articles/` files, the two `163-ground-stop-conclusion_*` copies among them, and `check-report-frontmatter.py:265` resolves a hero only against `static/` — the gate reads `static/<path>.is_file()` and nothing else, while no post layout reads a plate through `resources.Get`. So the sentence asked for a duplicate that serves nothing and that the 21NOV26 prune would have removed again.
+- **Found by checking tomorrow's prerequisites, not by a gate.** `check-hero-paths.py` reports `OK — 549 paths`, because both files exist where they are supposed to; the defect was in prose describing a rule the code stopped having. Nothing reads a skill as an assertion about the tree, which is why a contract file can drift from the gate it describes and stay green.
+- **The fix names the commit and the reason**, so the next reader does not restore the copy: `static/` only, `727eb10` retired the `assets/` originals, the frontmatter gate resolves against `static/`, and a second copy would serve nothing. `test_gates.py` 722 tests OK after the edit; no test pins that sentence, so nothing needed re-pinning.
+
+---
+
 ### Content — 28NOV26 — Robert Greene's *The Law of the Sublime*, summarized from the record and labelled as such
 
 - **Published `content/posts/summaries/the-law-of-the-sublime-summary.md`**, 1,906 words of markdown, on Viking's 10NOV26 release (496pp, $38, ISBN 978-1-9848-8104-5). The book is real and the paper trail is thick: the publisher's page, the Profile Books UK edition, *Publishers Weekly*'s review of 17SEP26, and Greene's own two long interviews around publication.
