@@ -12,6 +12,17 @@
 
 ---
 
+### Content — 01DEC26 — "The Unanswered Field", the ground-stop conclusion, written and published in one run
+
+- **Published `content/posts/essays/ground-stop-conclusion.md`** by `com.huffmanwrites.ground-stop-conclusion-release` at 10:00 CT, exactly as Philip asked on 17NOV26: written as part of the act of publishing, gates as the review, no human step. Commit `2a745d6`; `verify-published` OK at 10:10:15, forty seconds inside the tail's window; SimpleBrain mirrored (translate exit 0). **2,827 prose words**, 17 footnotes, 21 cited URLs, one em-dash in the body.
+- **The pack audit is the reason it ran at all, twice over.** The 23:30 pass of 30NOV26 left `11202026/97` in §21 pointing at a capture that served a hard 404 (four probes), and `--audit` exits 3 on any unverified row, so the 10:00 guard would have aborted before the writer. Dropped with `--prune-dead` at 07:09 on the row's own 404 and only because `index 2026-11-20` verifies — the day index prints the advisory's number and title, so the fact that it was issued survives on a page a reader can open (`0a01b50`). The audit the runner then ran read **47 citations, 47 verified, 0 unverified, 0 failed**.
+- **Every gate green on the first pass**, which has not happened on a publishing job this month: frontmatter, content frontmatter, quotes, quote-names online, links check and online, em-dashes, prepositions, hero paths, render integrity, gallery pages, series posts, and `ground-stop-citations --audit --file` (7 archive URLs verified, 5 live advisory URLs each backed by an archived copy in the piece). Both builds OK.
+- **The writer's own summary was not taken as evidence**, and the log is what the rest of this entry rests on: the article path, the word count, the commit sha and the delivery check are the runner's lines, not the writer's.
+- **The piece's spine is the blank field**, as briefed: Advisory 111 at 20:54Z carries no `REASON` and no `REMARKS`; Advisory 120 at 22:46Z names only `COMMUNICATIONS FAILURE`; Advisory 005 cancels the stop with a `REASON` field present and empty. The absence of any description of what the disabled broadcasting function did is printed as an absence, and the money is four numbers kept separate rather than netted.
+- **The job is uninstalled**, per the one-off rule: `launchctl bootout` answered "Could not find service" afterwards and the installed plist is gone. `scripts/ground-stop-conclusion-release-runner.sh`, its plist and both skills stay as the record; `check-plists.py` is back to 22 schedules, all matching what is installed.
+
+---
+
 ### Ops — 30NOV26 — the conclusion runner's contract named a plate home the repo no longer has
 
 - **`skills/ground-stop-conclusion-release.md` told the writer the hero plate lives "in both `static/` and `assets/`".** It does not, and it must not. `727eb10` (21NOV26) deleted the 208 unread `assets/img/articles/` files, the two `163-ground-stop-conclusion_*` copies among them, and `check-report-frontmatter.py:265` resolves a hero only against `static/` — the gate reads `static/<path>.is_file()` and nothing else, while no post layout reads a plate through `resources.Get`. So the sentence asked for a duplicate that serves nothing and that the 21NOV26 prune would have removed again.
