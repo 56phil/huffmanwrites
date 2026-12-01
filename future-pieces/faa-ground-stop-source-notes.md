@@ -3528,7 +3528,6 @@ Generated from §19's verified captures — **cite these URLs, not the ones in �
 | 11182026/70 | https://web.archive.org/web/20261119053124/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11182026&advn=70 | 20261119053124 |
 | 11192026/69 | https://web.archive.org/web/20261120053122/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11192026&advn=69 | 20261120053122 |
 | 11202026/42 | http://web.archive.org/web/20261120140211/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11202026&advn=42 | 20261120140211 |
-| 11202026/97 | https://web.archive.org/web/20261121053044/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11202026&advn=97 | 20261121053044 |
 | 11212026/22 | http://web.archive.org/web/20261121140153/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11212026&advn=22 | 20261121140153 |
 | 11212026/46 | http://web.archive.org/web/20261121140134/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11212026&advn=46 | 20261121140134 |
 | 11222026/126 | https://web.archive.org/web/20261123053040/https://www.fly.faa.gov/adv/adv_otherdis?adv_date=11222026&advn=126 | 20261123053040 |
