@@ -23,3 +23,5 @@ lastmod: 2026-11-26
 # Profiles in Compliance
 
 **Available in hardcover, paperback, and Kindle.**
+
+Foreword by Benjamin Martin.

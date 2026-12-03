@@ -24,3 +24,5 @@ Read the [summary and review of *Raise 'Em Right*](/posts/summaries/raisem-right
 # Raise 'Em Right
 
 **Available in hardcover.**
+
+Foreword by Diane Bolt.
