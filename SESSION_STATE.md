@@ -12,6 +12,16 @@
 
 ---
 
+### Books — 03DEC26 — *Letters*' spine band is now the paperback's spine width
+
+- **The band was 8.07% of the front face, which was a proportion and not a spine.** `d1df948` (25OCT26) replaced a fixed 0.5 in with `spine_color_extension_percent` so the 5×8 paperback and the 6×9 hardcover would match each other, and 8.07% gave 0.403 in on the paperback — 0.070 in (15%) narrower than the book's own spine. Measured from the project, not estimated: `CoverStudio inspect . --bind pb` reports `spine_inches: 0.47292` (210 pages, white, black & white), and the front crop's band read 121 px at 300 dpi.
+- **Set to 9.4584% — the paperback spine as a percentage of its 5 in face.** Measured after render: the front crop's band is **142 px = 0.473 in**, matching the spine to the thousandth. The hardcover moves with it, 0.500 → 0.587 in against its own 0.6032 in spine (2.7% under), because one project carries one number and the two editions' spine-to-face ratios differ by 2.8%.
+- **All three exports re-rendered with the 0.1.14 CLI at `46215a7`**, which is the app's current build: `render . --bind pb|hc --out-pdf/--out-png/--out-front/--out-kindle --no-fit`, `validate` clean. The front JPEGs reproduce the same pixel dimensions as the files they replace (1500×2400 and 2036×2771), so only the band changed. The Kindle cover's band widens from 129 px to 192 px of 1600 because the spine colour pads the 3:2 frame as well.
+- **The site's cover was replaced from the new export** (`assets/img/books/letters.jpg`, identical bytes to `cover/pb-cover.jpg`), `hugo --gc --minify` clean (669 ms), and the rendered webps measure 9.33–9.38% because resampling rounds the 142 px edge. Nothing in `data/gallery.yml` references the cover.
+- **The `letters` repo is left uncommitted on purpose:** its working tree already carried Philip's in-progress cover redesign (binding_type, centred image, title scale, offsets, and every export) from 05:56 that morning, and the band change now sits on top. Committing that folder would bundle his layout work into this entry; it stays his to land.
+
+---
+
 ### Books — 03DEC26 — The Now page and the home teaser caught up with both November releases
 
 - **`content/now.md` rewritten around the two releases, and it is the whole change.** The teaser — which `layouts/index.html` renders verbatim in the home page's "Right Now" card — read "**By What Standard?** and ***Raise 'Em Right*** are out now … *Profiles in Compliance* is waiting on a foreword", and the body still carried the heading "Waiting on a foreword" saying the foreword was "in proofreading". Both were stale: PIC's page has carried `published: 2026-11-16`, `availability: "Now available."` and its Amazon `link` since `173938e`, `2bd4d05` and `03b4a15`, and RTR's since `b21da2b`; `content/books/_index.md` already listed PIC then RTR, which `03e6ba2` puts in `published` order. All eleven book pages now carry a `link`.
