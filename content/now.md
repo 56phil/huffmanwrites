@@ -12,11 +12,11 @@ lastmod: 2026-12-03T00:00:00Z
 
 ## Out now: *Profiles in Compliance*
 
-***Profiles in Compliance: The Standard and Who Pays for It*** is available in hardcover, paperback, and Kindle. It opens with a foreword. It applies John F. Kennedy's distinction in *Profiles in Courage*, courage or compliance, and the price of each, to the people who choose the second. Kennedy's eight senators are remembered because they paid for their votes. This book is about the ones who did not.
+***Profiles in Compliance: The Standard and Who Pays for It*** is available in hardcover, paperback, and Kindle. It opens with a foreword by Benjamin Martin. It applies John F. Kennedy's distinction in *Profiles in Courage*, courage or compliance, and the price of each, to the people who choose the second. Kennedy's eight senators are remembered because they paid for their votes. This book is about the ones who did not.
 
 ## Out now: *Raise 'Em Right*
 
-***Raise 'Em Right: Raising Kids with Agency, Resilience, and Purpose*** is the parenting book, and it is available in hardcover. Its through-line is the one in *Unstuck* and *Misaligned*: self-governance begins with accurate thinking, and the habits of mind built in childhood determine the quality of adult decisions. It follows a child from birth to eighteen, one chapter for every year, and it is written for the parents whose children do not fit the mold the advice books quietly assume.
+***Raise 'Em Right: Raising Kids with Agency, Resilience, and Purpose*** is the parenting book, and it is available in hardcover, with a foreword by Diane Bolt. Its through-line is the one in *Unstuck* and *Misaligned*: self-governance begins with accurate thinking, and the habits of mind built in childhood determine the quality of adult decisions. It follows a child from birth to eighteen, one chapter for every year, and it is written for the parents whose children do not fit the mold the advice books quietly assume.
 
 ## Out now: *By What Standard?*
 
