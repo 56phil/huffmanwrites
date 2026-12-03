@@ -12,6 +12,14 @@
 
 ---
 
+### Books — 03DEC26 — The Now page and the home teaser caught up with both November releases
+
+- **`content/now.md` rewritten around the two releases, and it is the whole change.** The teaser — which `layouts/index.html` renders verbatim in the home page's "Right Now" card — read "**By What Standard?** and ***Raise 'Em Right*** are out now … *Profiles in Compliance* is waiting on a foreword", and the body still carried the heading "Waiting on a foreword" saying the foreword was "in proofreading". Both were stale: PIC's page has carried `published: 2026-11-16`, `availability: "Now available."` and its Amazon `link` since `173938e`, `2bd4d05` and `03b4a15`, and RTR's since `b21da2b`; `content/books/_index.md` already listed PIC then RTR, which `03e6ba2` puts in `published` order. All eleven book pages now carry a `link`.
+- **The page now leads with *Profiles in Compliance*** — hardcover, paperback, and Kindle, and it opens with a foreword — then *Raise 'Em Right*, then *By What Standard?*, with *The Long Look* still beginning in January. The editions line and the foreword statement are copied from PIC's own book page and from Philip's 03DEC26 message; no foreword author is named anywhere in the repo, so none is named here. `lastmod: 2026-12-03`, and the standing line reads "Updated December 2026".
+- **Gates:** `hugo --gc --minify` clean (593 ms); `check-emdashes --file content/now.md` 0 counted; `check-prepositions --file content/now.md` 0. Rendered proof: `public/now/index.html` carries all three "Out now" headings and "Updated December 2026", and `public/index.html`'s `.now-card` carries the new teaser.
+
+---
+
 ### Content — 01DEC26 — "The Unanswered Field", the ground-stop conclusion, written and published in one run
 
 - **Published `content/posts/essays/ground-stop-conclusion.md`** by `com.huffmanwrites.ground-stop-conclusion-release` at 10:00 CT, exactly as Philip asked on 17NOV26: written as part of the act of publishing, gates as the review, no human step. Commit `2a745d6`; `verify-published` OK at 10:10:15, forty seconds inside the tail's window; SimpleBrain mirrored (translate exit 0). **2,827 prose words**, 17 footnotes, 21 cited URLs, one em-dash in the body.
