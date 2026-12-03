@@ -12,6 +12,15 @@
 
 ---
 
+### Books — 03DEC26 — *Letters*: the seal is whole, bought by cropping the plate's left edge
+
+- **`cover/Assets/base.png` cropped 58 px on the left**, 848×1264 → 790×1264, which is the 5:8 face exactly. The `cover` fit then has nothing horizontal to crop, so the wax seal survives at the trim instead of losing its outer rim to the 55 px side-crop that `cover` fit applied to a 0.671 plate. The removed strip sits under the 0.75 in spine-colour band and is invisible on the cover.
+- **Measured after the render:** the seal's rim stands 12 px inside the plate edge, 23 px at 1500 = **0.076 in** — whole, and above KDP's 1/16 in trim variance, though only by 20%. That is the seal's own margin in the artwork; the crop could not enlarge it, because the plate contains no paper beyond it.
+- **The retouch route was tried and abandoned, and the reason is recorded here so it is not retried blind.** The first moves lost the embossed **H** on the seal's face: the matte came from a colour threshold, the letter's highlights fell outside it, and the restore therefore skipped them. Filling the mask's holes keeps the H, but the paper fill and the cord junction never cleaned up — the source plate `letters-front-v1.png`, `base0.png`, `letters-background.png` and `wax-seal-thick.png` were removed from `cover/Assets/` at 07:21, leaving the 848 px `base.png` that CoverStudio upscales ~1.9×, so the fill's errors are magnified rather than hidden. A move of 20–30 px belongs in an image editor with a hand selection.
+- **All three exports re-rendered** (pb, hc, Kindle; `validate` clean), the site cover replaced from `pb-cover.jpg`, `hugo --gc --minify` clean (682 ms), and the home grid and book page now serve the new derivatives (`letters_hu_ba9165f2…` 300 px, `letters_hu_a8a724d2…` 800 px). KDP needs the wrap re-uploaded a third time; the interiors are unchanged.
+
+---
+
 ### Books — 03DEC26 — *Letters*' spine band is now the paperback's spine width
 
 - **The band was 8.07% of the front face, which was a proportion and not a spine.** `d1df948` (25OCT26) replaced a fixed 0.5 in with `spine_color_extension_percent` so the 5×8 paperback and the 6×9 hardcover would match each other, and 8.07% gave 0.403 in on the paperback — 0.070 in (15%) narrower than the book's own spine. Measured from the project, not estimated: `CoverStudio inspect . --bind pb` reports `spine_inches: 0.47292` (210 pages, white, black & white), and the front crop's band read 121 px at 300 dpi.
