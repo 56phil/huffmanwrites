@@ -10,8 +10,13 @@ first, and read the three civics pieces it links. Nothing here replaces it.
 
 ## When this runs
 
-Once. `com.huffmanwrites.musk-money-report` fires Sunday **2026-12-06 at 10:00
-CT**, and the runner's date guard makes that the only day it can ever run. The
+**Ran 2026-12-05, five days early and by hand.** The Post-General `30G`
+filings landed on 2026-12-03, the draft of "The Coat Check" passed the gate set,
+Philip said publish it, and the plist was booted out and deleted the same hour.
+What follows is the contract the job was built to and the record of the run.
+
+Once. `com.huffmanwrites.musk-money-report` was to fire Sunday **2026-12-06 at
+10:00 CT**, and the runner's date guard made that the only day it could run. The
 date is not a preference: the **Post-General** FEC report (period 10/15 through
 11/23) is due **2026-12-03**, so December 3 is the first day a cycle total
 exists for any committee. Before it, "how much did he spend" rests on press
@@ -217,7 +222,7 @@ gate results, commits the article and the entry together, pushes, verifies the
 push landed, checks the live page's own `<title>`, and mirrors the piece to
 SimpleBrain. A gate failure aborts the push and reverts nothing else.
 
-Then the job is finished: uninstall it
+Then the job is finished: uninstall it (done 2026-12-05)
 (`launchctl bootout gui/$UID ~/Library/LaunchAgents/com.huffmanwrites.musk-money-report.plist`)
 and delete `scripts/com.huffmanwrites.musk-money-report.plist`. A scheduled no-op
 still logs a line every December 6 and still occupies a row in the table.

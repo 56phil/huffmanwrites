@@ -9017,16 +9017,15 @@ class TestMuskMoneyReport(unittest.TestCase):
         self.plist_path = SCRIPTS / "com.huffmanwrites.musk-money-report.plist"
         self.skill = (REPO / "skills" / "musk-money-report.md").read_text(encoding="utf-8")
 
-    def test_the_schedule_is_one_off_and_singular(self):
-        import plistlib
-        with open(self.plist_path, "rb") as fh:
-            sched = plistlib.load(fh)["StartCalendarInterval"]
-        self.assertIsInstance(sched, dict, "a one-off is a single dictionary")
-        self.assertEqual(sched, {"Month": 12, "Day": 6, "Hour": 10, "Minute": 0})
-        # No Year key exists in launchd, so the dict fires every December 6. The
-        # runner's date guard is the only thing making the job one-off, which is
-        # why the guard is asserted next.
-        self.assertNotIn("Year", sched)
+    def test_the_one_off_was_uninstalled_after_it_ran(self):
+        # Installed 2026-11-05 for 2026-12-06, run by hand on 2026-12-05 once the
+        # Post-General filings existed, and booted out the same hour. A one-off
+        # left installed fires every December 6 forever, and a scheduled no-op
+        # still occupies a row in the table. The runner and the skill stay, as
+        # the Senate and Sagan runners do.
+        self.assertFalse(self.plist_path.exists(),
+                         "the retired one-off plist is back in the repo")
+        self.assertIn("A scheduled no-op", self.skill)
 
     def test_the_date_guard_is_exact_and_exits_zero(self):
         m = re.search(r'REPORT_DATE="(\d{4}-\d{2}-\d{2})"', self.runner)
