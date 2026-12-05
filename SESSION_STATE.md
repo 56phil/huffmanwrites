@@ -12,6 +12,15 @@
 
 ---
 
+### Models — 05DEC26 — glm-4.7-flash benched: the best local model here, and two probe defects fixed
+
+- **`glm-4.7-flash` pulled (19.0 GB, 29.9B MoE at Q4_K_M, declares 202752 context) and benched twice against `qwen4:35b-a3b-nvfp4`.** Measured: 30.4 GB resident at its declared context and 19.5 GB at 8192; 65.0 tok/s decode, 855 tok/s prefill; **10/10 facts on both runs** in 18.4 s (1,135 tokens); the needle found at 6,972 tokens; tool call well formed; prose 0 stranded prepositions and **1 multi-emdash**, so it still fails the house em-dash rule.
+- **qwen4 lost the comparison and lost it on the axis that matters.** It answered 9/10 then 8/10 on successive runs, 40.9 s and 2,687 tokens on the second, and its second miss was an invented translator (`George Combe` where the answer is George Long). That is the fabrication class the quotation gates exist for, produced fluently; a style failure can be prompted away and a made-up name cannot.
+- **Two defects in `scripts/bench-models.py` were found by this run and fixed, each with a test.** (1) `/api/ps` and `/api/tags` echo the installed `<name>:latest`, so a `--models glm-4.7-flash` lookup matched nothing and reported 0.0 GB disk at a context of 0, the one number the tool exists to report; `_bare()` now normalises the tag in `resident()` and in the new `installed_size()`. (2) The needle probe defaulted to 12000 words, about 16k tokens, against a default `--context 8192`, so it measured truncation: glm came back with 4,098 prompt tokens and a miss, and the same prompt at `--context 32768` came back with 16,256 tokens and found the code. `needle_words()` now sizes the filler to the context asked for (1.6 tokens per word). `TestModelBenchScorers` went from 6 tests to 9, pinning both directions of each: a tagged entry must match and an absent model must still read absent, and the needle must fit the requested context while a larger context keeps the full request.
+- **No job changed.** Every runner still sets `ANTHROPIC_MODEL="deepseek-v4.1-flash:cloud"`; the local set is for work a person is watching, and neither local model passes both house prose rules.
+
+---
+
 ### Models — 05DEC26 — three local models removed on the bench's verdict
 
 - **`qwen3.8:27b-mlx` and `granite4.2:30b` deleted from Ollama at Philip's instruction** (`ollama rm`), leaving `qwen4:35b-a3b-nvfp4`, `gemma4:26b-mlx` and `phonon:latest` at that pass; gemma went the same morning, below. The full bench ran first (`/tmp/bench-05dec.json`): `qwen4:35b-a3b-nvfp4` 35.9 GB disk, 24.5 GB resident at 262144, 51.7 tok/s decode, 999 tok/s prefill, 9/10 facts, one multi-emdash; `qwen3.8:27b-mlx` 18.2 GB, 18.5 GB, 30.1, 448, 9/10, clean prose; `gemma4:26b-mlx` 18.3 GB, 18.3 GB, 71.6, 2239, 9/10, one stranded preposition and one multi-emdash; `granite4.2:30b` 17.7 GB, **52.6 GB at its declared 131072**, 15.6, 313, **0/10 in 198 s**, needle miss at 4096.

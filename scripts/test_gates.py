@@ -7412,6 +7412,50 @@ class TestModelBenchScorers(unittest.TestCase):
         self.assertEqual(len(self.bm.packed_emdashes(prompt)), 1)
         self.assertIn("Who did you give the letter to?", prompt)
 
+    def test_a_latest_tag_does_not_hide_the_resident_numbers(self):
+        # Measured 05DEC26 on glm-4.7-flash: it loads as `glm-4.7-flash:latest`,
+        # so the raw-name comparison found no entry and the row reported
+        # 0.0 GB at a context of 0 — the one number the tool exists to report —
+        # while the throughput columns looked normal. Both directions are
+        # pinned: a tagged entry must match the untagged CLI name, and an
+        # absent model must still read as absent rather than borrow a row.
+        import unittest.mock as mock
+        ps = {"models": [
+            {"name": "glm-4.7-flash:latest", "model": "glm-4.7-flash:latest",
+             "size": 30385079582, "context_length": 202752},
+            {"name": "qwen4:35b-a3b-nvfp4", "model": "qwen4:35b-a3b-nvfp4",
+             "size": 24500000000, "context_length": 262144},
+        ]}
+        with mock.patch.object(self.bm, "api", return_value=ps):
+            size, ctx = self.bm.resident("glm-4.7-flash")
+            self.assertAlmostEqual(size, 30.385079582, places=6)
+            self.assertEqual(ctx, 202752)
+            self.assertEqual(self.bm.resident("qwen4:35b-a3b-nvfp4"), (24.5, 262144))
+            self.assertEqual(self.bm.resident("gemma4:26b-mlx"), (0.0, 0))
+
+    def test_the_needle_prompt_fits_the_context_it_asks_for(self):
+        # Measured 05DEC26: 12000 words tokenize to about 16k, more than the
+        # default --context of 8192, so glm-4.7-flash was handed a truncated
+        # prompt (4098 tokens) and missed a code it finds at 32768 context. The
+        # probe must stay inside the context or the column means "truncates".
+        self.assertLess(self.bm.needle_words(8192, 12000), 8192 / 1.4)
+        self.assertEqual(self.bm.needle_words(32768, 12000), 12000)
+        self.assertGreaterEqual(self.bm.needle_words(8192, 12000), 400)
+
+    def test_a_latest_tag_does_not_zero_the_disk_column(self):
+        # The same defect one layer down: /api/tags echoes the installed
+        # `:latest` too, so `--models glm-4.7-flash` reported a 19 GB model as
+        # 0.0 GB on disk. Measured 05DEC26: 19.0 GB installed, 0.0 in the row.
+        import unittest.mock as mock
+        tags = {"models": [
+            {"name": "glm-4.7-flash:latest", "size": 19000000000},
+            {"name": "qwen4:35b-a3b-nvfp4", "size": 35891786705},
+        ]}
+        with mock.patch.object(self.bm, "api", return_value=tags):
+            self.assertAlmostEqual(self.bm.installed_size("glm-4.7-flash"), 19.0)
+            self.assertAlmostEqual(self.bm.installed_size("qwen4:35b-a3b-nvfp4"), 35.891786705)
+            self.assertEqual(self.bm.installed_size("gemma4:26b-mlx"), 0.0)
+
 
 # --------------------------------------------------------------------------
 # Coverage: what a gate inspected, so a blind gate cannot report OK.

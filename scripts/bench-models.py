@@ -89,6 +89,19 @@ def installed() -> "dict[str, dict]":
     return {m["name"]: m for m in api("/api/tags").get("models", [])}
 
 
+def installed_size(model: str) -> float:
+    """Disk size in GB, tag-insensitive: `glm-4.7-flash` and its `:latest` are one model.
+
+    Same defect as `resident()`'s: the CLI name that `--models` takes carries no
+    tag, while `/api/tags` echoes the installed `:latest`, so a direct lookup
+    reported a 19 GB model as 0.0 GB on disk.
+    """
+    for name, m in installed().items():
+        if _bare(name) == _bare(model):
+            return m.get("size", 0) / 1e9
+    return 0.0
+
+
 def capabilities(model: str) -> "list[str]":
     try:
         return api("/api/show", {"model": model}, timeout=120).get("capabilities", [])
@@ -120,10 +133,24 @@ def unload(model: str) -> None:
         pass
 
 
+def _bare(name: str) -> str:
+    """A model name without its `:latest` tag.
+
+    `/api/ps` echoes the installed name, so a model pulled as `glm-4.7-flash`
+    appears there as `glm-4.7-flash:latest`. Comparing the raw strings left
+    every such model reporting 0.0 GB resident and a context of 0 — the one
+    number the tool exists to report — while the throughput columns looked
+    normal. Measured 05DEC26 on glm-4.7-flash: 30.4 GB and 202752, and a
+    summary line reading 0.0/0.0 before this.
+    """
+    return name[: -len(":latest")] if name.endswith(":latest") else name
+
+
 def resident(model: str) -> "tuple[float, int]":
     """(size_gb, context_length) for a model currently loaded."""
     for e in api("/api/ps", timeout=120).get("models", []):
-        if e.get("name") == model or e.get("model") == model:
+        names = (_bare(e.get("name") or ""), _bare(e.get("model") or ""))
+        if _bare(model) in names:
             return e.get("size", 0) / 1e9, e.get("context_length") or 0
     return 0.0, 0
 
@@ -287,6 +314,20 @@ _FILLER = ("lighthouse keeper mariners fog signal Fresnel lens lantern room reef
            "sound signal").split()
 
 
+def needle_words(context: int, requested: int) -> int:
+    """Words for the needle prompt, kept inside the context the probe asks for.
+
+    The default request is 12000 words, which tokenizes to roughly 16k, and the
+    default --context is 8192, so the probe was sending more than the context
+    allowed and measuring the runtime's truncation rather than the model's
+    retrieval. Measured 05DEC26 on glm-4.7-flash: 12000 words at context 8192
+    came back as 4098 prompt tokens and a miss, while the same prompt at
+    context 32768 came back as 16256 tokens and found it. The filler runs about
+    1.4 tokens per word; 1.6 is the safety factor.
+    """
+    return max(400, min(requested, int(context / 1.6)))
+
+
 def needle_prompt(tokens: int) -> str:
     """`tokens` words of filler with the code buried in the middle."""
     rnd = random.Random(11)
@@ -344,7 +385,7 @@ THROUGHPUT_PROMPT = ("Write exactly 200 words of flowing prose about the history
 
 
 def run_model(model: str, opts) -> dict:
-    row = {"model": model, "disk_gb": round(installed().get(model, {}).get("size", 0) / 1e9, 1)}
+    row = {"model": model, "disk_gb": round(installed_size(model), 1)}
     print(f"\n===== {model} =====", flush=True)
 
     unload(model)
@@ -398,7 +439,8 @@ def run_model(model: str, opts) -> dict:
         row["restraint"] = " ".join(r2["text"].split())[:200]
         print(f"  restraint (unscored): {row['restraint']}")
 
-        n = gen(model, needle_prompt(opts.needle_tokens), num_predict=40, context=opts.context)
+        words = needle_words(opts.context, opts.needle_tokens)
+        n = gen(model, needle_prompt(words), num_predict=40, context=opts.context)
         row["needle"] = "found" if NEEDLE_CODE in n["text"] else "miss"
         row["prefill"] = round(n["prefill"])
         print(f"  needle at {n['prompt_n']} tok: {row['needle']}, "
