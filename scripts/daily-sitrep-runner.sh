@@ -150,21 +150,38 @@ PACK_LINES="$(wc -l < "$PACK" | tr -d ' ')"
 PACK_MISSING="$(grep -c 'SOURCE UNAVAILABLE' "$PACK" || true)"
 echo "$(stamp): briefing pack written to $PACK ($PACK_LINES lines, $PACK_MISSING source(s) unavailable)" >> "$OUT_LOG"
 
-set +e
-# Bash(python3 scripts/sitrep-pack.py*) is required, not optional: the skill's
-# steps re-run the collector for specific fields rather than quoting a pack it
-# read once. Without the grant the writer would fetch the Federal Register and
-# the Treasury by hand and could only reconstruct the numbers from memory —
-# exactly the fabrication path CLAUDE.md warns about.
-claude -p "$PROMPT" \
-  -n "daily-sitrep-$TODAY" \
-  --permission-mode acceptEdits \
-  --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/sitrep-pack.py*),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*)" \
-  >> "$OUT_LOG" 2>> "$ERR_LOG"
-RC=$?
-set -e
-
-echo "$(stamp): writer finished (exit $RC)" >> "$OUT_LOG"
+# A transient transport failure must not cost the edition. On 04DEC26 the writer
+# exited 1 at 06:17 on `API Error: 502 ... lookup ollama.com: no such host`, the
+# run aborted, and the edition never appeared; a manual re-run ten hours later
+# timed out against the same host. The retry is bounded, repeats only the writer,
+# and deletes the failed attempt's file first, so a half-written article cannot
+# be the thing the gates pass. The pack is same-day either way, and a systematic
+# failure fails every attempt and still raises the alert below.
+WRITER_ATTEMPTS="${SITREP_WRITER_ATTEMPTS:-2}"
+WRITER_TRY=1
+RC=1
+while :; do
+  rm -f "$ARTICLE"
+  set +e
+  # Bash(python3 scripts/sitrep-pack.py*) is required, not optional: the skill's
+  # steps re-run the collector for specific fields rather than quoting a pack it
+  # read once. Without the grant the writer would fetch the Federal Register and
+  # the Treasury by hand and could only reconstruct the numbers from memory —
+  # exactly the fabrication path CLAUDE.md warns about.
+  claude -p "$PROMPT" \
+    -n "daily-sitrep-$TODAY" \
+    --permission-mode acceptEdits \
+    --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/sitrep-pack.py*),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*)" \
+    >> "$OUT_LOG" 2>> "$ERR_LOG"
+  RC=$?
+  set -e
+  echo "$(stamp): writer attempt $WRITER_TRY of $WRITER_ATTEMPTS finished (exit $RC)" >> "$OUT_LOG"
+  [ "$RC" -eq 0 ] && break
+  [ "$WRITER_TRY" -ge "$WRITER_ATTEMPTS" ] && break
+  echo "$(stamp): writer attempt $WRITER_TRY failed; retrying in ${SITREP_WRITER_RETRY_SLEEP:-60}s" >> "$OUT_LOG"
+  sleep "${SITREP_WRITER_RETRY_SLEEP:-60}"
+  WRITER_TRY=$((WRITER_TRY + 1))
+done
 
 if [ "$RC" -ne 0 ]; then
   echo "$(stamp): writer FAILED (exit $RC) — NOT PUBLISHING" >> "$OUT_LOG"

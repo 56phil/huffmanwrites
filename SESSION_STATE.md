@@ -12,6 +12,15 @@
 
 ---
 
+### SITREP — 05DEC26 — the writer is retried once, because yesterday's edition was lost to a host failure
+
+- **`sitrep-2026-12-04.md` does not exist and cannot now be written honestly.** The 06:00 run built its pack (91 lines, 16 sources unavailable) and the writer exited 1 at 06:17 on `API Error: 502 ... dial tcp: lookup ollama.com: no such host`; a manual re-run at 18:35 built a fuller pack (237 lines) and failed at 19:11 on `dial tcp 34.36.133.15:443: i/o timeout`. Local Ollama answered throughout; the cloud model was unreachable. `sitrep-watchdog` alerted at 07:00 and suppressed every later check for the day.
+- **The durable fix is a bounded retry, not a catch-up job.** `scripts/daily-sitrep-runner.sh` now wraps `claude -p` in a loop: `SITREP_WRITER_ATTEMPTS` (default 2), `rm -f "$ARTICLE"` before each attempt so a failed attempt's partial file cannot be the one the gates pass, `SITREP_WRITER_RETRY_SLEEP` (default 60 s) between attempts, and an unchanged failure path (last attempt non-zero still alerts and aborts). The pack is not re-collected, because it is same-day and a re-fetch could introduce a figure the first pack did not carry. A catch-up run stays deliberately unbuilt, per Philip's 2026-10-08 decision about the machine being off overnight; this failure happened with the machine on, which is the case a retry covers and a catch-up job does not.
+- **Nothing was published for 12-04, and that is the decision.** A pack dated 12-04 published today would label stale markets as today's; the gap is visible in the archive and is recorded here rather than papered over.
+- **Verified:** `bash -n scripts/daily-sitrep-runner.sh` clean; `TestDailySitrep` 12 tests OK including `test_a_transient_writer_failure_is_retried_once`, which pins the loop, the cleanup and the bound. Tomorrow's 06:00 run is the first to use it.
+
+---
+
 ### Models — 05DEC26 — glm-4.7-flash benched: the best local model here, and two probe defects fixed
 
 - **`glm-4.7-flash` pulled (19.0 GB, 29.9B MoE at Q4_K_M, declares 202752 context) and benched twice against `qwen4:35b-a3b-nvfp4`.** Measured: 30.4 GB resident at its declared context and 19.5 GB at 8192; 65.0 tok/s decode, 855 tok/s prefill; **10/10 facts on both runs** in 18.4 s (1,135 tokens); the needle found at 6,972 tokens; tool call well formed; prose 0 stranded prepositions and **1 multi-emdash**, so it still fails the house em-dash rule.

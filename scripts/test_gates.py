@@ -4162,6 +4162,24 @@ class TestDailySitrep(unittest.TestCase):
         self.assertLess(self.code.find('publish_preflight "$ARTICLE"'),
                         self.code.find("claude -p"))
 
+    def test_a_transient_writer_failure_is_retried_once(self):
+        # Measured 04DEC26: the writer exited 1 at 06:17 on
+        # `API Error: 502 ... lookup ollama.com: no such host`, the run aborted
+        # with nothing retried, and the edition never appeared. A bounded retry
+        # is the whole fix; the pack is same-day either way.
+        i = self.code.find("WRITER_ATTEMPTS")
+        self.assertGreater(i, 0, "the writer has no retry at all")
+        loop = self.code[i:self.code.find('if [ "$RC" -ne 0 ]', i)]
+        self.assertIn("while :; do", loop)
+        self.assertIn("claude -p", loop)
+        self.assertIn('rm -f "$ARTICLE"', loop,
+                      "a failed attempt's file must not survive into the next")
+        self.assertIn("sleep", loop)
+        self.assertIn('[ "$RC" -eq 0 ] && break', loop)
+        self.assertIn('[ "$WRITER_TRY" -ge "$WRITER_ATTEMPTS" ] && break', loop)
+        # Bounded, and small: a systematic failure must still alert the same morning.
+        self.assertIn('WRITER_ATTEMPTS="${SITREP_WRITER_ATTEMPTS:-2}"', self.code)
+
     def test_a_missing_article_aborts_rather_than_committing_nothing(self):
         i = self.code.find('if [ ! -f "$ARTICLE" ]')
         self.assertGreater(i, 0)
