@@ -3,7 +3,7 @@
 Philip, 2026-11-02: "Elon Musk spent a large amount of money on the midterm
 election. After the dust settles, I want to publish a piece on that."
 
-Status: brief, not a draft. Nothing here is publishable prose. It records the
+Status: **published** 2026-12-05 as "The Coat Check" (`/posts/civics/the-musk-money/`), five days ahead of the 06DEC26 job date once the Post-General filings landed; the job was uninstalled the same hour. The brief below is the record of what was planned before the numbers arrived. Brief, not a draft. Nothing here is publishable prose. It records the
 subject, the material the corpus already holds, the one date on which the
 money stops moving, and the shape the piece should take. Written before the
 election because the sourcing decision has to be made before the numbers
