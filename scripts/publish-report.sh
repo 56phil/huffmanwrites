@@ -384,19 +384,21 @@ publish_article() {
     echo "---"
   } > "$entry_file"
 
-  # Insert at the top of the maintenance entries — after the preamble block and
-  # before the first "### Maintenance" heading. Verified by assertion rather than
+  # Insert above the FIRST entry, whatever its prefix. The anchor used to be the
+  # literal "### Maintenance —", which put every automated entry below the
+  # hand-written ones: those carry Ops, Content, Models, Letters and other
+  # prefixes, and the file is newest-first. Verified by assertion rather than
   # assumed: if the anchor moves, the insert fails loudly instead of writing the
   # entry in the wrong place.
   python3 - "$REPO/SESSION_STATE.md" "$entry_file" <<'PY'
-import sys, pathlib
+import re, sys, pathlib
 state = pathlib.Path(sys.argv[1])
 entry = pathlib.Path(sys.argv[2]).read_text(encoding="utf-8")
 text = state.read_text(encoding="utf-8")
-anchor = "### Maintenance —"
-i = text.find(anchor)
-if i < 0:
-    sys.exit("SESSION_STATE.md has no '### Maintenance —' anchor; refusing to guess where the entry goes")
+m = re.search(r"^### ", text, re.M)
+if not m:
+    sys.exit("SESSION_STATE.md has no '### ' entry anchor; refusing to guess where the entry goes")
+i = m.start()
 state.write_text(text[:i] + entry.lstrip("\n") + "\n" + text[i:], encoding="utf-8")
 PY
   rm -f "$entry_file"

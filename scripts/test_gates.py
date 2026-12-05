@@ -5625,10 +5625,14 @@ class TestPublishLibrary(unittest.TestCase):
         self.assertIn("PUBLISH_EXTRA_PATHS=", docket)
         self.assertIn("scripts/check-docket.py", docket)
 
-    def test_the_entry_is_inserted_above_the_first_maintenance_entry(self):
+    def test_the_entry_is_inserted_above_the_first_entry(self):
         # An entry appended at the bottom, or written in the wrong place, breaks
         # the file SESSION_STATE exists to be — the thing a session reads first.
-        self.assertIn('anchor = "### Maintenance —"', self.lib)
+        # The anchor is the first `### ` heading. It used to be the literal
+        # `### Maintenance —`, which put automated entries below the hand-written
+        # ones once those began using Ops/Content/Models prefixes (05DEC26).
+        self.assertIn('re.search(r"^### ", text, re.M)', self.lib)
+        self.assertNotIn('anchor = "### Maintenance —"', self.lib)
         self.assertIn("refusing to guess where the entry goes", self.lib)
 
     def test_the_dry_run_stops_before_anything_touches_git(self):
@@ -6596,6 +6600,31 @@ class TestSessionStateSplitter(unittest.TestCase):
         self.assertFalse(ss.is_history_pointer("> A quoted sentence about History in general"))
         self.assertFalse(ss.is_history_pointer("Plain prose about History"))
 
+    def test_a_multi_line_pointer_is_replaced_whole(self):
+        # Measured 05DEC26: the first run that met a four-line pointer left its
+        # other three lines in the preamble as an orphaned quote, and a re-run
+        # would have added the same fragment again. The block goes whole, and a
+        # second build over its own output must be byte-identical.
+        live = (
+            "PRE\n\n---\n\n"
+            "> **History.** Entries before September 2026 were moved to\n"
+            "> [`SESSION_STATE_ARCHIVE.md`](SESSION_STATE_ARCHIVE.md) on 2026-09-20 — nothing was\n"
+            "> deleted, and the file is complete. Search it with `grep` when a decision or a\n"
+            "> commit hash from an earlier month is what you need.\n\n---\n\n"
+            "### Maintenance — September 5, 2026 — old\nbody\n\n---\n\n"
+            "### Maintenance — December 5, 2026 — new\nbody2\n\n---\n\n"
+            "## Project Overview\nkeep\n"
+        )
+        pl = ss.plan(live, date(2026, 12, 5), 3)
+        out1 = "\n".join(ss.build_live(pl))
+        self.assertEqual(out1.count("**History.**"), 1)
+        self.assertNotIn("on 2026-09-20", out1, "the old pointer's tail survived")
+        self.assertNotIn("commit hash from an earlier month is what you need.\n\n---\n> **History.**",
+                         out1, "two pointers were emitted")
+        # Idempotence: building over its own output changes nothing.
+        pl2 = ss.plan(out1, date(2026, 12, 5), 3)
+        self.assertEqual("\n".join(ss.build_live(pl2)), out1)
+
     # -- the data-loss bug -------------------------------------------------
     def test_the_archive_is_appended_to_never_replaced(self):
         # The first version wrote only the sections it was moving this run over
@@ -6699,48 +6728,43 @@ class TestSessionStateSplitter(unittest.TestCase):
 # --------------------------------------------------------------------------
 class TestCorpusIntegration(unittest.TestCase):
     def test_the_session_state_insert_lands_above_the_first_entry(self):
-        # The runner inserts its entry by finding the first "### Maintenance —"
-        # anchor. This reproduces that insert against a scratch copy of the real
-        # file: an entry appended at the bottom, or one written after the anchor
-        # in the wrong place, would quietly break the file that SESSION_STATE
-        # exists to be — the thing a session reads first.
+        # The runner inserts its entry above the first `### ` heading. This runs
+        # the runner's OWN snippet, extracted from the publish tail, against a
+        # scratch copy of the real file — a copy in the test is how the two
+        # versions drift. The first entry is derived from the file rather than
+        # pinned: an entry prefix that no longer appears, or a split that moved
+        # the pinned one, must not make this test fail for the wrong reason.
         import subprocess
         import tempfile
         state = REPO / "SESSION_STATE.md"
         text = state.read_text(encoding="utf-8")
-        anchor = "### Maintenance —"
-        self.assertGreater(text.find(anchor), 0, "the anchor the runner depends on is gone")
-        # The exact snippet the runner runs, against a temp copy.
-        tmp = Path(tempfile.mkdtemp(prefix="chiefs-state-")) / "SESSION_STATE.md"
+        first = next((ln for ln in text.splitlines() if ln.startswith("### ")), "")
+        self.assertTrue(first, "SESSION_STATE.md has no entries at all")
+        script = (SCRIPTS / "publish-report.sh").read_text(encoding="utf-8")
+        head_at = script.find('python3 - "$REPO/SESSION_STATE.md" "$entry_file" <<\'PY\'')
+        self.assertGreater(head_at, 0, "the insert snippet is gone from the publish tail")
+        body_at = script.find("\n", head_at) + 1
+        body_end = script.find("\nPY\n", body_at)
+        self.assertGreater(body_end, body_at, "the insert snippet is unterminated")
+        snippet = script[body_at:body_end]
+        tmp = Path(tempfile.mkdtemp(prefix="state-insert-")) / "SESSION_STATE.md"
         tmp.write_text(text, encoding="utf-8")
-        entry = "\n### Maintenance — January 6, 2027 — Published the Chiefs weekly report\n\nX\n\n---\n"
-        snippet = (
-            "import sys, pathlib\n"
-            "state = pathlib.Path(sys.argv[1]); entry = sys.argv[2]\n"
-            "text = state.read_text(encoding='utf-8')\n"
-            "anchor = '### Maintenance —'\n"
-            "i = text.find(anchor)\n"
-            "if i < 0: sys.exit('no anchor')\n"
-            "state.write_text(text[:i] + entry.lstrip('\\n') + '\\n' + text[i:], encoding='utf-8')\n"
-        )
-        r = subprocess.run([sys.executable, "-c", snippet, str(tmp), entry],
+        entry = "\n### Maintenance — January 6, 2027 — Published the test report\n\nX\n\n---\n"
+        entry_path = tmp.with_suffix(".entry")
+        entry_path.write_text(entry, encoding="utf-8")
+        r = subprocess.run([sys.executable, "-c", snippet, str(tmp), str(entry_path)],
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         after = tmp.read_text(encoding="utf-8")
-        self.assertIn("January 6, 2027", after)
-        self.assertLess(after.find("January 6, 2027"), after.find(anchor) + len(anchor) + 60,
-                        "the new entry must be the FIRST maintenance entry")
-        # Nothing was dropped: everything before the anchor and everything from
-        # the anchor onward both survive, and the file grew only by the entry
-        # plus one separating blank line. (`assertIn(text, after)` would be the
-        # obvious check and is wrong — an insert in the middle breaks
-        # contiguity, which is the point of an insert.)
-        head, tail = text[:text.find(anchor)], text[text.find(anchor):]
-        self.assertTrue(after.startswith(head))
-        self.assertTrue(after.endswith(tail))
+        self.assertLess(after.find("January 6, 2027"), after.find(first),
+                        "the new entry must land above the file's first entry")
+        # Nothing was dropped: the text before the insert and the text from the
+        # first entry onward both survive, and the file grew only by the entry.
+        cut = text.find(first)
+        self.assertTrue(after.startswith(text[:cut]))
+        self.assertTrue(after.endswith(text[cut:]))
         added = len(after.splitlines()) - len(text.splitlines())
         self.assertEqual(added, len(entry.strip("\n").splitlines()) + 1)
-        self.assertIn("### Maintenance — September 24, 2026", after)
 
     def test_every_runner_parses(self):
         # This repo has no linter and no package.json; `bash -n` on the launchd

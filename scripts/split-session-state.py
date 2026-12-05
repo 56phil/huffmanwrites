@@ -102,11 +102,41 @@ def is_history_pointer(line: str) -> bool:
     return s.startswith(">") and "**History.**" in s
 
 
+def history_block_end(lines: "list[str]", i: int) -> int:
+    """Index one past the history pointer block that starts at `i`.
+
+    The pointer is four blockquote lines, and only the first carries
+    `**History.**`. Recognising just that line left the other three behind as an
+    orphaned quote in the preamble — measured 05DEC26, on the first run that met
+    a multi-line pointer, which is the shape this script itself emits. A run must
+    leave the live file as a single run would, so the block is removed whole.
+    """
+    j = i + 1
+    while j < len(lines) and lines[j].lstrip().startswith(">"):
+        j += 1
+    return j
+
+
+MONTH_ABBR = {name[:3].upper(): n for name, n in MONTHS.items()}
+
+
 def dated(heading: str) -> "tuple[int, int] | None":
-    """Parse a month/day/year out of a heading, if there is one."""
+    """Parse a date out of a heading, in either house form or the long one.
+
+    Two formats are in this file and the parser has to know both. The long form
+    (`### Maintenance — September 25, 2026`) is what the report runners emit; the
+    house form (`### Ops — 28NOV26`), Philip's first choice for dates, is what
+    most hand-written entries since November carry. Measured 05DEC26: a parser
+    that knew only the long form treated every house-form heading as undated and
+    archived the whole of November and December, including entries written that
+    morning.
+    """
     m = re.search(r"([A-Z][a-z]+)\s+\d{1,2},\s*(\d{4})", heading)
     if m and m.group(1) in MONTHS:
         return int(m.group(2)), MONTHS[m.group(1)]
+    m = re.search(r"\b(\d{1,2})([A-Z]{3})(\d{2})\b", heading)
+    if m and m.group(2) in MONTH_ABBR:
+        return 2000 + int(m.group(3)), MONTH_ABBR[m.group(2)]
     return None
 
 
@@ -151,7 +181,12 @@ def plan(text: str, as_of: date, keep_months: int) -> "dict":
             keep.append((start, end, heading))
         else:
             d = dated(heading)
-            if d is not None and d >= cut:
+            if d is None:
+                # An unparseable heading is not evidence that a section is old.
+                # Archiving on that assumption is the dangerous direction, and
+                # it is the direction that failed on 05DEC26; unknown stays live.
+                keep.append((start, end, heading))
+            elif d >= cut:
                 keep.append((start, end, heading))
             else:
                 arch.append((start, end, heading))
@@ -180,7 +215,8 @@ def build_live(pl: "dict") -> "list[str]":
     i = 0
     while i < len(out):
         if is_history_pointer(out[i]):
-            while i < len(out) and (is_history_pointer(out[i]) or not out[i].strip()):
+            i = history_block_end(out, i)
+            while i < len(out) and not out[i].strip():
                 i += 1
             while trimmed and not trimmed[-1].strip():
                 trimmed.pop()
@@ -258,6 +294,14 @@ def main() -> int:
     # --- safety: nothing may be lost, in EITHER file -----------------------
     live_body = "\n".join(live_out)
     arch_body = "\n".join(arch_out)
+    # The whole pointer block is rewriteable, not just the line that carries the
+    # marker: the rest of the block is the continuation of the sentence that line
+    # begins, and a loss check that exempted only the first line is what made the
+    # orphan survive in the first place.
+    pointer_lines = set()
+    for idx in range(len(pl["lines"])):
+        if is_history_pointer(pl["lines"][idx]):
+            pointer_lines.update(range(idx, history_block_end(pl["lines"], idx)))
     missing = []
     for i, l in enumerate(pl["lines"]):
         if not l.strip():
@@ -265,7 +309,7 @@ def main() -> int:
         # A history pointer is the one thing a run is ALLOWED to rewrite: its
         # wording tracks the moving boundary by design. Everything else must
         # survive verbatim in one of the two files.
-        if is_history_pointer(l):
+        if i in pointer_lines:
             continue
         if l not in live_body and l not in arch_body:
             missing.append((i + 1, l[:90]))
