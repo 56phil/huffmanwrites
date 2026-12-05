@@ -12,6 +12,15 @@
 
 ---
 
+### Models — 05DEC26 — two local models removed on the bench's verdict
+
+- **`qwen3.8:27b-mlx` and `granite4.2:30b` deleted from Ollama at Philip's instruction** (`ollama rm`), leaving `qwen4:35b-a3b-nvfp4`, `gemma4:26b-mlx` and `phonon:latest`. The full bench ran first (`/tmp/bench-05dec.json`): `qwen4:35b-a3b-nvfp4` 35.9 GB disk, 24.5 GB resident at 262144, 51.7 tok/s decode, 999 tok/s prefill, 9/10 facts, one multi-emdash; `qwen3.8:27b-mlx` 18.2 GB, 18.5 GB, 30.1, 448, 9/10, clean prose; `gemma4:26b-mlx` 18.3 GB, 18.3 GB, 71.6, 2239, 9/10, one stranded preposition and one multi-emdash; `granite4.2:30b` 17.7 GB, **52.6 GB at its declared 131072**, 15.6, 313, **0/10 in 198 s**, needle miss at 4096.
+- **All three reasoning models missed the same fact and each with a different wrong year:** Carter's translation **1749** (qwen4) and her death **1826** (qwen3.8) and **1765** (gemma) against 1758 and 1806. That is the fabricated-attribution class the quotation gates exist for, and it is why a 9/10 is not a pass.
+- **No runner depended on either model.** Every runner and `publish-report.sh` set `ANTHROPIC_MODEL="deepseek-v4.1-flash:cloud"` (checked across `scripts/`), so removing them changed no job. An earlier statement in this session that qwen3.8 was "the model the seven AI jobs run" was wrong and is corrected here: the local set is for work a person is watching, and the bench measures a hypothetical seat.
+- **`scripts/bench-models.py`'s usage example** now names `qwen4:35b-a3b-nvfp4`, because the `qwen3.8` example would fail on a model that is no longer installed; `CLAUDE.md`'s bench paragraph now records the removals and marks its 10/10 sentence as that run's result.
+
+---
+
 ### Letters — 05DEC26 — Stoic Saturday: The Correction
 
 - **Published `content/posts/digests/stoic-saturday-the-correction.md`**, dated `2026-12-05T05:53:00-06:00`, on Marcus Aurelius, *Meditations* 8.16 (trans. George Long, 1862): changing an opinion is as free an act as keeping it. The week's documents carry the argument: thirteen Section 301 determinations in one day's register, Presidential Determination 2027-05 on Syria, the Commerce order against RETN US LLC, against a week in which neither appellate court filed an opinion and the Treasury's rate file returned 404 twice.

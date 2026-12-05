@@ -39,7 +39,7 @@ jobs quote documents they have fetched, and a writer with no reliable memory of
 a name is a writer that fills the gap with something plausible.
 
 Run:  python3 scripts/bench-models.py
-      python3 scripts/bench-models.py --models qwen3.8:27b-mlx --quick
+      python3 scripts/bench-models.py --models qwen4:35b-a3b-nvfp4 --quick
       python3 scripts/bench-models.py --json /tmp/bench.json
 """
 from __future__ import annotations
