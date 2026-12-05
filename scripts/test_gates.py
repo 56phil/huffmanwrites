@@ -9145,6 +9145,104 @@ class TestMuskMoneyReport(unittest.TestCase):
         self.assertIn("do not edit", lowered)
 
 
+    def test_schedule_e_is_summed_across_every_cursor(self):
+        # One request returned America PAC's 4,700 rows as "100 row(s),
+        # $15,291,550 summed" on 2026-12-05 — a page printed where the piece
+        # prints a total. `page=` is not pagination on this endpoint: it returns
+        # the first page again, and the first fix multiplied one page into
+        # $718,702,836 against the committee's own $86,818,998.60. The cursor is
+        # `pagination.last_indexes`, and it must be handed back.
+        mod = load("fec-spending-pack")
+        seen = []
+
+        def fake(key, path, **params):
+            seen.append(params)
+            n = len(seen)
+            return {"results": [{"candidate_name": "SMITH, A",
+                                 "support_oppose_indicator": "S",
+                                 "expenditure_amount": 10,
+                                 "expenditure_date": "2026-11-01"}],
+                    "pagination": {"count": 3,
+                                   "last_indexes": ({"last_index": str(n),
+                                                     "last_expenditure_date": "2026-11-01"}
+                                                    if n < 3 else {})}}
+
+        import unittest.mock as mock
+        with mock.patch.object(mod, "api", fake):
+            got = mod.independent_expenditures("k", "C00000000")
+        self.assertEqual([p.get("last_index") for p in seen], [None, "1", "2"])
+        self.assertEqual(got["count"], 3)
+        self.assertEqual(got["server_count"], 3)
+        self.assertEqual(got["pages"], 3)  # requests, not page numbers
+        self.assertEqual(got["sum"], 30)
+
+    def test_a_cursor_that_does_not_advance_cannot_loop(self):
+        # The API echoes the cursor it was given on the last page. A loop that
+        # treated a repeated cursor as "more" would never end, and a scheduled
+        # run that never ends publishes nothing.
+        mod = load("fec-spending-pack")
+        calls = []
+
+        def fake(key, path, **params):
+            calls.append(params)
+            return {"results": [{"expenditure_amount": 5}],
+                    "pagination": {"count": 99,
+                                   "last_indexes": {"last_index": "7",
+                                                    "last_expenditure_date": "2026-11-01"}}}
+
+        import unittest.mock as mock
+        with mock.patch.object(mod, "api", fake):
+            got = mod.independent_expenditures("k", "C00000000")
+        self.assertEqual(len(calls), 2)  # the echo is recognised as no progress
+        self.assertEqual(got["sum"], 10)
+
+    def test_a_cross_check_against_the_committees_own_total(self):
+        # The guard that would have caught the page= loop: $718,702,836 of
+        # Schedule E against a totals endpoint reporting $86,818,998.60 is a
+        # broken read, and two percent separates rounding from a duplicated page.
+        mod = load("fec-spending-pack")
+        self.assertTrue(mod.ie_disagreement(718_702_836, 86_818_998.60))
+        self.assertFalse(mod.ie_disagreement(86_818_998.60, 86_818_998.60))
+        self.assertFalse(mod.ie_disagreement(313_379_877, 313_400_000))
+        self.assertFalse(mod.ie_disagreement(313_379_877, None))
+        self.assertFalse(mod.ie_disagreement(313_379_877, 0))
+
+    def test_a_throttled_request_is_waited_out(self):
+        # api.data.gov allows 120 calls a minute, and paging costs about 120.
+        # The first full run lost SLF PAC's Schedule E and every Texas PAC
+        # section to a 429 that arrived mid-run and was treated as a dead
+        # source. Retry-After is the wait, and the call succeeds after it.
+        mod = load("fec-spending-pack")
+        calls = []
+
+        class Body:
+            def read(self):
+                return b'{"results": [], "pagination": {"pages": 1}}'
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+        def fake_open(req, timeout=60):
+            calls.append(req.full_url)
+            if len(calls) == 1:
+                raise mod.urllib.error.HTTPError(
+                    req.full_url, 429, "Too Many Requests",
+                    {"Retry-After": "3"}, None)
+            return Body()
+
+        waits = []
+        import unittest.mock as mock
+        with mock.patch.object(mod.urllib.request, "urlopen", fake_open), \
+                mock.patch.object(mod.time, "sleep", waits.append):
+            got = mod.api("k", "/x/")
+        self.assertEqual(got["pagination"]["pages"], 1)
+        self.assertEqual(waits, [3])
+        self.assertEqual(len(calls), 2)
+
+
 class TestDigestCampaign(unittest.TestCase):
     """The send needs an owner, because on 2026-11-07 it had none.
 

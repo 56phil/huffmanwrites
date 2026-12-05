@@ -27,10 +27,13 @@ What it prints, per committee:
    yet in the API and the piece must say "the filing reports $158 million from
    an intermediary; the itemized receipt is not yet published" rather than
    guessing at the payer.
-4. **Independent expenditures** — America PAC's Schedule E totals by candidate,
-   split support/oppose. Schedule E is reported on 24- and 48-hour notices as
-   the money goes out, so this is the only part of the picture that is complete
-   *before* the post-general deadline.
+4. **Independent expenditures** — each committee's Schedule E totals by
+   candidate, split support/oppose, read to the **last cursor** rather than the
+   newest hundred rows (a single request printed America PAC's 4,700 rows as
+   "100 row(s), $15,291,550 summed" until 2026-12-05, against the $86,818,998.60
+   its own totals endpoint reports). Schedule E is reported on
+   24- and 48-hour notices as the money goes out, so this is the only part of
+   the picture that is complete *before* the post-general deadline.
 
 A source that fails prints `SOURCE UNAVAILABLE <reason>` and does not abort the
 run: a pack with a stated gap is honest, and a job that dies on one host hiccup
@@ -54,6 +57,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -62,6 +66,11 @@ from pathlib import Path
 BASE = "https://api.open.fec.gov/v1"
 USER_AGENT = "huffmanwrites-fec-pack/1.0 (+https://www.huffmanwrites.org)"
 CYCLE = 2026
+# A page cap, not a page target: the two big committees carry 11,462 Schedule E
+# rows between them on 2026-12-05, so the loop follows `pagination.pages` and
+# this only stops a run that would never finish.
+RATE_LIMIT_ATTEMPTS = 4
+MAX_PAGES = 400
 
 # Verified against the API on 2026-11-02, not recalled. Every id here was
 # reached by a query that returned the committee's own registered name; see the
@@ -113,30 +122,85 @@ def _key() -> "str | None":
 
 
 def api(key: str, path: str, **params) -> dict:
-    """One GET against the OpenFEC API. Raises SourceError, never returns junk."""
+    """One GET against the OpenFEC API. Raises SourceError, never returns junk.
+
+    A throttled request is waited out and repeated, because paging makes this
+    collector cost about 120 calls and api.data.gov allows **120 a minute** on
+    an upgraded key (`X-Ratelimit-Limit: 60` was the per-minute budget on
+    2026-12-05, with `Retry-After: 27`). Before paging, a dozen calls never came
+    close; now the first full run lost Senate Leadership Fund's whole Schedule E
+    and every Texas PAC section to a 429 that arrived in the middle of the run.
+    """
     global REQUESTS
     params.setdefault("api_key", key)
     url = BASE + path + "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    REQUESTS += 1
-    try:
-        with urllib.request.urlopen(req, timeout=60) as resp:
-            return json.loads(resp.read())
-    except urllib.error.HTTPError as e:
-        body = ""
+    for attempt in range(1, RATE_LIMIT_ATTEMPTS + 1):
+        req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+        REQUESTS += 1
         try:
-            body = e.read().decode("utf-8", "replace")
-        except Exception:
-            pass
-        if e.code == 403 and "API_KEY_INVALID" in body:
-            raise SourceError("403 API_KEY_INVALID — the FEC key does not authenticate")
-        if e.code == 403 and "API_KEY_MISSING" in body:
-            raise SourceError("403 API_KEY_MISSING — no FEC key reached the request")
-        if e.code == 429:
-            raise SourceError("429 throttled by api.data.gov")
-        raise SourceError(f"HTTP {e.code} from api.open.fec.gov")
-    except (urllib.error.URLError, TimeoutError, OSError) as e:
-        raise SourceError(f"could not reach api.open.fec.gov ({e})")
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                return json.loads(resp.read())
+        except urllib.error.HTTPError as e:
+            body = ""
+            try:
+                body = e.read().decode("utf-8", "replace")
+            except Exception:
+                pass
+            if e.code == 403 and "API_KEY_INVALID" in body:
+                raise SourceError("403 API_KEY_INVALID — the FEC key does not authenticate")
+            if e.code == 403 and "API_KEY_MISSING" in body:
+                raise SourceError("403 API_KEY_MISSING — no FEC key reached the request")
+            if e.code == 429:
+                if attempt >= RATE_LIMIT_ATTEMPTS:
+                    raise SourceError("429 throttled by api.data.gov after "
+                                      f"{attempt} attempt(s)")
+                try:
+                    wait = int(e.headers.get("Retry-After") or 20)
+                except (TypeError, ValueError):
+                    wait = 20
+                time.sleep(min(max(wait, 1), 90))
+                continue
+            raise SourceError(f"HTTP {e.code} from api.open.fec.gov")
+        except (urllib.error.URLError, TimeoutError, OSError) as e:
+            raise SourceError(f"could not reach api.open.fec.gov ({e})")
+
+
+def pages(key: str, path: str, **params) -> "tuple[list[dict], int, int]":
+    """Every row the query has, following the API's own keyset cursor.
+
+    Measured 2026-12-05: this collector used to read one `per_page=100` request,
+    so America PAC's Schedule E came back as "100 row(s), $15,291,550 summed" —
+    the newest hundred rows printed where the piece prints a total.
+
+    **`page=` is not pagination on the schedule endpoints.** Handing it a page
+    number returns the first page again, so a loop over `page` multiplies one
+    page: the first attempt at this fix reported America PAC's $86,818,998.60
+    of independent expenditures as $718,702,836 across "48 pages", and the only
+    thing that showed it was the committee's own totals endpoint. What the API
+    returns is `pagination.last_indexes`, and passing that dict back is the next
+    page; the loop ends when a response carries no cursor, and `MAX_PAGES` stops
+    a cursor that never advances.
+    """
+    rows: "list[dict]" = []
+    cursor: "dict" = {}
+    requests = 0
+    server_count = 0
+    while True:
+        d = api(key, path, **{**params, **cursor})
+        requests += 1
+        batch = d.get("results") or []
+        rows.extend(batch)
+        pager = d.get("pagination") or {}
+        server_count = int(pager.get("count") or len(rows))
+        nxt = {k: v for k, v in (pager.get("last_indexes") or {}).items() if v}
+        if not batch or not nxt.get("last_index") or requests >= MAX_PAGES:
+            break
+        if nxt == cursor:
+            break
+        cursor = nxt
+    global ROWS
+    ROWS += len(rows)
+    return rows, requests, server_count
 
 
 def money(value) -> str:
@@ -173,12 +237,10 @@ def filings(key: str, committee_id: str, limit: int = 8) -> "list[dict]":
 
 def musk_receipts(key: str, committee_id: str, limit: int = 10) -> dict:
     """Schedule A rows whose contributor name contains MUSK, for this cycle."""
-    d = api(key, "/schedules/schedule_a/", committee_id=committee_id,
-            contributor_name="MUSK", two_year_transaction_period=CYCLE,
-            per_page=100, sort="-contribution_receipt_amount")
-    global ROWS
-    raw = d.get("results") or []
-    ROWS += len(raw)
+    raw, page_count, server_count = pages(
+        key, "/schedules/schedule_a/", committee_id=committee_id,
+        contributor_name="MUSK", two_year_transaction_period=CYCLE,
+        per_page=100, sort="-contribution_receipt_amount")
     # The API's `contributor_name` filter is a substring match, so "MUSK"
     # also returns MUSKAR, MUSKE, MUSKER and MUSKETT — measured on SLF PAC's
     # 166 rows, where the strict filter keeps 2. Filtering here rather than
@@ -191,7 +253,9 @@ def musk_receipts(key: str, committee_id: str, limit: int = 10) -> dict:
     dates = sorted(r.get("contribution_receipt_date") or "" for r in rows)
     return {
         "count": len(rows),
-        "raw_count": d.get("pagination", {}).get("count") or len(raw),
+        "raw_count": len(raw),
+        "server_count": server_count,
+        "pages": page_count,
         "rows": rows[:limit],
         "sum": total,
         "first": dates[0] if dates else None,
@@ -200,14 +264,21 @@ def musk_receipts(key: str, committee_id: str, limit: int = 10) -> dict:
     }
 
 
-def independent_expenditures(key: str, committee_id: str, top: int = 12) -> dict:
-    """Schedule E in this cycle: totals by candidate, support vs oppose."""
-    d = api(key, "/schedules/schedule_e/", committee_id=committee_id,
-            two_year_transaction_period=CYCLE, per_page=100,
-            sort="-expenditure_date")
-    global ROWS
-    rows = d.get("results") or []
-    ROWS += len(rows)
+def independent_expenditures(key: str, committee_id: str) -> dict:
+    """Schedule E in this cycle: totals by candidate, support vs oppose.
+
+    Notice rows only. A periodic report re-reports every expenditure that was
+    already noticed with a 24- or 48-hour filing, so summing all of Schedule E
+    double counts: measured 2026-12-05, Texas PAC's rows summed $313,379,877
+    against $181,850,225 in notices, and the FEC's own committee total agrees
+    with the notices to the cent. `cycle=` is also the filter that works here;
+    `two_year_transaction_period=` is ignored on this endpoint and returned the
+    2024 presidential cycle as well.
+    """
+    rows, page_count, server_count = pages(
+        key, "/schedules/schedule_e/", committee_id=committee_id,
+        cycle=CYCLE, is_notice="true", per_page=100,
+        sort="-expenditure_date")
     per: "dict[tuple, float]" = {}
     for r in rows:
         k = (r.get("candidate_name"), r.get("support_oppose_indicator"))
@@ -216,13 +287,32 @@ def independent_expenditures(key: str, committee_id: str, top: int = 12) -> dict
     dates = sorted(r.get("expenditure_date") or "" for r in rows)
     return {
         "count": len(rows),
-        "raw_count": d.get("pagination", {}).get("count") or len(raw),
+        "server_count": server_count,
+        "pages": page_count,
         "sum": sum(per.values()),
-        "per": ordered[:top],
+        "per": ordered,
         "first": dates[0] if dates else None,
         "last": dates[-1] if dates else None,
         "support_oppose": {k: k for k in ("S", "O")},
     }
+
+
+def ie_disagreement(summed: float, reported) -> bool:
+    """True when Schedule E's sum and the committee's own total disagree.
+
+    The cross-check that catches a broken read. On 2026-12-05 a `page=` loop
+    returned the first page 48 times and summed America PAC's $86,818,998.60 as
+    $718,702,836; every line of the pack looked plausible, and only the totals
+    endpoint said otherwise. Two percent is wider than a filing's rounding and
+    far narrower than a duplicated page.
+    """
+    try:
+        reported = float(reported)
+    except (TypeError, ValueError):
+        return False
+    if not reported:
+        return False
+    return abs(float(summed) - reported) > max(1.0, reported * 0.02)
 
 
 def main() -> int:
@@ -267,6 +357,9 @@ def main() -> int:
             GAPS.append(f"{c['label']} Schedule A: {e}")
         try:
             block["sched_e"] = independent_expenditures(key, c["id"])
+            totals = api(key, f"/committee/{c['id']}/totals/", cycle=CYCLE)
+            block["sched_e"]["reported_total"] = (
+                (totals.get("results") or [{}])[0].get("independent_expenditures"))
         except SourceError as e:
             block["sched_e"] = None
             GAPS.append(f"{c['label']} Schedule E: {e}")
@@ -331,9 +424,18 @@ def main() -> int:
         elif not e["count"]:
             print("   independent expenditures: 0 rows in this cycle")
         else:
-            print(f"   independent expenditures: {e['count']} row(s), "
-                  f"{money(e['sum'])} summed, {e['first']} … {e['last']}")
-            for (cand, so), amt in e["per"]:
+            print(f"   independent expenditures: {e['count']} row(s) over "
+                  f"{e['pages']} request(s), {money(e['sum'])} summed, "
+                  f"{e['first']} … {e['last']}")
+            if e["server_count"] > e["count"]:
+                print(f"     NOTE: the API reports {e['server_count']} row(s) and this "
+                      f"read {e['count']}; the sum is short by what was not read")
+            if ie_disagreement(e["sum"], e.get("reported_total")):
+                print(f"     NOTE: the committee's own totals report "
+                      f"{money(e['reported_total'])} of independent expenditures; "
+                      f"Schedule E summed {money(e['sum'])} — read this before "
+                      f"quoting either")
+            for (cand, so), amt in e["per"][:12]:
                 side = {"S": "for", "O": "against"}.get(so, so)
                 print(f"     {money(amt):>14}  {side:8} {cand}")
         print()
@@ -350,6 +452,10 @@ def main() -> int:
     print(" can lag the summary: a committee whose summary reports large")
     print(" receipts may have zero itemized rows here. Say that plainly in the")
     print(" piece; do not infer the payer from the summary.")
+    print(" Independent expenditures are the 24- and 48-hour notice rows. A")
+    print(" periodic report re-reports what was already noticed, so a sum over")
+    print(" every Schedule E row double counts; the notice sum is what the")
+    print(" committee's own totals endpoint reports.")
     print()
     print(f"coverage: {REQUESTS} requests, {ROWS} rows")
     return 0 if len(GAPS) < len(COMMITTEES) * 4 else 1
