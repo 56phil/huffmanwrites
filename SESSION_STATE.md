@@ -12,6 +12,28 @@
 
 ---
 
+### Letters — 05DEC26 — Stoic Saturday: The Correction
+
+- **Published `content/posts/digests/stoic-saturday-the-correction.md`**, dated `2026-12-05T05:53:00-06:00`, on Marcus Aurelius, *Meditations* 8.16 (trans. George Long, 1862): changing an opinion is as free an act as keeping it. The week's documents carry the argument: thirteen Section 301 determinations in one day's register, Presidential Determination 2027-05 on Syria, the Commerce order against RETN US LLC, against a week in which neither appellate court filed an opinion and the Treasury's rate file returned 404 twice.
+- **The Friday window was missed and this letter was written Saturday morning at 04:40, after `digest-draft-watch` had alerted three times on 04DEC26** (12:00, 16:41, 19:52, each exit 1) and `weekly-integrity`'s 21:00 sweep found no letter to schedule. It is published on Philip's instruction ("Go") after review of the draft, which is the order the skill requires: review, then publish, because publishing is the approval and sends the campaign.
+- **Gates, all run on the file after the plates were installed:** `check-emdashes --file` 2 counted; `check-prepositions --file` 0; `check-quotes --file` 1 attribution, checkable; `check-links --check` clean and `--online --titles` 8/8 ok, 0 dead; the ten cited site pages all answer 200; `check-content-frontmatter --file` OK; `check-report-frontmatter --file` OK except the expected "date ahead of the clock" for the 05:53 embargo; `check-hero-paths` 561 paths OK; `check-series-posts` 95 installments OK; `hugo --gc --minify --buildFuture` renders the page with its title and both plates. The three Federal Register quotations were verified verbatim on the fetched documents, and 8.16 against the linked Wikisource page.
+- **Plate 169-correction** generated from the same seed for both ratios (1536×1024, 1024×1280), graded to navy: shadow mean (16.9, 26.7, 50.6) and (17.9, 28.2, 53.8) against (19, 30, 57).
+
+---
+
+### SITREP — 04DEC26 — no edition; the writer failed twice on the cloud model's network
+
+- **`sitrep-2026-12-04.md` does not exist.** The 06:00 run reached the pack (91 lines, 16 sources unavailable) and then the writer exited 1 on `API Error: 502 … dial tcp: lookup ollama.com: no such host`; a 18:35 re-run reached a fuller pack (237 lines) and failed again on `dial tcp 34.36.133.15:443: i/o timeout`. Local Ollama answered throughout; the cloud model was unreachable. `sitrep-watchdog` alerted at 07:00 and repeated at every check, suppressed after the first.
+- **No catch-up was attempted, and that is the decision.** `daily-sitrep-runner.sh` sets `TODAY="$(date '+%Y-%m-%d')"` with no override, so publishing 12-04 today would need a runner change; more importantly a pack built on 12-04's figures labelled as 12-05 would be stale in a way no gate can see. It stands as a visible gap. The 12-05 run is unattended at 06:00; both network paths were verified reachable at 04:35 (local `0.40.21`, `ollama.com` 200 in 0.2 s).
+
+---
+
+### Scripts — 05DEC26 — removed a misspelled duplicate of the Ollama probe
+
+- **`scripts/olloma-probe.sh` deleted (`9d94d45`).** Commit `0b6ec67` ("new script: ollama-probe.sh") added a 45-line re-implementation with the name misspelled in the filename, the function and every path, and with `$OLLOMA_PROBE_OPEN` and `$OLLOMA_APP` undefined, so its reopen step ran an empty command and was swallowed by `|| true`. No runner sourced it: all eleven source `scripts/ollama-probe.sh` and call `ollama_require`, and `TestOllamaProbe` covers the real one.
+
+---
+
 ### Books — 03DEC26 — *Letters*: the seal is whole, bought by cropping the plate's left edge
 
 - **`cover/Assets/base.png` cropped 58 px on the left**, 848×1264 → 790×1264, which is the 5:8 face exactly. The `cover` fit then has nothing horizontal to crop, so the wax seal survives at the trim instead of losing its outer rim to the 55 px side-crop that `cover` fit applied to a 0.671 plate. The removed strip sits under the 0.75 in spine-colour band and is invisible on the cover.
