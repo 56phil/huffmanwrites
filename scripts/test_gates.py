@@ -4783,6 +4783,24 @@ class TestSatireEditionNote(unittest.TestCase):
         # "sarcasm" into "irony" or "light humour" and call it the same request.
         self.assertIn('"Add a dose of sarcasm."', self.note("2026-12-07"))
 
+    def test_it_names_the_subject_philip_hoped_for(self):
+        # Philip, 2026-12-06: "I hope it's about Jensen Huang's visit to Capitol
+        # Hill last week." The event is inside the seven-day window (House
+        # interviews Dec 1-2, Senate Banking Dec 3), so the subject can be named
+        # without stretching the skill's freshness rule.
+        text = self.note("2026-12-07")
+        self.assertIn("Jensen Huang", text)
+        self.assertIn("Senate Banking Committee hearing of December 3, 2026", text)
+
+    def test_the_subject_preference_does_not_weaken_the_sourcing_rules(self):
+        # A named subject is the strongest possible invitation to write from
+        # memory, because the story is everywhere. The note has to close that
+        # door explicitly, and keep the thin-week escape hatch.
+        text = self.note("2026-12-07")
+        self.assertIn("cite only pages you fetched", text)
+        self.assertIn("do not fill a gap from memory", text)
+        self.assertIn("write the shorter piece or abort", text)
+
     def test_it_defines_sarcasm_as_praise_the_record_refutes(self):
         # The operational definition is the part the writer can execute: state
         # the compliment flatly, let the fetched fact reverse it in the same

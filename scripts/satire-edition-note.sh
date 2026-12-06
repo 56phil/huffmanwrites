@@ -19,8 +19,25 @@ satire_edition_note() {
     case "${1:-}" in
         2026-12-07)
             cat <<'NOTE'
-ONE DIRECTION FOR THIS INSTALLMENT, AND FOR NO OTHER: Philip, 2026-12-06:
-"Add a dose of sarcasm."
+TWO DIRECTIONS FOR THIS INSTALLMENT, AND FOR NO OTHER.
+
+FIRST, THE SUBJECT. Philip, 2026-12-06: he hopes the piece is about Jensen
+Huang's week on Capitol Hill. Take it as the subject: the House Foreign Affairs
+and China Select Committee interview of December 1 and 2, 2026, and the Senate
+Banking Committee hearing of December 3, 2026. It is inside the seven-day window
+the brief requires, so the subject rule is satisfied rather than stretched.
+
+Read the reporting yourself and cite only pages you fetched, each with its own
+publication date in the Sources list. Every fact still comes from a fetched
+page; do not fill a gap from memory because the story is famous. The brief's
+thin-week rule is not waived: if the record genuinely cannot carry the piece at
+the standard this job demands, write the shorter piece or abort rather than
+invent. The target remains the conduct and the record. The affair is part of the
+testimony and may be named where it bears on the conduct; the brief's rule
+against mocking appearance, family, or anything a person cannot choose still
+governs.
+
+SECOND, THE TONE. Philip, 2026-12-06: "Add a dose of sarcasm."
 
 What that means in this brief's terms. Sarcasm is praise that the record is
 about to refute. State the compliment flatly, in the same serious register the
