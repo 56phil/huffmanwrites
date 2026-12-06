@@ -12,6 +12,16 @@
 
 ---
 
+### Essay — 06DEC26 — The Clinic of the Stoa (what a Stoic psychotherapy would contain)
+
+- **Published `content/posts/essays/clinic-of-the-stoa.md`, "The Clinic of the Stoa," 2,692 words whole-file**, dated 2026-12-06T07:05:00-06:00, with a new plate pair, `171-clinic-of-the-stoa_16x9.webp` / `_4x5.webp` (worn marble steps rising toward gold light).
+- **What it is:** a design document rather than a comparison. Theory of pathology (the passion as a false value judgment; impression against assent; the four passion families; preferred indifferents), three clinical repairs the ancient version needs (grief and attachment, trauma, the sage against the *prokopton*), a five-column formulation table worked through an anger case, an exercise package table (attention, assent, action, maintenance) mapped to modern analogues, the school structure and three outcome axes, six failure modes, the evidence status (components supported, package untested), and the normative debt: Stoic therapy keeps the ethics CBT dropped, and the ethics rests on a cosmology most clients will not accept.
+- **The debt is the argument.** Three honest options are named: naturalistic eudaimonism (Gill), the cosmology disclosed as optional, or the norm admitted as chosen. The essay closes on the Adler parallel already published: social interest was Adler's measure and he never justified it; a Stoic system has a better answer available but cannot assume the cosmology that carries it. Linked to [The Emperor and the Physician](/posts/essays/emperor-and-physician/).
+- **No direct quotations anywhere in the piece**, which is the sourcing decision that makes it safe: every ancient doctrine is paraphrased, and Chrysippus is cited through Long and Sedley. The sources list carries Epictetus (Oldfather), Marcus (Long), Seneca (Basore), Musonius (Lutz), Long and Sedley, Sorabji, Nussbaum, Hadot, Gill, Robertson, Pigliucci, Ellis, Beck, and Hayes. Ellis's debt to Epictetus and Beck's citation of the Stoics are stated as lineage, not as quotation.
+- **Gates, run on the final file:** `hugo --gc --minify` renders `/posts/essays/clinic-of-the-stoa/` with its own `<title>` and both 171 plates; `check-emdashes --file` 0 counted; `check-prepositions --file` 0; `check-content-frontmatter` OK (372 files); `check-hero-paths` OK (573 paths); `check-report-frontmatter --attribution-corpus` OK (361 posts); `check-quote-names --online --file` 0 details; `check-links --online --titles --file` 1 ok, 0 dead (the internal link; the Wikisource source URL was fetched separately and answers); `check-render-integrity` 786 pages, 362 related blocks ranked.
+
+---
+
 ### Essay — 06DEC26 — The Emperor and the Physician (Marcus Aurelius and Alfred Adler in an imagined dialogue)
 
 - **Published `content/posts/essays/emperor-and-physician.md`, "The Emperor and the Physician," 2,930 words whole-file**, dated 2026-12-06T06:45:00-06:00, with a new hero plate pair, `170-emperor-and-physician_16x9.webp` / `_4x5.webp` (two marble seats facing each other across a stone floor, a gold filament between them).
