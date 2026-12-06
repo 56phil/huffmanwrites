@@ -12,6 +12,16 @@
 
 ---
 
+### Essay — 06DEC26 — The Emperor and the Physician (Marcus Aurelius and Alfred Adler in an imagined dialogue)
+
+- **Published `content/posts/essays/emperor-and-physician.md`, "The Emperor and the Physician," 2,930 words whole-file**, dated 2026-12-06T06:45:00-06:00, with a new hero plate pair, `170-emperor-and-physician_16x9.webp` / `_4x5.webp` (two marble seats facing each other across a stone floor, a gold filament between them).
+- **What it is:** an imagined dialogue in six movements (judgment, childhood, the city, the goal, death, practice), then a structural comparison. Shared ground: emotion as judgment or aim, the person as an undivided whole, *oikeiosis* against *Gemeinschaftsgefühl*, and philosophy as a practice. The break: Marcus has a cosmos and Adler has a clinic; Adler's fictions come from Vaihinger and are judged by use, not truth; the Stoic sage needs nothing while Adler's healthy person is constituted by relationships. The close: the emperor supplies the standard, the physician the method.
+- **Sourcing rules stated in the piece and kept.** The dialogue did not happen; the opening note says the positions are drawn from the written work and the words are the author's. Marcus Aurelius is quoted only from George Long's 1862 translation, and both quotations were verified as substrings of the Wikisource Book VIII text: "it is not this thing that disturbs thee, but thy own judgment about it…" (8.47) and "Men exist for the sake of one another. Teach them then, or bear with them" (8.59). Adler is paraphrased throughout, never quoted, so no unsourced rendering appears between quotation marks. Böhringer's 1977 thesis (Adler as a Stoic, knowingly or not) is cited, not quoted.
+- **The structural claim has a source:** Hannes Böhringer, "Alfred Adler, Nietzsche und die Stoa," *Philosophisches Jahrbuch* 84 (1977), 318–340. The essay treats it as a reading, not as evidence of influence: The debts usually named for Adler are Kant, Nietzsche, and Vaihinger, and nothing in his work shows a reading of Epictetus.
+- **Gates, run on the final file after the last edit:** `hugo --gc --minify` renders `/posts/essays/emperor-and-physician/` with its own `<title>` and both 170 plates; `check-content-frontmatter` OK (371 files); `check-hero-paths` OK (571 paths); `check-report-frontmatter --attribution-corpus` OK (360 posts); `check-links --online --titles --file` 3 ok, 0 dead; `check-quote-names --online --file` 0 details; `check-emdashes --file` 0 counted; `check-prepositions --file` 0; `check-render-integrity` 784 pages, 361 related blocks ranked. The first build omitted the page because its date was seven minutes ahead of the clock and Hugo's `buildFuture: false` skips it silently; the stamp was moved behind the clock and the page appeared.
+
+---
+
 ### Maintenance — December 6, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
