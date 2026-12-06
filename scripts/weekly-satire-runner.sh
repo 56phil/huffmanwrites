@@ -105,6 +105,22 @@ if [ "${WEEKLY_SATIRE_IGNORE_GUARDS:-0}" != "1" ] && [[ "$TODAY" < "2026-11-03" 
   exit 0
 fi
 
+# One installment can carry a direction of its own — a tone Philip asked for,
+# say. The dated case lives in scripts/satire-edition-note.sh rather than in the
+# skill, which is read on every run of an open-ended series and would therefore
+# apply the direction every Monday for the rest of it. No note on the date means
+# no change to the prompt at all, which is the normal case. The documented smoke
+# override (WEEKLY_SATIRE_PROMPT) stays exactly as given: a note tacked onto it
+# would make the probe answer a different question than the one it was written
+# for.
+EDITION_NOTE="$(bash "$REPO/scripts/satire-edition-note.sh" "$TODAY")"
+if [ -n "$EDITION_NOTE" ] && [ -z "${WEEKLY_SATIRE_PROMPT:-}" ]; then
+  PROMPT="$PROMPT
+
+$EDITION_NOTE"
+  echo "$(stamp): this installment carries a dated note from scripts/satire-edition-note.sh" >> "$OUT_LOG"
+fi
+
 cd "$REPO"
 
 # The article path is bound before anything uses it: the preflight guard, the

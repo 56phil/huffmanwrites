@@ -4755,6 +4755,85 @@ class TestSitrepEditionNote(unittest.TestCase):
         self.assertIn('${SITREP_PROMPT:-}', guard)
 
 
+class TestSatireEditionNote(unittest.TestCase):
+    """A direction that belongs to ONE Weekly Satire installment, injected on its
+    own date and no other.
+
+    Same mechanism, same reason, as TestSitrepEditionNote: the skill is read on
+    every run of an open-ended series, so tone written into it would apply every
+    Monday for the rest of the series. Philip, 2026-12-06: "Add a dose of
+    sarcasm." The note must carry the direction, must bound it (a dose, in the
+    opening and the closing), and must leave every sourcing rule exactly where it
+    was — sarcasm is framing, never a licence to assert.
+    """
+
+    HELP = REPO / "scripts" / "satire-edition-note.sh"
+    RUNNER = REPO / "scripts" / "weekly-satire-runner.sh"
+
+    @staticmethod
+    def note(day: str) -> str:
+        out = subprocess.run(["bash", str(TestSatireEditionNote.HELP), day],
+                             capture_output=True, text=True, check=True)
+        # The heredoc wraps its lines, so an assertion on a phrase that falls
+        # across a newline would fail on formatting rather than on wording.
+        return re.sub(r"\s+", " ", out.stdout)
+
+    def test_it_carries_the_direction_philip_gave(self):
+        # The instruction is quoted verbatim so a later session cannot soften
+        # "sarcasm" into "irony" or "light humour" and call it the same request.
+        self.assertIn('"Add a dose of sarcasm."', self.note("2026-12-07"))
+
+    def test_it_defines_sarcasm_as_praise_the_record_refutes(self):
+        # The operational definition is the part the writer can execute: state
+        # the compliment flatly, let the fetched fact reverse it in the same
+        # paragraph. Without this, "add sarcasm" is a mood, not an instruction.
+        text = self.note("2026-12-07")
+        self.assertIn("praise that the record is about to refute", text)
+        self.assertIn("reverse it inside the same paragraph", text)
+
+    def test_it_bounds_the_dose(self):
+        # Philip asked for a dose, not a bath. The bound is what keeps the piece
+        # legible in print, where a raised eyebrow cannot help.
+        text = self.note("2026-12-07")
+        self.assertIn("A dose, not a bath", text)
+        self.assertIn("opening and the closing", text)
+
+    def test_it_leaves_every_sourcing_rule_untouched(self):
+        # The one thing a tone note must never do is weaken the licence rule.
+        text = self.note("2026-12-07")
+        self.assertIn("never a licence to assert", text)
+        self.assertIn("No invented quotation, number, name, or date", text)
+
+    def test_it_forbids_announcing_the_joke(self):
+        text = self.note("2026-12-07")
+        self.assertIn("Do not announce the sarcasm", text)
+
+    def test_it_does_not_outlive_its_date(self):
+        # A dated case, not a flag: the day before and the day after are silent,
+        # and so is the same date a year later.
+        for day in ("2026-12-05", "2026-12-08", "2026-12-14", "2027-12-07", ""):
+            with self.subTest(day=day):
+                self.assertEqual(self.note(day).strip(), "")
+
+    def test_the_runner_appends_it_to_the_prompt_before_the_writer_runs(self):
+        runner = self.RUNNER.read_text(encoding="utf-8")
+        self.assertIn("satire-edition-note.sh", runner)
+        inject = runner.find("EDITION_NOTE=")
+        prompt = runner.find('PROMPT="', inject)
+        writer = runner.find('claude -p "$PROMPT"')
+        self.assertGreater(inject, 0, "the runner must ask for the note")
+        self.assertGreater(prompt, inject, "the note must reach PROMPT")
+        self.assertGreater(writer, prompt, "and PROMPT must be what the writer runs")
+
+    def test_the_smoke_override_is_not_polluted_by_it(self):
+        # WEEKLY_SATIRE_PROMPT proves the writer is reachable; a tone note on it
+        # would make the probe answer a different question.
+        runner = self.RUNNER.read_text(encoding="utf-8")
+        i = runner.find("EDITION_NOTE=")
+        guard = runner[i:i + 400]
+        self.assertIn('${WEEKLY_SATIRE_PROMPT:-}', guard)
+
+
 class TestSitrepWatchdog(unittest.TestCase):
     """The job that watches for an ABSENCE, not for a failure.
 

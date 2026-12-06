@@ -12,6 +12,15 @@
 
 ---
 
+### Satire — 06DEC26 — a dated sarcasm note for the 07DEC26 installment
+
+- **Philip, 06DEC26: "Add a dose of sarcasm," for tomorrow's piece only.** So the direction lives in a dated case, `scripts/satire-edition-note.sh`, keyed to `2026-12-07`, rather than in `skills/weekly-satire.md`, which is read every Monday for the rest of an open-ended series and would apply the tone forever. The runner asks the script for today's note, appends it to the writer's prompt when one exists, and logs that it did; the normal case is silence. `WEEKLY_SATIRE_PROMPT`, the documented smoke override, is not polluted by it.
+- **What the note tells the writer:** sarcasm is praise the record is about to refute; state the compliment flatly and let the fetched fact reverse it inside the same paragraph. A dose, not a bath: the sarcastic register in the opening and the closing, plain deadpan in the middle. Every sourcing rule is unchanged: framing, never a licence to assert; no invented quotation, number, name, or date may carry a joke; target conduct, not appearance or family; do not announce the sarcasm.
+- **It cannot outlive its date.** `bash scripts/satire-edition-note.sh 2026-12-07` prints the note; `2026-12-14` and every other date print nothing. `TestSatireEditionNote` pins the copy, the bound, the untouched sourcing rules, the silence after the date, the runner's injection order, and the smoke-override guard.
+- **Verified:** `bash -n scripts/weekly-satire-runner.sh` clean; `TestSatireEditionNote` 8 tests OK; `TestSitrepEditionNote`, `TestWeeklySatireSchedule`, and `TestNoTestAssertsAboutToday` OK; full suite 739 tests OK.
+
+---
+
 ### Essay — 06DEC26 — The Clinic of the Stoa (what a Stoic psychotherapy would contain)
 
 - **Published `content/posts/essays/clinic-of-the-stoa.md`, "The Clinic of the Stoa," 2,692 words whole-file**, dated 2026-12-06T07:05:00-06:00, with a new plate pair, `171-clinic-of-the-stoa_16x9.webp` / `_4x5.webp` (worn marble steps rising toward gold light).
