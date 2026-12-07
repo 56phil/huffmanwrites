@@ -1,11 +1,12 @@
 ---
 title: "Books"
 description: "The works of Philip Huffman."
-lastmod: 2026-11-26
+lastmod: 2026-12-07
 ---
 
 Every book here is an argument for the same proposition — that clarity, discipline, and love are not abstractions. They are the work.
 
+{{< book ref="/books/the-excuse-and-the-wall/" >}}
 {{< book ref="/books/profiles-in-compliance/" >}}
 {{< book ref="/books/raisem-right/" >}}
 {{< book ref="/books/by-what-standard/" >}}

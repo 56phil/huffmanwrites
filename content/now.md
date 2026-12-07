@@ -1,14 +1,18 @@
 ---
 title: "Now"
 description: "What I'm working on right now."
-teaser: "***Profiles in Compliance***, ***Raise 'Em Right***, and **By What Standard?** are out now. *The Long Look* begins in January."
+teaser: "***The Excuse and the Wall***, ***Profiles in Compliance***, ***Raise 'Em Right***, and **By What Standard?** are out now. *The Long Look* begins in January."
 date: 2026-07-25T00:00:00Z
-lastmod: 2026-12-03T00:00:00Z
+lastmod: 2026-12-07T00:00:00Z
 ---
 
 *This is a [now page](https://nownownow.com/about), inspired by Derek Sivers. Updated December 2026.*
 
 ---
+
+## Out now: *The Excuse and the Wall*
+
+***The Excuse and the Wall: A Dialogue on Discipline and Its Limits*** is available in hardcover, paperback, and Kindle. It is a companion to *Unstuck*, written for the reader who read it, tried the method, and is still stuck. Eight Tuesday nights at a diner table, eight of the old rules tested against a week that does not cooperate, and three of the mentor's answers that fail on the page. The question the playbook never answers: which obstacle is an excuse, and which is a wall you did not build.
 
 ## Out now: *Profiles in Compliance*
 

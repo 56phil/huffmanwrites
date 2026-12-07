@@ -12,6 +12,18 @@
 
 ---
 
+### Books — 07DEC26 — The Excuse and the Wall is live on Amazon, and on the site
+
+- **Published `content/books/the-excuse-and-the-wall/index.md`, "The Excuse and the Wall: A Dialogue on Discipline and Its Limits"**, `published: 2026-12-06` — the Amazon publication date on all three editions. Philip, 07DEC26: "That book is available on Amazon now. Make the appropriate changes." The page's `description` is the Amazon blurb verbatim, from `~/Developer/LaTeX/AllMyBooks/wall/description.txt` and confirmed against the product page; the body carries the construction note, the eight session titles as TOC headings, and the coda, with a companion link to *Unstuck*.
+- **The cover was already in the repo and referenced by nothing:** `assets/img/books/wall.jpg` was committed on 06DEC26 (`ca471ee`) with no page, no catalogue entry and no state note. It is now the page's `image`.
+- **The hero pair is derived from the cover's own art, not generated.** `cover/assets/base.png` (1500×2400, title-free) was cropped to `assets/img/articles/wall-16x9.webp` (1500×844) and `wall-4x5.webp` (1500×1875), so the hero and the cover show the same photograph; the book's cover direction deliberately departs from the navy/gold house palette, and a generated navy hero would have fought it. `check-hero-paths` reads book images from `assets/` through `resources.Get`.
+- **The three editions, read off the fetched product pages:** hardcover `B0HV3YLPQL` (161 pp, ISBN 979-8149504541), paperback `B0HV2XX8JW` (214 pp, ISBN 979-8149516407), Kindle `B0HV32CZ73` (175 pp). The page's `link` is the Kindle edition (`https://www.amazon.com/dp/B0HV32CZ73`), the same format *Unstuck* links, and the page says all three formats exist.
+- **Every surface that counts books moved from eleven to twelve:** the home hero line (`layouts/index.html`), `content/about.md` ("I've published twelve books"), the All My Books post (frontmatter description, intro, and the catalogue card, which auto-populates from `content/books/`), and `content/now.md` (teaser plus an "Out now" section). `content/books/_index.md` lists the new card first.
+- **Gates, run on the final tree:** `hugo --gc --minify` 647 pages and the page renders its own `<title>`, both hero images and the cover with no `data-missing-image`; `check-hero-paths` OK (576 paths); `check-content-frontmatter` OK (373 files); `check-report-frontmatter --attribution-corpus` OK (361 posts); `check-links --check` OK (6,286 links) and `--online --titles --file` 1 ok, 0 dead; `check-prepositions` and `check-emdashes` 0 on every file touched; `check-render-integrity` OK (787 pages) and `check-gallery-pages` OK. The `og:image` resolves: Hugo publishes the cover at `/img/books/wall.jpg` because the Open Graph partial reads the asset's `RelPermalink`, and the built file is in `public/`.
+- **Not done, deliberately:** no launch essay and no book summary. The book page is the artifact Philip asked for; a summary follows the house format and belongs with the book's first read, not its release.
+
+---
+
 ### Satire — 06DEC26 — a dated direction note for the 07DEC26 installment
 
 - **Philip, 06DEC26: "Add a dose of sarcasm," and he hoped the piece would be about Jensen Huang's Capitol Hill week.** Both are one-off directions, so they live in a dated case, `scripts/satire-edition-note.sh`, keyed to `2026-12-07`, rather than in `skills/weekly-satire.md`, which is read every Monday for the rest of an open-ended series. The runner asks the script for today's note, appends it to the writer's prompt when one exists, and logs that it did; the normal case is silence. `WEEKLY_SATIRE_PROMPT`, the documented smoke override, is not polluted by it.
