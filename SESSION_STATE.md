@@ -35,6 +35,14 @@ Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
 
 ---
 
+### Publishing — 07DEC26 — all three editions of The Excuse and the Wall are in KDP review
+
+- **Status Philip reported:** the hardcover was already under review; the paperback and Kindle were uploaded and entered review the same day. No site change is owed: `content/books/the-excuse-and-the-wall/index.md` says "Available in hardcover, paperback, and Kindle", which was true when the listings went up and is true while the revisions are reviewed.
+- **The one unverified item is which interior the hardcover carries.** The manuscript's 2016 → 2011 correction was made at 05:33 today; a hardcover submitted before that carries the old line in session 2 ("He died in 2016"). Nothing in the repo can tell which file KDP holds, and the fix is the same either way: after approval, KDP's Edit content → replace the interior — page count is unchanged at 161, so the 0.5516 in spine and `hc-cover.pdf` still fit. KDP does not accept a file swap while a submission is in review.
+- **The replacements, verified from the artifacts themselves:** `build/hc/wall-hc.pdf` (161 pp), `build/pb/wall-pb.pdf` (214 pp), `build/kindle/wall.epub` (50,889 words, `check-epub.py` passes); each reads "He died in 2011" and none contains 2016.
+
+---
+
 ### Cover — 07DEC26 — the left stripe on The Excuse and the Wall was a stale asset, not a bad render
 
 - **Symptom:** the title's left edge stripe was missing from the cover shown on the site. **Measured cause:** `assets/img/books/wall.jpg` was an early ebook export — 65 px of ink at 320 dpi, which is the 50 px padding plus 15 px of stripe, i.e. the 0.05 in extension of the first render. The extension was raised to 0.7 in on 06DEC26 15:04 (`1babb7f`, "Extend the spine colour onto the cover"), and every artifact rendered after that carries it: `cover/kindle-cover.jpg` measures 260 px (50 padding + 210 stripe), `cover/pb-cover.png` 210 px inside the front panel, `cover/hc-cover.jpg` 210 px. The print wraps were never wrong; the site simply still pointed at the old picture.
