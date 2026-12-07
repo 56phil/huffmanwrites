@@ -16,7 +16,7 @@
 
 - **The defect the summary review surfaced is corrected in the source:** `content/MainMatter/c2.tex` said "He died in 2016" where c4 says "dead since 2011" and "He died in 2011" and c5 says "I have not answered it since 2011". 2011 is the canonical year on three reads plus c3's "She has not made a pie since 2011", so the single c2 occurrence was the error, not the other three.
 - **All three editions rebuilt and the sentence read back out of each:** `pdftotext` on the hardcover (161 pp) and paperback PDFs and the XHTML inside the Kindle EPUB each carry "He died in 2011"; no 2016 survives anywhere in the text. `make hc pb kindle` all exit 0.
-- **Committed as `8cb9f0a` on branch `father-year-2011` of `56phil/wall`**, pushed. The repo's guard forbids committing to `main` directly, so the branch awaits Philip's merge. The site is unaffected: the published summary repeats no year, and no other site page quotes this passage.
+- **Committed as `8cb9f0a` and merged to `main` of `56phil/wall`** (fast-forward, pushed; local and `origin/main` both at `8cb9f0a`), and the branch `father-year-2011` was deleted on both ends after the merge. The site is unaffected: the published summary repeats no year, and no other site page quotes this passage.
 
 ---
 
