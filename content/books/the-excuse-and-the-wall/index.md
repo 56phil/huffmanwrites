@@ -25,6 +25,8 @@ link: "https://www.amazon.com/dp/B0HV32CZ73"
 lastmod: 2026-12-07
 ---
 
+Read the [summary and review of *The Excuse and the Wall*](/posts/summaries/excuse-and-the-wall-summary/).
+
 # The Excuse and the Wall
 
 **Available in hardcover, paperback, and Kindle.**

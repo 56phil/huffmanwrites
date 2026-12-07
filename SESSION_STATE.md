@@ -12,6 +12,17 @@
 
 ---
 
+### Summary — 07DEC26 — The Excuse and the Wall, summarized and reviewed
+
+- **Published `content/posts/summaries/excuse-and-the-wall-summary.md`**, "The Excuse and the Wall — Huffman", 1,486 words whole-file, `sort_key: "Huffman, Philip - Excuse and the Wall"`, tags philosophy / self-improvement / psychology. The book page now links it, and the summaries hub lists it in order.
+- **Every claim in it was read off the manuscript**, not the design document: `~/Developer/LaTeX/AllMyBooks/wall/content/` was read chapter by chapter for the digest that grounds the piece (Ray's 214-item folder, the forty-second form after eleven days, the four-line wall/story test, the theater/penance/training distinction, the Thursday line, the six missed Tuesdays, the four-line floor, the lumber-yard offer, the coda's rewritten sentence and last line, "I did not stop"). The review quotes the book's own lines sparingly and in its own words elsewhere.
+- **Two honest reservations, not a blurb.** The last session's rescue (assessment advanced, substitute aide accepted, twenty-four hours a week offered) is the softest joint in a book whose claim is about holding a floor while a queue does not move; and the dialogue costs the mentor arguments rather than standing, so his authority is never put at real risk. The clinical thread is noted as deliberately bracketed, not as a flaw.
+- **The closing epigraph is Marcus Aurelius, *Meditations* 5.1 (trans. George Long, 1862), verified as an exact substring of the Wikisource Book V page that is linked**, and the em-dash inside the quotation is exempt. The check-quotes corpus pass reads it as one of 93 attributions and passes.
+- **Gates, run on the final tree:** `hugo --gc --minify` 790 pages and the summary renders its own `<title>`, the Amazon link, the Wikisource link and the book link; `check-emdashes --file` 1 counted (the frontmatter title separator, house form), 1 inside the quotation; `check-prepositions --file` 0 after one rewrite ("a fact the method did not account for" → "a fact the method never included"); `check-quotes` OK (408 files, 93 attributions); `check-content-frontmatter` OK (374 files); `check-report-frontmatter --attribution-corpus` OK (362 posts); `check-links --check` OK (6,289 links) and `--online --titles --file` 2 ok, 0 dead; `check-render-integrity` OK (790 pages, 363 related blocks); `check-hero-paths` OK (576 paths).
+- **One continuity defect found in the manuscript and left for Philip to fix:** Ray's father dies "in 2016" in c2 and "since 2011" in c4 and c5. It is a manuscript error, not a site one; the published summary does not repeat either date.
+
+---
+
 ### Books — 07DEC26 — The Excuse and the Wall is live on Amazon, and on the site
 
 - **Published `content/books/the-excuse-and-the-wall/index.md`, "The Excuse and the Wall: A Dialogue on Discipline and Its Limits"**, `published: 2026-12-06` — the Amazon publication date on all three editions. Philip, 07DEC26: "That book is available on Amazon now. Make the appropriate changes." The page's `description` is the Amazon blurb verbatim, from `~/Developer/LaTeX/AllMyBooks/wall/description.txt` and confirmed against the product page; the body carries the construction note, the eight session titles as TOC headings, and the coda, with a companion link to *Unstuck*.
