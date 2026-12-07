@@ -37,7 +37,7 @@ Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
 
 ### Publishing — 07DEC26 — all three editions of The Excuse and the Wall are in KDP review
 
-- **Status Philip reported:** the hardcover was already under review; the paperback and Kindle were uploaded and entered review the same day. No site change is owed: `content/books/the-excuse-and-the-wall/index.md` says "Available in hardcover, paperback, and Kindle", which was true when the listings went up and is true while the revisions are reviewed.
+- **Status Philip reported:** the hardcover was already under review; the paperback and Kindle were uploaded and entered review the same day, and **the paperback and Kindle were approved later that afternoon**; the hardcover was still in review. No site change is owed: `content/books/the-excuse-and-the-wall/index.md` says "Available in hardcover, paperback, and Kindle", which was true when the listings went up and is true through re-review.
 - **The one unverified item is which interior the hardcover carries.** The manuscript's 2016 → 2011 correction was made at 05:33 today; a hardcover submitted before that carries the old line in session 2 ("He died in 2016"). Nothing in the repo can tell which file KDP holds, and the fix is the same either way: after approval, KDP's Edit content → replace the interior — page count is unchanged at 161, so the 0.5516 in spine and `hc-cover.pdf` still fit. KDP does not accept a file swap while a submission is in review.
 - **The replacements, verified from the artifacts themselves:** `build/hc/wall-hc.pdf` (161 pp), `build/pb/wall-pb.pdf` (214 pp), `build/kindle/wall.epub` (50,889 words, `check-epub.py` passes); each reads "He died in 2011" and none contains 2016.
 
