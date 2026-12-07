@@ -12,6 +12,14 @@
 
 ---
 
+### Book — 07DEC26 — Ray's father died in 2011, and the manuscript now says so
+
+- **The defect the summary review surfaced is corrected in the source:** `content/MainMatter/c2.tex` said "He died in 2016" where c4 says "dead since 2011" and "He died in 2011" and c5 says "I have not answered it since 2011". 2011 is the canonical year on three reads plus c3's "She has not made a pie since 2011", so the single c2 occurrence was the error, not the other three.
+- **All three editions rebuilt and the sentence read back out of each:** `pdftotext` on the hardcover (161 pp) and paperback PDFs and the XHTML inside the Kindle EPUB each carry "He died in 2011"; no 2016 survives anywhere in the text. `make hc pb kindle` all exit 0.
+- **Committed as `8cb9f0a` on branch `father-year-2011` of `56phil/wall`**, pushed. The repo's guard forbids committing to `main` directly, so the branch awaits Philip's merge. The site is unaffected: the published summary repeats no year, and no other site page quotes this passage.
+
+---
+
 ### Summary — 07DEC26 — The Excuse and the Wall, summarized and reviewed
 
 - **Published `content/posts/summaries/excuse-and-the-wall-summary.md`**, "The Excuse and the Wall — Huffman", 1,486 words whole-file, `sort_key: "Huffman, Philip - Excuse and the Wall"`, tags philosophy / self-improvement / psychology. The book page now links it, and the summaries hub lists it in order.
@@ -19,7 +27,7 @@
 - **Two honest reservations, not a blurb.** The last session's rescue (assessment advanced, substitute aide accepted, twenty-four hours a week offered) is the softest joint in a book whose claim is about holding a floor while a queue does not move; and the dialogue costs the mentor arguments rather than standing, so his authority is never put at real risk. The clinical thread is noted as deliberately bracketed, not as a flaw.
 - **The closing epigraph is Marcus Aurelius, *Meditations* 5.1 (trans. George Long, 1862), verified as an exact substring of the Wikisource Book V page that is linked**, and the em-dash inside the quotation is exempt. The check-quotes corpus pass reads it as one of 93 attributions and passes.
 - **Gates, run on the final tree:** `hugo --gc --minify` 790 pages and the summary renders its own `<title>`, the Amazon link, the Wikisource link and the book link; `check-emdashes --file` 1 counted (the frontmatter title separator, house form), 1 inside the quotation; `check-prepositions --file` 0 after one rewrite ("a fact the method did not account for" → "a fact the method never included"); `check-quotes` OK (408 files, 93 attributions); `check-content-frontmatter` OK (374 files); `check-report-frontmatter --attribution-corpus` OK (362 posts); `check-links --check` OK (6,289 links) and `--online --titles --file` 2 ok, 0 dead; `check-render-integrity` OK (790 pages, 363 related blocks); `check-hero-paths` OK (576 paths).
-- **One continuity defect found in the manuscript and left for Philip to fix:** Ray's father dies "in 2016" in c2 and "since 2011" in c4 and c5. It is a manuscript error, not a site one; the published summary does not repeat either date.
+- **One continuity defect found in the manuscript during the read, and fixed the same day:** Ray's father dies "in 2016" in c2 and "since 2011" in c4 and c5. The entry above records the correction; the published summary repeats neither date.
 
 ---
 
