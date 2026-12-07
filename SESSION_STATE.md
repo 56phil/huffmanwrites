@@ -35,6 +35,15 @@ Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
 
 ---
 
+### Cover — 07DEC26 — the left stripe on The Excuse and the Wall was a stale asset, not a bad render
+
+- **Symptom:** the title's left edge stripe was missing from the cover shown on the site. **Measured cause:** `assets/img/books/wall.jpg` was an early ebook export — 65 px of ink at 320 dpi, which is the 50 px padding plus 15 px of stripe, i.e. the 0.05 in extension of the first render. The extension was raised to 0.7 in on 06DEC26 15:04 (`1babb7f`, "Extend the spine colour onto the cover"), and every artifact rendered after that carries it: `cover/kindle-cover.jpg` measures 260 px (50 padding + 210 stripe), `cover/pb-cover.png` 210 px inside the front panel, `cover/hc-cover.jpg` 210 px. The print wraps were never wrong; the site simply still pointed at the old picture.
+- **Fixed by re-rendering, not by drawing on the image.** `CoverStudio render cover/cover.md --bind pb --no-fit --out-kindle` reproduces the committed Kindle cover to within JPEG noise (max channel difference 9, mean 0.33), so that render replaced `assets/img/books/wall.jpg`. The asset now measures 260 px of ink at the left; every derivative the book page, the library grid and the books index reference carries the same 0.163 ratio (600-wide 97 px, 800-wide 130 px).
+- **Also refreshed `cover/pb-cover.jpg` in the wall repo**, which was the same stale export (15 px instead of 210 px). Both editions' print renders already held the stripe.
+- **Verified:** `hugo --gc --minify` rebuilds and every `wall` reference in `public/` resolves to a new derivative with the stripe; `check-hero-paths` OK (580 paths), `check-render-integrity` OK (795 pages, 365 related blocks), `check-gallery-pages` OK (173 items).
+
+---
+
 ### Book — 07DEC26 — Ray's father died in 2011, and the manuscript now says so
 
 - **The defect the summary review surfaced is corrected in the source:** `content/MainMatter/c2.tex` said "He died in 2016" where c4 says "dead since 2011" and "He died in 2011" and c5 says "I have not answered it since 2011". 2011 is the canonical year on three reads plus c3's "She has not made a pie since 2011", so the single c2 occurrence was the error, not the other three.
