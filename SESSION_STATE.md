@@ -35,6 +35,15 @@ Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
 
 ---
 
+### Ops — 07DEC26 — the Monday audit died on an empty curl status, and now reports it
+
+- **`site-audit` exited 1 at 13:08 without writing a report.** The cause was in `scripts/site-audit-crawler.py`: `check_external` did `int(code)` on curl's stdout, and when curl fails before it can print a status that stdout is empty, so `int('')` raised `ValueError` inside a `ThreadPoolExecutor` and took the process down. An unreadable URL is a finding about the checker, not a reason to skip the report, so an empty status is now `AMBIGUOUS` with curl's own first stderr line as the detail. `TestSiteAuditCrawler` pins the new rule and the four classifications that must not drift (`000`, `200`, `404`, `403`).
+- **The gallery line in `site-audit.err.log` was stale, not a second failure.** It reads "98 items / 9 pages — missing 9.md", the September text, appended to a log that is never truncated; the same run's own stdout says "gallery pagination OK" at 13:00:05 and the guard today reports 173 items / 15 pages with stubs 2–15 present. Nothing to fix there.
+- **Verified end to end by re-running the job:** `audit: 795 pages, 37396 internal links (0 broken), 3088 external links (0 dead, 113 ambiguous), CSP PASS`, exit 0, and the report written to `~/Library/Logs/site-audit-report.md`. The full gate suite passes (744 tests).
+- **The 18:00 `sitrep-watchdog` exit 3 was a transient 503** reading the 2026-12-07 edition; the page answers 200 now, and the local file and the deploy both exist.
+
+---
+
 ### Publishing — 07DEC26 — all three editions of The Excuse and the Wall are in KDP review
 
 - **Status Philip reported:** the hardcover was already under review; the paperback and Kindle were uploaded and entered review the same day, and **the paperback and Kindle were approved later that afternoon**; the hardcover was still in review. No site change is owed: `content/books/the-excuse-and-the-wall/index.md` says "Available in hardcover, paperback, and Kindle", which was true when the listings went up and is true through re-review.

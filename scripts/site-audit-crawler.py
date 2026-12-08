@@ -112,9 +112,18 @@ def check_external(url):
              "--max-time", str(CURL_TIMEOUT), "-A", UA, url],
             capture_output=True, text=True, timeout=CURL_TIMEOUT + 5)
         code = proc.stdout.strip()
-        if code == "000":
-            return (url, "AMBIGUOUS", "connection failure (may be bot-blocking)")
+        if not code.isdigit():
+            # curl writes nothing to stdout when it fails before it can
+            # report a status (DNS failure, refused connection, a timeout
+            # that kills the process mid-write). `int('')` raised
+            # ValueError here on 07DEC26 and took the whole audit down at
+            # 13:08, so no report was written at all; an unreadable URL is
+            # a finding about the checker, and the crawler reports those.
+            first = next((line for line in proc.stderr.splitlines() if line.strip()), "")
+            return (url, "AMBIGUOUS", (first or "curl wrote no status code")[:160])
         c = int(code)
+        if c == 0:
+            return (url, "AMBIGUOUS", "connection failure (may be bot-blocking)")
         if 200 <= c < 400:
             return (url, "OK", str(c))
         if c in (404, 410):

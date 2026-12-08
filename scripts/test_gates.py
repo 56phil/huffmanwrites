@@ -10537,5 +10537,45 @@ class TestGroundStopConclusionRelease(unittest.TestCase):
             self.assertFalse((REPO / "assets/img/articles" / name).exists(), name)
 
 
+class TestSiteAuditCrawler(unittest.TestCase):
+    """An unreadable external URL is a finding, never an exception.
+
+    On 07DEC26 the crawler called `int('')` on an empty curl status and died
+    at 13:08 with a traceback, so the Monday audit wrote no report and the
+    only signal was a failed job. The four verdicts below are the rule: a
+    number is classified, and a missing number is `AMBIGUOUS` with curl's own
+    reason attached.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.crawler = load("site-audit-crawler")
+
+    def verdict(self, stdout, stderr=""):
+        import unittest.mock as mock
+
+        proc = subprocess.CompletedProcess(
+            args=["curl"], returncode=0, stdout=stdout, stderr=stderr)
+        with mock.patch.object(self.crawler.subprocess, "run", return_value=proc):
+            return self.crawler.check_external("https://example.com/a")
+
+    def test_an_empty_status_is_ambiguous_and_carries_curls_reason(self):
+        _url, klass, detail = self.verdict(
+            "", "curl: (7) Failed to connect to example.com port 443: refused")
+        self.assertEqual(klass, "AMBIGUOUS")
+        self.assertIn("Failed to connect", detail)
+
+    def test_an_empty_status_with_no_stderr_still_reports(self):
+        _url, klass, detail = self.verdict("")
+        self.assertEqual(klass, "AMBIGUOUS")
+        self.assertTrue(detail)
+
+    def test_the_classifications_did_not_drift(self):
+        self.assertEqual(self.verdict("000")[1], "AMBIGUOUS")
+        self.assertEqual(self.verdict("200")[1], "OK")
+        self.assertEqual(self.verdict("404")[1], "DEAD")
+        self.assertEqual(self.verdict("403")[1], "BLOCKED")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2 if "-v" in sys.argv else 1, argv=[a for a in sys.argv if a != "-v"])
