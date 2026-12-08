@@ -12,6 +12,16 @@
 
 ---
 
+### Content — 08DEC26 — Two Clocks on the Fifteenth of March published
+
+- **Published** `content/posts/essays/two-clocks-on-the-fifteenth-of-march.md` — 2653 words whole-file, `draft: false`, `featuredOnHome: true`, plate `173-two-clocks_*`, and a gallery card in `data/gallery.yml`.
+- **The premise moved during the session, and the essay follows the sources.** It began as "the cryptography cliff is 2030, not 2027." On 02–05DEC26 the operators moved first: Cloudflare took full post-quantum from 2029 to 2027, Chrome set 15MAR27 for distrusting P-256 CA keys, Let's Encrypt targeted Merkle Tree Certificates for early February 2027, and OpenAI and Anthropic moved their own systems to the first half of 2027. The federal documents did not move: EO 14412 keeps 31DEC30 for key establishment and 31DEC31 for signatures, and NIST IR 8547 keeps deprecation after 2030 and disallowance after 2035. The piece is about two calendars, not one date.
+- **The restraint is the piece.** No primary source says an algorithm is broken. The essay says that plainly, quotes what the government and the companies did say, and labels the weekend's secondhand claims as inference. The December statement names no company, algorithm, curve, or key size, and the essay does not supply one.
+- **Verified, not asserted.** `check-content-frontmatter.py --file` OK; `check-report-frontmatter.py --file` OK (publishable); `check-hero-paths.py` OK, 584 paths; `check-emdashes.py --file` 0 counted; `check-prepositions.py --file` 0 sentence-final; `check-quotes.py --file` OK; `check-gallery-pages.py` OK, 175 items; `check-links.py --file --online --titles` 11 ok, 0 dead, 1 blocked, 0 unverified — the NSA page answers 403 to automated clients and was read directly when the source list was built. `hugo --gc --minify` OK, 654 pages.
+- **Plate:** `173-two-clocks_16x9.webp` and `_4x5.webp`, generated with `scripts/hero-image.py` (desktop seed 2089, mobile seed 2088) and graded with `grade-hero-navy.py`; shadow means 6.1,8.3,8.7 → 16.8,26.2,48.6 and 7.9,11.0,16.0 → 16.4,25.5,47.3 against the navy target 19,30,57.
+
+---
+
 ### Maintenance — December 8, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
