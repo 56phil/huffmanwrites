@@ -55,7 +55,20 @@ if [ -z "$FINDINGS" ] || [ "$FINDINGS" = "[]" ]; then
   exit 0
 fi
 
-IDS="$(printf '%s' "$FINDINGS" | python3 -c 'import json,sys; print(" ".join(f["id"] for f in json.load(sys.stdin)))')"
+# The checker's --json contract is that stdout is the array and nothing else.
+# A diagnostic that leaks onto stdout used to abort the run here under `set -e`,
+# before any alert could be raised (09DEC26: a failing feed printed a status
+# line ahead of the JSON and the job died with a traceback in the err log and
+# no banner). The parse is guarded so that shape fails loudly instead.
+set +e
+IDS="$(printf '%s' "$FINDINGS" | python3 -c 'import json,sys; print(" ".join(f["id"] for f in json.load(sys.stdin)))' 2>>"$ERR_LOG")"
+PARSE_RC=$?
+set -e
+if [ "$PARSE_RC" -ne 0 ]; then
+  echo "$(stamp): the checker's --json output was not JSON (exit $PARSE_RC)" >> "$OUT_LOG"
+  "$ALERT" "$JOB" 2 "checker --json output was not parseable; see $ERR_LOG" || true
+  exit 2
+fi
 
 # A finding is re-reported every morning until the count changes, so "reported"
 # is not "unamended". On 17NOV26 both triggers had already been noted (11NOV and

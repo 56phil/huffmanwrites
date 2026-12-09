@@ -309,7 +309,10 @@ def findings(now: datetime) -> tuple[list[dict], int]:
         try:
             got = check_call(watch, now) if watch["kind"] == "call" else check_series(watch, now)
         except Exception as exc:  # a source that cannot be read is not a finding
-            log(f"  {watch['id']}: SOURCE UNAVAILABLE — {exc}")
+            # A diagnostic, not a finding: stdout carries only the JSON in
+            # --json mode, and a status line there made the runner's parse
+            # fail on 09DEC26 (tally-iran reset) and abort the job silently.
+            print(f"  {watch['id']}: SOURCE UNAVAILABLE — {exc}", file=sys.stderr)
             errors += 1
             continue
         if got:

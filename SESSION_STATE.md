@@ -12,6 +12,17 @@
 
 ---
 
+### Ops — 09DEC26 — essay-watch died silently on a source failure; fixed at the stream, guarded at the parse
+
+- **The failure, measured in today's log:** `com.huffmanwrites.essay-watch` fired at 09:30, the `tally-iran` feed reset (`<urlopen error [Errno 54] Connection reset by peer>`), and the run exited non-zero at 09:30 without an alert. `essay-watch.err.log` holds a bare `json.decoder.JSONDecodeError: Expecting value: line 1 column 3` traceback and nothing else.
+- **Root cause, one line in each file.** `scripts/essay-watch.py`'s `findings()` logs `  <id>: SOURCE UNAVAILABLE — <exc>` through `log()`, which is `print()` to **stdout**; in `--json` mode stdout is the array, so `FINDINGS` began with that status line. `scripts/essay-watch-runner.sh` then piped `$FINDINGS` into `json.load`, and under `set -euo pipefail` the failed command substitution killed the run at line 58 — before any `alert-failure.sh` call, which only ever followed a failed `--apply`. So the defect was two-part: a diagnostic on the machine channel, and an unguarded parse that turned any such leak into a silent abort.
+- **Fixed at the stream:** the diagnostic is now `print(..., file=sys.stderr)`. The `--json` contract is that stdout carries the array and nothing else.
+- **Guard, because a future leak must fail loudly:** the parse is wrapped in `set +e` with `PARSE_RC`, and a non-zero parse now writes `the checker's --json output was not JSON` to the out log and raises the shared alert at exit 2. Exit 1 under `set -e` sends no banner and is indistinguishable from a normal run in every log a person reads.
+- **Verified.** `TestEssayWatch` 17/17 OK, including two new tests: `test_a_source_failure_does_not_pollute_the_json_stream` (patches `fetch` to raise, runs `main --json`, asserts rc 3, that stdout parses as `[]`, and that `SOURCE UNAVAILABLE` is on stderr) and `test_the_runner_alerts_when_the_json_stream_is_unparseable`. Full suite 746 tests OK in 25 s. Live reproduction: `essay-watch.py --json` returned the same `tally-iran` reset with rc 1, stdout parsed to one finding (`floor-ak`), diagnostic on stderr; the runner then ran end to end, rc 0, log reading `every reported trigger is already amended; nothing to do`.
+- **Not touched:** the exit-code contract (findings ⇒ 1, every source unreadable ⇒ 3) and the amend path.
+
+---
+
 ### Maintenance — December 9, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.

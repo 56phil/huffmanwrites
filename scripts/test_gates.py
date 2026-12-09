@@ -9058,6 +9058,35 @@ class TestEssayWatch(unittest.TestCase):
         self.assertIn("--pending $IDS", runner)
         self.assertIn("every reported trigger is already amended", runner)
 
+    def test_a_source_failure_does_not_pollute_the_json_stream(self):
+        # 09DEC26: tally-iran's feed reset, the checker wrote its SOURCE
+        # UNAVAILABLE line to stdout ahead of the array, the runner's json.load
+        # read a status line, and `set -e` killed the job before any alert
+        # could be raised. A diagnostic belongs on stderr; stdout is the array.
+        mod = self._fresh("ew_json_stream")
+        import unittest.mock as mock
+
+        def reset(*args, **kwargs):
+            raise OSError(54, "Connection reset by peer")
+
+        mod.fetch = reset
+        out, err = io.StringIO(), io.StringIO()
+        with mock.patch.object(sys, "argv", ["essay-watch.py", "--json"]), \
+                contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            rc = mod.main()
+        self.assertEqual(rc, 3)  # every source unreadable, no finding
+        self.assertEqual(json.loads(out.getvalue()), [])
+        self.assertIn("SOURCE UNAVAILABLE", err.getvalue())
+
+    def test_the_runner_alerts_when_the_json_stream_is_unparseable(self):
+        # The guard, not just the fix: a future leak onto stdout must fail
+        # loudly. An abort under `set -e` sends no banner and looks like a
+        # normal run in every log a person reads.
+        runner = (SCRIPTS / "essay-watch-runner.sh").read_text()
+        self.assertIn("PARSE_RC", runner)
+        self.assertIn("was not JSON", runner)
+        self.assertIn('"$ALERT" "$JOB" 2', runner)
+
     def test_every_watch_names_an_essay_that_exists_and_has_an_attribution(self):
         # A watch pointed at a renamed essay would never fire and nothing would
         # say so, which is the failure mode "a gate that inspects nothing reports
