@@ -16,9 +16,12 @@
        nothing watched was the first step, and the 28NOV26 edition was published
        in the evening for want of an earlier nudge.
 
-       Friday 12:00 CT, once: it leaves the afternoon to write and review, and
-       sits nine hours before the sweep that schedules. RunAtLoad is on for the
-       machine that was off or rebooting at noon: launchd runs a missed calendar
+       Friday 18:00 CT, once: the newsletter is a Friday afternoon task
+       (Philip, 09DEC26: "Noon is too early"), so the check sits at the end of
+       that window and three hours before the sweep that schedules — a letter
+       still unwritten at six is late, and the alert says so while the evening
+       is left to fix it. RunAtLoad is on for the
+       machine that was off or rebooting at six: launchd runs a missed calendar
        event on wake, not at boot. The checker refuses to judge before the
        deadline, so a Tuesday login says "not due" and exits 0. Not an array,
        because the schedule is one moment a week. -->
@@ -27,7 +30,7 @@
     <key>Weekday</key>
     <integer>5</integer>
     <key>Hour</key>
-    <integer>12</integer>
+    <integer>18</integer>
     <key>Minute</key>
     <integer>0</integer>
   </dict>

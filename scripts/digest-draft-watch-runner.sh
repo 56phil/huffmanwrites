@@ -1,6 +1,6 @@
 #!/bin/bash
 # Stoic Saturday draft watchdog — invoked by launchd
-# (com.huffmanwrites.digest-draft-watch) on Friday at 12:00 CT.
+# (com.huffmanwrites.digest-draft-watch) on Friday at 18:00 CT.
 #
 # WHY THIS JOB EXISTS. Since 28NOV26 publishing is the approval: a published
 # letter's campaign is created by the Friday 21:00 sweep and, as the backstop, by

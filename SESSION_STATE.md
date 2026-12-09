@@ -12,6 +12,16 @@
 
 ---
 
+### Ops — 09DEC26 — the Stoic Saturday check moves from noon to 18:00
+
+- **Philip, 09DEC26: "Noon is too early. The newsletter is a Friday afternoon task. Move that check to 1800."** `com.huffmanwrites.digest-draft-watch` now fires **Fridays 18:00 CT**, three hours before the 21:00 `weekly-integrity` sweep that schedules the campaign. The check asks whether the writing window produced a letter, so it belongs at the end of that window rather than inside it; at noon it judged a letter that was not yet late.
+- **Changed together, because a plist and a guard that disagree is the failure this repo has paid for:** the repo plist (`Hour` 12 → 18, comment rewritten), the installed copy (booted out, copied, bootstrapped; `launchctl print` shows `"Hour" => 18`), `is_due()` and its message in `digest-draft-watch.py`, the runner's header comment, the `--now` usage example, `CLAUDE.md` (the `weekly-digest.md` bullet and the job table), and `skills/weekly-digest.md`.
+- **Tests moved with the rule, and one pins the new boundary in both directions:** a 12:00 run now returns `not due` (the test that used to prove a 07:00 login was early does the same work at noon), and the finding tests run at 18:00. `test_the_plist_fires_on_friday_at_six` asserts `{"Weekday": 5, "Hour": 18, "Minute": 0}`.
+- **Historical entries are left as written:** the 28NOV26 entry records the job being installed at noon and the 04DEC26 entry records alerts that fired at noon, 16:41 and 19:52. Those are what happened; this entry is what changed.
+- **Verified:** `TestDigestDraftWatch` 8/8, full suite 746 OK in 22 s, `check-plists.py` 21 schedules OK and every installed copy matches its repo copy, and the live checker prints `not due — Friday 18:00 CT is the deadline for 2026-12-12`.
+
+---
+
 ### Ops — 09DEC26 — essay-watch died silently on a source failure; fixed at the stream, guarded at the parse
 
 - **The failure, measured in today's log:** `com.huffmanwrites.essay-watch` fired at 09:30, the `tally-iran` feed reset (`<urlopen error [Errno 54] Connection reset by peer>`), and the run exited non-zero at 09:30 without an alert. `essay-watch.err.log` holds a bare `json.decoder.JSONDecodeError: Expecting value: line 1 column 3` traceback and nothing else.

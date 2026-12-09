@@ -9599,7 +9599,7 @@ class TestDigestDraftWatch(unittest.TestCase):
     def test_a_published_letter_for_the_coming_saturday_passes(self):
         with tempfile.TemporaryDirectory() as tmp:
             self.letter(tmp)
-            rc, out = self.run_watch("2026-12-04T13:00:00-06:00", tmp)
+            rc, out = self.run_watch("2026-12-04T18:30:00-06:00", tmp)
         self.assertEqual(rc, 0, out)
         self.assertIn("2026-12-05", out)
 
@@ -9611,16 +9611,18 @@ class TestDigestDraftWatch(unittest.TestCase):
         self.assertEqual(rc, 0)
         self.assertIn("not due", out)
 
-    def test_a_friday_morning_login_before_the_deadline_is_not_due(self):
-        # The 12:00 fire is the deadline; a 07:00 login is early, not late.
+    def test_a_noon_run_is_early_now_that_the_deadline_is_eighteen_hundred(self):
+        # The deadline moved from 12:00 to 18:00 on 09DEC26 — Philip: "Noon is
+        # too early. The newsletter is a Friday afternoon task." Noon is now
+        # inside the writing window, so a check at noon must not judge.
         with tempfile.TemporaryDirectory() as tmp:
-            rc, out = self.run_watch("2026-12-04T07:00:00-06:00", tmp)
+            rc, out = self.run_watch("2026-12-04T12:00:00-06:00", tmp)
         self.assertEqual(rc, 0)
         self.assertIn("not due", out)
 
     def test_a_missing_letter_is_a_finding_that_names_the_date(self):
         with tempfile.TemporaryDirectory() as tmp:
-            rc, out = self.run_watch("2026-12-04T12:00:00-06:00", tmp)
+            rc, out = self.run_watch("2026-12-04T18:00:00-06:00", tmp)
         self.assertEqual(rc, 1)
         self.assertIn("no letter dated 2026-12-05", out)
         self.assertIn("write and publish", out)
@@ -9630,7 +9632,7 @@ class TestDigestDraftWatch(unittest.TestCase):
         # steps, and the message is the whole of what a reader sees.
         with tempfile.TemporaryDirectory() as tmp, tempfile.TemporaryDirectory() as drafts:
             self.letter(drafts, name="stoic-saturday-the-waiting.md")
-            rc, out = self.run_watch("2026-12-04T12:00:00-06:00", tmp, pending=drafts)
+            rc, out = self.run_watch("2026-12-04T18:00:00-06:00", tmp, pending=drafts)
         self.assertEqual(rc, 1)
         self.assertIn("stoic-saturday-the-waiting.md", out)
         self.assertIn("pending/", out)
@@ -9644,14 +9646,14 @@ class TestDigestDraftWatch(unittest.TestCase):
         friday = _dt.datetime.fromisoformat("2026-12-04T12:00:00-06:00")
         self.assertEqual(self.mod.coming_saturday(friday), _dt.date(2026, 12, 5))
 
-    def test_the_plist_fires_on_friday_at_noon(self):
+    def test_the_plist_fires_on_friday_at_six(self):
         import plistlib
         p = SCRIPTS / "com.huffmanwrites.digest-draft-watch.plist"
         d = plistlib.loads(p.read_bytes())
         self.assertEqual(d["Label"], "com.huffmanwrites.digest-draft-watch")
         self.assertEqual(d["StartCalendarInterval"],
-                         {"Weekday": 5, "Hour": 12, "Minute": 0})
-        # RunAtLoad covers the machine that was OFF or rebooting at noon: launchd
+                         {"Weekday": 5, "Hour": 18, "Minute": 0})
+        # RunAtLoad covers the machine that was OFF or rebooting at six: launchd
         # runs a missed calendar event on wake, not at boot. The checker's own
         # `is_due` guard is what keeps a Tuesday login silent.
         self.assertIs(d.get("RunAtLoad"), True)

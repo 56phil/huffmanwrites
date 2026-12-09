@@ -11,13 +11,13 @@ edition is for the letter never to be published at all.
 
 Nothing watched for that. `weekly-integrity`'s Friday fire schedules what exists
 and says nothing when nothing does — correctly, because on a Monday there is
-nothing yet. This checker is the Friday-morning half of that pair: it names the
-coming Saturday and says whether a letter for it is published, so the letter is
-written with the afternoon still ahead of it and the 21:00 sweep has something
-to schedule.
+nothing yet. This checker is the Friday-evening half of that pair: it names the
+coming Saturday and says whether a letter for it is published, so a letter still
+unwritten at six can be written that evening and the 21:00 sweep then has
+something to schedule.
 
     digest-draft-watch.py
-    digest-draft-watch.py --now 2026-12-04T12:00:00-06:00 --section <dir>
+    digest-draft-watch.py --now 2026-12-04T18:00:00-06:00 --section <dir>
 
 Exit 0 when a letter dated the coming Saturday is published; 1 when none is.
 The clock, the content root and the pending directory are all overridable for
@@ -62,14 +62,19 @@ def coming_saturday(now: dt.datetime) -> dt.date:
 def is_due(now: dt.datetime) -> bool:
     """Whether a check at `now` is one the schedule asked for.
 
-    The plist fires Friday 12:00 and also at load, because launchd runs a missed
-    calendar event on wake but not at boot: a machine off or rebooting at noon
+    The plist fires Friday 18:00 and also at load, because launchd runs a missed
+    calendar event on wake but not at boot: a machine off or rebooting at six
     would otherwise skip the week silently. At load, only a Friday after the
     deadline is due — a Tuesday login must not raise a banner about a letter
     that is not yet wanted.
+
+    The deadline was Friday 12:00 until 09DEC26. Philip: "Noon is too early.
+    The newsletter is a Friday afternoon task. Move that check to 1800." The
+    writing window is the afternoon, so the check that asks whether the window
+    produced anything belongs at its end.
     """
     local = now.astimezone(CT) if now.tzinfo else now.replace(tzinfo=CT)
-    return local.weekday() == SATURDAY - 1 and local.time() >= dt.time(12, 0)
+    return local.weekday() == SATURDAY - 1 and local.time() >= dt.time(18, 0)
 
 
 def pending_draft(day: dt.date, pending: Path) -> "Path | None":
@@ -104,7 +109,7 @@ def main(argv: "list[str] | None" = None) -> int:
     day = coming_saturday(now)
 
     if not is_due(now):
-        print(f"digest-draft-watch: not due — Friday 12:00 CT is the deadline for {day}")
+        print(f"digest-draft-watch: not due — Friday 18:00 CT is the deadline for {day}")
         return 0
 
     published = _campaign_module().letter_for(day.isoformat(), section)

@@ -257,9 +257,11 @@ These rules are enforced, and each names its gate.
   `scheduled_at` that has already passed is moved two minutes ahead rather than named in the
   past, because launchd runs a missed job on wake.
   **The letter is due on Friday, not Saturday.** `com.huffmanwrites.digest-draft-watch` fires
-  Friday 12:00 CT and alerts when the coming Saturday has no published letter, naming a
-  `pending/` draft if one is waiting there — so the writing window is Friday morning and
-  early afternoon, and the 21:00 sweep has something to schedule. A letter published after
+  Friday 18:00 CT and alerts when the coming Saturday has no published letter, naming a
+  `pending/` draft if one is waiting there. The writing window is Friday afternoon, so the
+  check belongs at the end of it rather than inside it (Philip, 09DEC26: "Noon is too early.
+  The newsletter is a Friday afternoon task."), and it leaves three hours before the 21:00
+  sweep has something to schedule. A letter published after
   21:00 still sends at 06:00, because `digest-release` schedules it at 05:53, but the body is
   then frozen at 05:53 rather than at 21:00, which is less room to fix a mistake in it.
   **This exists because the send had no owner.** On 2026-11-07 the page released on time at
