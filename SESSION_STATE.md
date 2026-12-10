@@ -12,6 +12,17 @@
 
 ---
 
+### Content — 09DEC26 — Investment Policy Statement published, revision one
+
+- **Published** `content/posts/investing/investment-policy-statement.md` — "Investment Policy Statement", 1,392 words whole-file, `draft: false`, `featuredOnHome: true`, plate `174-investment-policy_*`, and a gallery card. Original policy dated **September 2025**, per Philip; revision one dated 09DEC26.
+- **The allocation, given by Philip on the day:** 30% IYY (Dow Jones U.S., 939 holdings, ER 0.20%), 30% IXUS (MSCI ACWI ex USA IMI, 4,539 holdings, 0.07%), 20% IAGG (Bloomberg Global Aggregate ex USD, hedged, 9,930 holdings, 0.07%, duration 6.25, YTM 4.91%, China 18.77% by geography as of 29OCT26), 20% STIP (ICE U.S. Treasury 0-5 Year Inflation Linked, 25 holdings, 0.03%, real yield 3.29%, duration 2.29). Weighted expense 0.10%; bond sleeve duration ~1.7 years at the portfolio level.
+- **The rules written down for the first time:** two review dates (first trading day of April and October), a five-point drift band, new money to the underweight sleeve, no individual securities or leverage or timing, one account checked only on those dates, and a change written before it is executed. DCA is unchanged and stated as the key, per Philip: "the policy hasn't much. DCA is still the key."
+- **Four fund facts verified by fetching the issuer's own pages, not recalled.** IYY is the Dow Jones U.S. Index, not the Dow 30, and that distinction is why the fetch preceded the prose; the first URL guessed for it (`/products/239724/`) served a different fund entirely (ITOT) and was discarded rather than cited.
+- **Gates:** `check-emdashes --file` 0 counted; `check-prepositions --file` 0; `check-quotes --file` 0 attributions, OK; `check-content-frontmatter --file` OK; `check-links --check` 6,440 links clean; `--online --titles --file` 3 ok, 0 dead, 1 blocked (IAGG's product page refuses automated clients, which the gate reports as "not evidence of fabrication" — the page was read by hand); `check-hero-paths` 590 paths OK; `check-gallery-pages` 176 items OK; `check-render-integrity` 808 pages OK; `hugo --gc --minify` renders the page with its own title and both plates.
+- **Plate 174-investment-policy** generated from one seed (2812) for both ratios (1536×1024, 1024×1280) and graded to navy: shadow means (17.7, 27.7, 52.4) and (17.4, 27.2, 51.7) against (19, 30, 57).
+
+---
+
 ### Ops — 09DEC26 — the Stoic Saturday check moves from noon to 18:00
 
 - **Philip, 09DEC26: "Noon is too early. The newsletter is a Friday afternoon task. Move that check to 1800."** `com.huffmanwrites.digest-draft-watch` now fires **Fridays 18:00 CT**, three hours before the 21:00 `weekly-integrity` sweep that schedules the campaign. The check asks whether the writing window produced a letter, so it belongs at the end of that window rather than inside it; at noon it judged a letter that was not yet late.
