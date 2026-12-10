@@ -83,3 +83,5 @@ No U.S. aggregate bond fund, no gold, no commodities, no cryptocurrency, no indi
 **Next review, first trading day of April 2027.** Nothing in this document changes before then, except by a written amendment.
 
 The market does something every day. The policy is designed to be boring on all of them.
+
+*PRH | [huffmanwrites.org](https://www.huffmanwrites.org) | © Philip Huffman*
