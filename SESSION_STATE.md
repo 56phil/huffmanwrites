@@ -12,6 +12,18 @@
 
 ---
 
+### Tooling — 10DEC26 — the S7 disc images finished, and the drive's wedge has one remedy
+
+- **The optical drive wedged, and nothing in software cleared it.** The drive is an **HL-DT-ST BD-RE BP50NB40** (USB, firmware 1.03) reached through a Thunderbolt dock and USB 2.0 hubs. The signature, measured: the GUI's disc scan and `makemkvcon -r info disc:0` both stopped after `Using direct disc access mode` with no titles and no error; `ioreg -p IOUSB` then showed **no optical device on the bus** while `/dev/disk11` remained as a stale node; `drutil status` blocked for **60 s**; and a `dd` from `/dev/rdisk11` queued for minutes without returning a byte. The only remedy is electrical: **unplug the USB cable, wait, replug** — ideally into a port on the Mac rather than the dock. A device that cannot answer an inquiry command is not busy, and no preference, eject or process kill touches it.
+- **A slow read is not always the drive's.** At one point a 32 MB raw read measured **428 kB/s**, below 1× DVD, which looked like failing hardware; repeated once the rip had the drive to itself, the same path delivered **3.4 → 7.0 MB/s**, rising as the head tracked outward in the constant-angular-velocity pattern. The first figure was contention — the rip and the test were sharing the drive.
+- **A disc's image size is checkable against the disc's own geometry.** The disc in the drive reported 4,073,105 blocks; the finished image is **8,341,719,040 bytes, exactly blocks × 2048**. That arithmetic is the closest thing to a completeness proof an ISO has, and it is worth computing before trusting a file.
+- **Disc 1 of season 7 is imaged and verified.** `GAME_OF_THRONES_S7_D1.iso`, **8,178,841,600 bytes** (3,993,575 × 2048), mounts read-only with `VIDEO_TS` intact — `VTS_01` carrying seven VOBs and the whole disc 7.7 G — then renamed from the `..._DISC1.iso` MakeMKV wrote, to match the set. The disc that had wedged the drive twice imaged cleanly once the bridge was reset, so the fault was the stuck command, not the media.
+- **All four S7 images were verified the same afternoon:** D1 8,178,841,600 bytes / 25 VOBs / 7.7 G; D2 4,681,531,392 / 22 / 4.4 G; D3 4,700,798,976 / 20 / 4.4 G; D4 4,681,531,392 / 22 / 4.4 G. Each mounts, each lists a complete `VIDEO_TS`, and all were ejected after. A first pass reported D3 and D4 as failures; the cause was the verification script reading the tail of `hdiutil`'s deprecation warning instead of its device line, and both mount. **A check that parses another program's output must not take the last line and call it the answer.**
+- **The stored D2 is not the disc that imaged at 8.34 GB.** The disc Philip loaded as D2 reported 8.34 GB and imaged to the matching byte count, while `GAME_OF_THRONES_S7_D2.iso` is 4,681,531,392 bytes and mounts with a complete structure of its own — 22 VOBs, 4.4 G, `VTS_01` through `VTS_09`. The set is internally consistent, D2 through D4 all the same single-layer class, so the dual-layer disc was a different item, whatever its label carried. It went into a `backup/` folder Philip had chosen because he judged it redundant, and that folder was removed.
+- **The discs are dirty, and that explains the shape of the reads** — slow and retrying at the start, clean once past the fouled region. Wipe radially, edge to centre, with a microfibre cloth; circular wiping is what turns dust into scratches.
+
+---
+
 ### Maintenance — December 10, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
