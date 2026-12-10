@@ -12,6 +12,13 @@
 
 ---
 
+### Tooling — 09DEC26 — allocation spreadsheet for the IPS
+
+- **`~/Desktop/investment-allocation.xlsx`** was built to Philip's request: enter the amount available and the current price per fund, and it returns the number of shares to buy for the four sleeves of the published policy. It is deliberately **not** in the repo, because it holds no fact the site publishes and would need a gate of its own to live among content.
+- **The arithmetic, so it can be rebuilt:** target dollars are the amount times the policy weight; whole shares are those target dollars divided by the price and rounded down; the rounding surplus funds exactly one extra share, given to the fund with the largest fractional share remaining among those the surplus can afford, with ties going to the first row. Cash left over is the amount minus the final cost, and the drift column is the bought weight minus the target in percentage points.
+- **Two defects were found by evaluating the sheet rather than reading the formulas.** The first version had the top-up cell reading the cash line that itself summed the top-ups, a circular reference LibreOffice reported as `Err:522`; the cash before the top-up is now its own cell. The second matched every fund tied for the largest shortfall, so at an amount that covered only one share it bought two and went over budget; the top-up now uses an expanding `COUNTIF` so only the first match fires. Verified at $0, $50, $137.33, $158.65, $10,000 and $250,000: cash never negative, no formula errors in any of the six.
+- **Prices are the 09DEC26 close**, ITOT/IAGG/STIP from CNBC's quote service and IXUS from Yahoo, which the CNBC feed returned empty for. The sheet names its own price date so a stale copy announces itself.
+
 ### Content — 09DEC26 — Nvidia 10-Q settled; the 12DEC letter rewritten against it
 
 - **The 10-Q landed, so the letter's central question changed rather than expired.** `pending/stoic-saturday-hubris.md` (1,862 words whole-file, untracked) had been built on a filing that was pending; a reader of the 12DEC letter will already know it arrived. EDGAR shows the 10-Q for the quarter ended 2026-10-25 filed **09DEC26** under the NT 10-Q of 04DEC26 (accession `0001045810-26-000101`), and the only earlier late-filing notices in the company's history are NT 10-K 29APR02 and NT 10-Q 11SEP06, which is what makes "first late quarterly report since 2006" checkable rather than recalled.
