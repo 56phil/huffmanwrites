@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.huffmanwrites.running-bill-watch</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/prh/Developer/huffmanwrites/scripts/running-bill-watch-runner.sh</string>
+  </array>
+  <!-- Watches for the one failure a hand-written weekly column can have: the
+       Friday it did not get written. Nothing else on this machine can see that
+       absence, because there is no runner to fail and no log to go quiet.
+
+       Friday 07:30 CT, once. Late enough that a charge picked over breakfast can
+       already be in the tree, early enough that the day still has the afternoon
+       in it. The checker refuses to judge before 06:00, so a login on any other
+       morning prints "not due" and exits 0. Not an array: one moment a week. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>5</integer>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>WorkingDirectory</key>
+  <string>/Users/prh/Developer/huffmanwrites</string>
+  <key>StandardOutPath</key>
+  <string>/Users/prh/Library/Logs/running-bill-watch.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/prh/Library/Logs/running-bill-watch.err.log</string>
+</dict>
+</plist>

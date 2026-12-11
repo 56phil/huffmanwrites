@@ -1,0 +1,152 @@
+# Skill: The Running Bill
+
+A weekly column of contempt for Donald Trump, published on **Fridays**. Philip,
+11DEC26: *"I want to establish a weekly post that is an expression of contempt
+for Trump. Every Friday morning we'll discuss the topic."*
+
+Three decisions were made the same afternoon and they govern everything below.
+
+- **The name is The Running Bill.** Every installment opens with the standing
+  bill and then argues one charge.
+- **Philip reads it before it posts.** No launchd job writes or publishes this
+  column; the only scheduled piece is the watchdog that notices a Friday without
+  one. Contempt stated as a factual charge is the highest-risk copy on this
+  site, and the owner's eyes are part of the process, not an obstacle to it.
+- **It complements the Monday Weekly Satire rather than replacing it.** That
+  column is comedy; this one never tells a joke. If a sentence would work in
+  both, it belongs in neither.
+
+---
+
+## The rule that outranks everything
+
+**Every claim resolves to a page that was fetched.** The column's whole force is
+that it is checkable, and a hostile reader is the intended reader. One invented
+quotation, figure, name or date and the series is worth nothing, because every
+future installment inherits the doubt.
+
+This is not new policy; it is `skills/weekly-satire.md`'s first rule and
+CLAUDE.md's prime directive, restated because a column built on contempt will be
+tempted every single week to let the adjective do the work of the document.
+
+- **Never construct a URL.** Fetch it or do not cite it.
+- **Quotations are verbatim**, including the speaker's errors, and a quotation
+  whose wording cannot be linked does not appear in quotation marks.
+- **A name, initial, suffix or figure inside quotation marks is read off the
+  page**, never reconstructed.
+- **Figures come from the collector, not from memory.** Run
+  `python3 scripts/running-bill-figures.py` and copy what it prints. If it
+  cannot reach Treasury, the installment states the gap rather than reusing last
+  week's number as though it were this week's.
+
+## The form
+
+Four parts, in this order, every week.
+
+1. **The bill.** Two lines, dated, from the collector: the public debt added
+   since 20JAN25, and the dollars the government refunded after the Supreme
+   Court struck down the IEEPA tariffs. The number only ever moves one way, and
+   stating it first is the column's argument in miniature: this is not a
+   grievance, it is an account.
+2. **One charge.** Not a list. One act, named in the first sentence, and then
+   the documents that establish it. A reader who disagrees must be able to see
+   exactly what they are disagreeing with.
+3. **The chain.** Why the act matters: who paid, who was left exposed, what it
+   bought. This is where contempt is earned rather than asserted, and it is the
+   only place where cause may be claimed. Say "because" only when a fetched page
+   says it, and otherwise say "after."
+4. **The cost.** One short paragraph, no rhetoric, stating what the week's act
+   cost in the currency the column has been counting: dollars, days, or lives.
+   If the honest answer is "nothing measurable yet," write that. A column that
+   inflates a cost once has to inflate it every week to stay interesting.
+
+Roughly 750–950 words. It is a column, not an essay; the letter of 11DEC26 said
+everything at once, and this says one thing a week.
+
+## The seven-day rule
+
+**At least one fact in every installment must come from the seven days before
+its date.** The standing bill is the spine, not the subject. A column that
+recycles the greatest hits is a scrapbook, and the reader can tell by the third
+week.
+
+Carry the publication date from the `## Sources` line, in the house APA shape
+(`(2026, December 8)`), so the recency is checkable rather than claimed.
+`scripts/check-satire-recency.py` implements exactly this test for the Monday
+column and can be pointed at a Running Bill draft; it is not wired into the
+shared gate list, for the same reason it is not wired for satire (see
+CLAUDE.md, "Things to know before editing the Weekly Satire job").
+
+## What contempt is not
+
+- **Not an insult standing where a fact should be.** "Stupid" is permitted only
+  when the sentence immediately supplies the act and the consequence that make
+  it a description rather than a mood.
+- **Not mind-reading.** Do not tell the reader what he wanted, feared, or knew.
+  Report what he did and what the record says he said. The record is more
+  damning than any motive you could assign, and motive is the one thing a reader
+  cannot check.
+- **Not a prediction.** "This will cost him" is not a charge. Wait for the
+  result and bill it.
+- **Not the same charge twice.** Each week's act must be a different act, or a
+  new development in an old one. Repetition is what makes contempt boring, and
+  boring contempt is a gift to its subject.
+
+## Publishing, by hand
+
+1. Pick the charge with Philip on Friday. If he has not named one, propose three
+   and say what document proves each; do not draft speculatively.
+2. Run `python3 scripts/running-bill-figures.py` and paste its two lines.
+3. Write to `content/posts/essays/running-bill-YYYY-MM-DD.md`, with the fixed
+   plate, `featuredOnHome: true`, and the closing attribution line.
+4. Run the gates:
+   `check-emdashes.py --file`, `check-prepositions.py --file`,
+   `check-quotes.py --file`,
+   `check-links.py --online --titles --file`,
+   `check-quote-names.py --online --file`,
+   `check-report-frontmatter.py --file`, `check-hero-paths.py`.
+5. Build twice: `hugo --gc --minify`, then `hugo --buildDrafts --destination
+   <tmp>` with the draft render, which is how a `draft: true` slip is caught.
+   **A future `date:` drops the page from both builds**, `--buildDrafts`
+   included, because `buildFuture` is false: on 11DEC26 a draft stamped 15:00
+   rendered nothing at 14:15 and the failure looked like a missing file. Stamp
+   the draft in the past, and set the real date at publish.
+6. Push, verify the page serves its own title
+   (`scripts/verify-published.py --article <path>`), then mirror with
+   `scripts/mirror-post.sh <path>`.
+
+A gate failure means the artifact is fixed, not the gate. A citation that went
+stale is corrected to an archived copy; a claim that cannot be sourced is
+dropped, and the dropping is stated in `SESSION_STATE.md`.
+
+## The watchdog
+
+`com.huffmanwrites.running-bill-watch` fires **Friday 07:30 CT** and alerts when
+the day has no installment, because a column that requires a conversation is
+exactly the kind that goes quiet without anything noticing. It exits 0 when the
+piece exists, 0 before 06:00, and alerts once per date.
+
+The clock is injectable (`--now`) and the content root is injectable
+(`--section`) for the same reason `sitrep-watchdog.py`'s are: a test that reads
+the real corpus on the real date goes red the week the column publishes, inside
+its own run. `TestNoTestAssertsAboutToday` enforces the shape.
+
+## Fixed plate
+
+`178-running-bill_16x9.webp` and `178-running-bill_4x5.webp`, pinned per
+installment. Do not give an individual week its own hero. The plate is a stack
+of thick marble discs, each offset from the one beneath, gold veins showing at
+the edges, deep navy ground: a tally that only accumulates. Seed 1784 (wide) and
+1782 (tall), prompt `/tmp/p178c.txt` and `/tmp/p178b.txt` as run on 11DEC26.
+
+**Generate no lettering on a plate.** The first attempt asked for chiselled
+tally marks and FLUX rendered rows of garbled numerals across the stone, which at
+column width reads as a defect rather than a texture. The negative has to name
+it: "no numerals, no inscriptions, no symbols, no text of any kind".
+
+## Why the numbers are stated first
+
+Because they are the only part of the argument the subject cannot answer. He can
+dispute a characterization, deny a motive, attack the writer; he cannot deny the
+Treasury's own figure or the Court's own opinion. The column opens with what is
+not in dispute so that everything after it is measured against something solid.

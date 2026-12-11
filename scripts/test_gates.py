@@ -10608,5 +10608,80 @@ class TestSiteAuditCrawler(unittest.TestCase):
         self.assertEqual(self.verdict("403")[1], "BLOCKED")
 
 
+class TestRunningBillWatch(unittest.TestCase):
+    """The Friday watch for a hand-written weekly column.
+
+    The only failure The Running Bill can have is the Friday it was not written,
+    and nothing else on the machine can see that: no runner fails, no log goes
+    quiet, every build stays green. The checker's clock and content root are
+    injectable for the reason `sitrep-watchdog.py`'s are — a test that read the
+    real section on the real date would go red the week the column published,
+    inside its own run.
+    """
+
+    SCRIPT = SCRIPTS / "running-bill-watch.py"
+    FRIDAY = "2026-12-18T07:30-06:00"
+
+    def run_watch(self, now=FRIDAY, section=None, extra=()):
+        args = [sys.executable, str(self.SCRIPT), "--now", now, "--no-state", *extra]
+        if section is not None:
+            args += ["--section", str(section)]
+        return subprocess.run(args, capture_output=True, text=True)
+
+    def test_a_friday_with_no_installment_alerts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self.run_watch(section=tmp)
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("2026-12-18", r.stdout)
+
+    def test_a_published_installment_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "running-bill-2026-12-18.md").write_text(
+                "---\ntitle: x\ndraft: false\n---\nbody\n", encoding="utf-8")
+            r = self.run_watch(section=tmp)
+            self.assertEqual(r.returncode, 0)
+            self.assertIn("published", r.stdout)
+
+    def test_an_unpublished_draft_alerts(self):
+        # The commit-and-deploy failure the whole repo is built to catch: the
+        # file exists, every gate would pass, and the page never appears.
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "running-bill-2026-12-18.md").write_text(
+                "---\ntitle: x\ndraft: true\n---\nbody\n", encoding="utf-8")
+            r = self.run_watch(section=tmp)
+            self.assertEqual(r.returncode, 1)
+            self.assertIn("draft", r.stdout.lower())
+
+    def test_it_says_nothing_before_the_deadline(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self.run_watch(now="2026-12-18T05:00-06:00", section=tmp)
+            self.assertEqual(r.returncode, 0)
+            self.assertIn("not due", r.stdout)
+
+    def test_a_missing_content_root_is_not_a_missing_installment(self):
+        # "I could not look" is never reported as "it is not there".
+        r = self.run_watch(section="/nonexistent-running-bill-root")
+        self.assertEqual(r.returncode, 3)
+
+    def test_the_schedule_is_one_moment_a_week(self):
+        import plistlib
+        p = SCRIPTS / "com.huffmanwrites.running-bill-watch.plist"
+        d = plistlib.loads(p.read_bytes())
+        self.assertEqual(d["Label"], "com.huffmanwrites.running-bill-watch")
+        self.assertEqual(d["StartCalendarInterval"],
+                         {"Weekday": 5, "Hour": 7, "Minute": 30})
+        self.assertIn("running-bill-watch-runner.sh", " ".join(d["ProgramArguments"]))
+        self.assertTrue((SCRIPTS / "running-bill-watch-runner.sh").exists())
+
+    def test_the_series_brief_and_the_plate_exist(self):
+        # A series with no brief is a series whose rules live in one session.
+        self.assertTrue((REPO / "skills" / "running-bill.md").exists())
+        for suffix in ("16x9", "4x5"):
+            self.assertTrue(
+                (REPO / "static" / "img" / "articles"
+                 / f"178-running-bill_{suffix}.webp").exists())
+
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2 if "-v" in sys.argv else 1, argv=[a for a in sys.argv if a != "-v"])

@@ -1,0 +1,6 @@
+# Standing figures for The Running Bill (skills/running-bill.md).
+# The debt is fetched live from Treasury's Fiscal Data API at each run; this file
+# carries only what no public feed reports, with the date it was measured.
+refunds_as_of: "2026-07-31"
+refunds_billion: 86.3
+refunds_source: "Davis Wright Tremaine, IEEPA Duty Update, July 2026"

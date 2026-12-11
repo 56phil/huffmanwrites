@@ -12,6 +12,15 @@
 
 ---
 
+### Content — 11DEC26 — The Running Bill established
+
+- **A new weekly column, Fridays, by hand.** Philip: *"I want to establish a weekly post that is an expression of contempt for Trump. Every Friday morning we'll discuss the topic."* Three decisions taken the same afternoon: the name is **The Running Bill**; **he reads each installment before it posts**; and it **complements** the Monday Weekly Satire rather than replacing it (satire is comedy, this never tells a joke).
+- **The form is a bill, not a rant.** Every installment opens with two fetched figures (public debt added since inauguration, and the IEEPA duties refunded after the Court struck the tax down), then argues one charge, then names the cost in dollars, days or lives. `scripts/running-bill-figures.py` fetches Treasury's Fiscal Data API and reads the refund record from `data/running-bill.yml`, because a number quoted from memory is the one thing a column of contempt cannot survive. First run: $36.218T on 21JAN25, $40.789T on 09DEC26, **+$4.57T**.
+- **Machinery built:** `skills/running-bill.md` (the brief, with the seven-day rule and four things contempt is not), `scripts/running-bill-watch.py` plus runner and `com.huffmanwrites.running-bill-watch.plist` (Friday 07:30 CT, alert-only, exits 0 before 06:00 and 0 on an already-alerted date), installed and verified with `launchctl print`. Seven tests in `TestRunningBillWatch`, all green; `check-plists` reads 22 schedules, all matching what is installed, with the one expected WARN that the new log does not exist yet.
+- **Plate 178-running-bill** generated twice. The first prompt asked for chiselled tally marks and FLUX rendered rows of garbled numerals across the marble; the fix is a stack of discs with gold veins and an explicit "no numerals, no inscriptions, no text of any kind." The lesson is written into the brief, so the next series plate does not repeat it.
+- **First installment drafted, not published** — `content/posts/essays/running-bill-2026-12-11.md`, charge: the Pentagon order to stop defending Ukraine and withdraw from Europe, triggered by a shutdown the Senate moved 85-14 to avoid. Gates: links 7 ok / 0 dead / 0 title mismatch, quotes OK, em-dashes 0, prepositions 0. It is `draft: true` by design and waits on Philip.
+- **A Hugo trap found on the way:** a `date:` in the future suppresses the page from *both* builds, `--buildDrafts` included, because `buildFuture` is false. A draft stamped 15:00 rendered nothing at 14:15 and the failure presented as a missing file. Recorded in the brief.
+
 ### Content — 11DEC26 — "The Bill and the Blood" published
 
 - **Published** `content/posts/essays/open-letter-to-donald-trump.md` — 2,697 words whole-file, plate `177-open-letter-to-donald-trump` (a marble ledger, blank ruled pages split at the spine where gold runs out), gallery card added. Philip asked for "an angry open letter to Donald Trump," to document the actions that show the stupidity, argue he has "Ukrainian blood on his hands" and that "this economy is his. Completely," and to be defiant; he reviewed the draft, changed the salutation to "Mr. President," and said publish.
