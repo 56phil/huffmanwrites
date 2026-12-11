@@ -12,6 +12,13 @@
 
 ---
 
+### Ops — 11DEC26 — `emergency-backup` added to the scheduled-jobs table
+
+- **What it is:** `com.huffmanwrites.emergency-backup` mirrors `~/Developer`, `~/texmf` and the top-level dot entries of `$HOME` to the `EmergencyRestart` volume each Saturday at 02:00, deleting to match and archiving the deletions (newest three runs kept). Installed 15OCT26; last run 05DEC26 02:03:42 CST, exit 0, 17 MB of log.
+- **Why it was missing from the table:** the plist, runner and backup script live outside the repo (`~/Library/LaunchAgents/`, `~/bin/emergency-backup-runner.sh`, `~/bin/emergency_backup.sh`), so `check-plists.py` has never counted it and nothing in the tree names it. Found by reading `launchctl list` while answering a status question.
+- **What was written:** a row stating the schedule, the shrink guard and deletion archive, the two exits that are not failures (drive absent, exit 0) and the two that are (mounted but unreadable under TCC, partial run exit 23), and the fact that no gate in this repo can see it. The table's introduction now names the exception, so its sentence about "each is a repo copy" is no longer false.
+- **Not done:** no plist or runner was copied into the repo. The job works; duplicating an installed plist into `scripts/` would give `check-plists.py` a copy to disagree with the installed one, which is the drift that gate exists to catch.
+
 ### Content — 11DEC26 — "Who Gets to Say No"
 
 - **Published** `content/posts/civics/who-gets-to-say-no.md` — 2,188 words whole-file, plate `176-law-gate` (a marble gateway open onto an empty room), gallery card added. Philip asked for "a strongly worded essay expressing outrage regarding the implementation of Project 2025," naming the ABA accreditation strip as one small aspect; the news hook was 09DEC26, two days old.
