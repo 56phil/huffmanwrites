@@ -528,6 +528,13 @@
   # content/posts/sitrep/_index.md and layouts/index.html.
   link: /posts/sitrep/
   latest: /posts/sitrep/sitrep-*
+- image: /img/articles/178-running-bill_16x9.webp
+  title: The Running Bill
+  caption: The stack only grows. Each disc is a week, and none of them comes back.
+  # The Friday column, established 11DEC26 (skills/running-bill.md). Written by
+  # hand after Philip names the charge, so `latest` covers a week that was not
+  # written without the card going blank.
+  latest: /posts/essays/running-bill-*
 - image: /img/articles/107-trifecta_16x9.webp
   title: The Arch and the Keystone
   caption: An arch holds because the outer stones bear the load. The keystone was
