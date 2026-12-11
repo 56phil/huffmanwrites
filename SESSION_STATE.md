@@ -12,6 +12,14 @@
 
 ---
 
+### Content — 11DEC26 — Stoic Saturday: Hubris published and scheduled
+
+- **The Friday pass, completed from the published edition.** Philip chose C from five candidates: the December 11 SITREP's market close. The letter now reads "Thursday's close was the December 11 edition's hard fact" with the S&P 500 at 7,046.57 (2.91 percent), the Nasdaq Composite at 23,334.34 (3.03), the Dow at 49,148.59 (3.13) and WTI at $77.32 (5.60). Every figure was copied from the edition's Markets block, the `FRIDAY PASS` comment is deleted, and the sourcing line runs "December 5 through 11."
+- **Published** `content/posts/digests/stoic-saturday-hubris.md`. Production skips it until Saturday 05:53 (`buildFuture: false`); a `--buildFuture` render verified the title, both `172-hubris` plates and the December 11 link.
+- **Campaign 3163906 scheduled for 2026-12-12 12:00 UTC** (06:00 CST) by `digest-campaign.py --schedule --file … --slug stoic-saturday-hubris`; `--check --date 2026-12-12` exits 0. `digest-release` at 05:53 dispatches the build, verifies the page and mirrors it; `weekly-integrity` at 21:00 finds the campaign already there.
+- **Gates:** em-dashes 2 counted (OK), sentence-final prepositions 0 (OK), quotations 1 attribution checkable (Seneca, *De Beneficiis* 2.13.1, trans. Stewart 1887; "prefers a mask to her own face" verified against the Gutenberg text), links 2 ok / 3 blocked by the SEC wall / 0 dead, hero paths OK.
+- **Two editor saves did not reach the file** before this: the draft was still `10DEC 12:48` after both, and a scan found no copy elsewhere. The pass was written by hand from the edition rather than from the buffer.
+
 ### Ops — 11DEC26 — `emergency-backup` added to the scheduled-jobs table
 
 - **What it is:** `com.huffmanwrites.emergency-backup` mirrors `~/Developer`, `~/texmf` and the top-level dot entries of `$HOME` to the `EmergencyRestart` volume each Saturday at 02:00, deleting to match and archiving the deletions (newest three runs kept). Installed 15OCT26; last run 05DEC26 02:03:42 CST, exit 0, 17 MB of log.
