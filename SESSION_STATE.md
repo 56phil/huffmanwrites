@@ -12,6 +12,16 @@
 
 ---
 
+### Content — 11DEC26 — "Who Gets to Say No"
+
+- **Published** `content/posts/civics/who-gets-to-say-no.md` — 2,188 words whole-file, plate `176-law-gate` (a marble gateway open onto an empty room), gallery card added. Philip asked for "a strongly worded essay expressing outrage regarding the implementation of Project 2025," naming the ABA accreditation strip as one small aspect; the news hook was 09DEC26, two days old.
+- **The chain the piece documents, every link fetched:** *Mandate for Leadership* p. 359 ("The President should issue an executive order pursuing antitrust against college accreditors, especially the American Bar Association (ABA).") and p. 355 ("The Secretary of Education should refuse to recognize all accreditors that abuse their power."); Executive Order 14279 of 23APR25, which names the Council and directs the Secretary to assess termination; the final rule of 30OCT26 (FR 2026-22174, effective 01JUL27) writing "fully separate and independent" and viewpoint neutrality into 34 CFR 602; the OPE staff report of 30JUL26 recommending denial on 26 findings; and the 22-page decision letter of 09DEC26, hosted at `surveys.ope.ed.gov` rather than on ed.gov.
+- **Two sources could not be read and are not cited:** ed.gov's press release and the AP story both answer 403 to this client, and an Internet Archive copy was unavailable while the service was offline. The primary documents the release summarises were fetched directly instead, so no claim rests on a page this session could not open.
+- **Gates, all after the last edit:** `check-emdashes --file` 0 counted, `check-prepositions --file` 0, `check-quotes --file` OK (0 attributions, the checker audits epigraph shape only), `check-content-frontmatter` OK, `check-report-frontmatter --file` OK, `check-hero-paths` 598 OK, `check-gallery-pages` 178 items OK, `check-render-integrity` 816 pages OK, `check-links --online --titles --file` 7 ok / 0 dead / 0 title mismatch, production build OK. Rendered page checked in a browser: hero pair, caption, TOC, body.
+- **One build lesson repeated from 10DEC26:** the first build silently skipped the page because `date:` was two minutes ahead of the clock with `buildFuture: false`. Dated it to a minute already past and rebuilt.
+
+---
+
 ### Maintenance — December 11, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
