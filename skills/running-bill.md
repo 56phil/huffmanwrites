@@ -60,8 +60,17 @@ Four parts, in this order, every week.
    If the honest answer is "nothing measurable yet," write that. A column that
    inflates a cost once has to inflate it every week to stay interesting.
 
-Roughly 750–950 words. It is a column, not an essay; the letter of 11DEC26 said
-everything at once, and this says one thing a week.
+Roughly 900–1,400 words. It is a column, not an essay; the letter of 11DEC26 said
+everything at once, and this says one thing a week. An installment built on two
+verdicts, as the first one is, runs at the top of that range; a single charge
+runs at the bottom.
+
+**Derision is a form of argument here, not a substitute for one.** Philip asked
+for the first installment to say plainly that the subject is a coward and a fool,
+semi-civilly. The way that survives fifty-two weeks is to define both words
+narrowly, in conduct terms a reader can test, and then let the documents do the
+accusing. An epithet that arrives before its evidence is a mood; the same epithet
+after it is a finding.
 
 ## The seven-day rule
 
