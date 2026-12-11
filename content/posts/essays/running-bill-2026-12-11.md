@@ -1,10 +1,10 @@
 ---
 title: "The Running Bill: The Hostage, December 11, 2026"
 description: "Coward and fool, defined and then checked against the week: an order to abandon Ukraine if Congress balked, a tax the Court struck down, and a war he says he would wage again. The policies are the proof."
-date: 2026-12-11T14:00:00-06:00
+date: 2026-12-11T14:15:00-06:00
 author: Philip Huffman
-lastmod: 2026-12-11T14:00:00-06:00
-draft: true
+lastmod: 2026-12-11T14:15:00-06:00
+draft: false
 featuredOnHome: true
 hero_desktop: "img/articles/178-running-bill_16x9.webp"
 hero_mobile: "img/articles/178-running-bill_4x5.webp"
