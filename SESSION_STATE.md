@@ -21,6 +21,7 @@
 - **Gates:** em-dashes 0, sentence-final prepositions 0, report frontmatter OK, content frontmatter OK (387 files), hero paths OK (602), anchors OK (375 posts), links 14 ok / 0 dead / 0 title mismatch. Every quotation substring-tested against the saved page text, whitespace-normalized: 22 of 22.
 - **Delivery took three dispatches, and the delay was GitHub's, not the build's.** The push's run sat twelve minutes inside `Deploy to GitHub Pages` and `republish-pages.sh` cancelled it; the second run queued nineteen minutes in the same step and was cancelled the same way; the third (48847603510) landed, and the page served its own title. The build job passed every CI gate on each attempt, `githubstatus.com` reported all systems operational throughout, and the site kept serving the previous artifact meanwhile, so nothing here diagnoses the cause. The commit is `2069995`.
 - **Mirrored** by `scripts/mirror-post.sh`, exit 0; `check-vault-currency` reads 374 posts.
+- **Home-page summary, in the SITREP's register.** Philip asked for "a matching SITREP-style summary of the letter for the home page." The home card renders `.Summary | plainify | truncate 180`, and Hugo takes a frontmatter `summary` for it, so the fix is one field and no layout change: "Debt up $4.57 trillion, an unlawful tax refunded at public expense, and a Patriot shortage in Kyiv: an open letter to the president on his record." 146 characters, under the truncation, so nothing is cut mid-word.
 
 ### Content — 11DEC26 — Stoic Saturday: Hubris published and scheduled
 

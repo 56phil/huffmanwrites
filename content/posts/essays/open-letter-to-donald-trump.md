@@ -3,6 +3,7 @@ title: "The Bill and the Blood: An Open Letter to Donald Trump"
 description: "You asked for the credit. Take it: four and a half trillion dollars of debt, an unlawful tax refunded at public expense, and a war whose interceptors were not in Kyiv when the bombs came."
 date: 2026-12-11T12:00:00-06:00
 author: Philip Huffman
+summary: "Debt up $4.57 trillion, an unlawful tax refunded at public expense, and a Patriot shortage in Kyiv: an open letter to the president on his record."
 lastmod: 2026-12-11T12:00:00-06:00
 draft: false
 featuredOnHome: true
