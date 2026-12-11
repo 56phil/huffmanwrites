@@ -3,8 +3,10 @@ title: "Now"
 description: "What I'm working on right now."
 teaser: "***The Excuse and the Wall***, ***Profiles in Compliance***, ***Raise 'Em Right***, and **By What Standard?** are out now. *The Long Look* begins in January."
 date: 2026-07-25T00:00:00Z
-lastmod: 2026-12-07T00:00:00Z
+lastmod: 2026-12-11T12:30:00-06:00
 ---
+
+*New: [The Bill and the Blood](/posts/essays/open-letter-to-donald-trump/), an open letter to the president on the debt, the diesel, and the ammunition that was not in Kyiv.*
 
 *This is a [now page](https://nownownow.com/about), inspired by Derek Sivers. Updated December 2026.*
 
