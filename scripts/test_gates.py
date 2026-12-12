@@ -396,7 +396,8 @@ class TestQuoteRules(unittest.TestCase):
                 'there,\u201d Colts coach Shane Steichen said. \u201cWe took the '
                 'delay and kicked the field goal.\u201d</p>')
         flat = cq.html_to_text(page)
-        sentences = [cq.fold(s) for s in needle.split(". ") if cq.fold(s)]
+        sentences = cq.fragments(needle)
+        self.assertTrue(sentences, "fixture must split into runs")
         self.assertTrue(all(s in cq.fold(flat) for s in sentences),
                         "fixture must contain every sentence")
 
@@ -409,9 +410,46 @@ class TestQuoteRules(unittest.TestCase):
                 'there,\u201d he said. \u201cWe took the delay and kicked the '
                 'field goal.\u201d</p>')
         flat = cq.fold(cq.html_to_text(page))
-        sentences = [cq.fold(s) for s in needle.split(". ") if cq.fold(s)]
+        sentences = cq.fragments(needle)
         self.assertFalse(all(s in flat for s in sentences),
                          "an invented sentence must not be forgiven")
+
+    def test_an_ellipsis_stitched_quotation_is_not_a_mismatch(self):
+        # Measured 12DEC26: `Stoic Saturday: Hubris` quoted Seneca, *De
+        # Beneficiis* 2.13.1 (trans. Stewart, 1887) with two ellipses, and
+        # `weekly-integrity` accused the citation of fabrication. Every word
+        # quoted is verbatim in the cited Gutenberg page; the gate had split on
+        # sentence ends only, so each run kept the ellipsis that follows it and
+        # no run can contain a mark that is not in the source. An ellipsis
+        # between runs is editorial, exactly like the attribution between two
+        # utterances, so it must split them the same way.
+        needle = ("O pride, the silliest fault of great good fortune! ... "
+                  "The higher thou risest the lower thou art ... so that she "
+                  "prefers a mask to her own face.")
+        page = ('<p>XIII. O pride, the silliest fault of great good fortune! how '
+                'pleasant it is to take nothing from thee! The higher thou '
+                'risest the lower thou art, and provest that, puffed up by the '
+                'good things which thou art so puffed up profit thee not. It is '
+                'worth while to inquire why it is that pride thus swaggers and '
+                'changes the form and appearance of her countenance, so that she '
+                'prefers a mask to her own face.</p>')
+        flat = cq.fold(cq.html_to_text(page))
+        runs = cq.fragments(needle)
+        self.assertGreater(len(runs), 1, "an ellipsis must split the runs")
+        self.assertTrue(all(r in flat for r in runs),
+                        "every quoted run is verbatim at the source")
+
+    def test_an_invented_clause_across_an_ellipsis_is_still_caught(self):
+        # The teeth: forgiving the ellipsis must not forgive an invented clause
+        # on either side of it.
+        needle = ("The higher thou risest the lower thou art ... so that she "
+                  "prefers a mask to her own flattery.")
+        page = ("<p>The higher thou risest the lower thou art, and provest "
+                "that pride changes the form and appearance of her countenance, "
+                "so that she prefers a mask to her own face.</p>")
+        flat = cq.fold(cq.html_to_text(page))
+        self.assertFalse(all(r in flat for r in cq.fragments(needle)),
+                         "an invented clause must not be forgiven")
 
     def test_the_stitch_rule_requires_more_than_one_sentence(self):
         # A single-sentence quotation gets no leniency from this path; it is

@@ -198,6 +198,34 @@ def fold(text: str) -> str:
     return normalize(text.translate(_QUOTES)).lower().rstrip(".,;:!?\"'")
 
 
+_ELLIPSIS = re.compile(r"(?:\s*\.\s*){3,}|\u2026")
+
+
+def fragments(needle: str) -> "list[str]":
+    """Split a quotation into the runs that must each appear at the source.
+
+    A quotation may join two utterances (see `check_online`) and may elide words
+    with an ellipsis. Both are marked by the author, and neither is a wording
+    claim, so each run between them is tested separately.
+
+    Splitting on sentence ends ALONE was the first version and it left the
+    ellipsis inside a run — `"…the lower thou art ... so that she prefers a
+    mask…"` produced `the higher thou risest the lower thou art ...`, whose
+    trailing marks exist nowhere at the source. That accused the 12DEC26 letter's
+    Seneca citation (verbatim in the cited Gutenberg text) of fabrication. An
+    ellipsis between runs is the same editorial mark as a sentence end between
+    them, so it splits the same way, and a piece left empty by the split
+    (punctuation only) carries no claim and is dropped.
+    """
+    out: "list[str]" = []
+    for chunk in _ELLIPSIS.split(needle):
+        for sentence in re.split(r"(?<=[.!?])\s+", chunk):
+            folded = fold(sentence)
+            if folded:
+                out.append(folded)
+    return out
+
+
 def content_files(only: "str | None") -> "list[Path]":
     if only:
         p = (REPO / only) if not Path(only).is_absolute() else Path(only)
@@ -651,16 +679,17 @@ def check_online(url: str, needle: str, quiet: bool) -> "list[str]":
         # accusation of fabrication this gate exists to prevent, shipped against
         # the job whose output publishes unreviewed.
         #
-        # Before accusing, require every SENTENCE of the quotation to appear.
-        # A genuine fabrication fails this (its sentences are absent too), so the
-        # check keeps its teeth; only the join is forgiven.
-        sentences = [fold(s) for s in re.split(r"(?<=[.!?])\s+", needle) if fold(s)]
-        joined_ok = len(sentences) > 1 and all(s in fold(flat) for s in sentences)
+        # Before accusing, require every RUN of the quotation to appear, where a
+        # run is what lies between sentence ends and between ellipses. A genuine
+        # fabrication fails this (its words are absent too), so the check keeps
+        # its teeth; only the marks that join runs are forgiven.
+        runs = fragments(needle)
+        joined_ok = len(runs) > 1 and all(r in fold(flat) for r in runs)
         if not joined_ok:
             fails.append(f"{url}: does not contain {needle[:60]!r}")
         elif not quiet:
-            print(f"quotes:   checked {url} (stitched: every sentence present, "
-                  f"rejoined across an attribution)")
+            print(f"quotes:   checked {url} (stitched: every run present, "
+                  f"rejoined across an attribution or an ellipsis)")
     else:
         if not quiet:
             print(f"quotes:   checked {url}")

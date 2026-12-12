@@ -12,6 +12,15 @@
 
 ---
 
+### Ops — 12DEC26 — `check-quotes --online` stopped accusing an ellipsis
+
+- **`weekly-integrity` exited 1 on Friday 21:00** for one reason: `quotes (online)` on `content/posts/digests/stoic-saturday-hubris.md:19`. The Seneca epigraph, *De Beneficiis* 2.13.1 (trans. Stewart, 1887), was reported as "does not contain 'O pride, the silliest fault of great good fortune! ... The h'". Every word is verbatim on the cited Gutenberg page — fetched and checked: "O pride, the silliest fault of great good fortune!", "The higher thou risest the lower thou art", "so that she prefers a mask to her own face".
+- **The defect was the gate's, and it was a split.** The stitched-quotation fallback (10NOV26, the Steichen case) required every sentence of the quotation to appear, splitting on `(?<=[.!?])\s+`. An ellipsis between runs leaves the dots inside the run — `the higher thou risest the lower thou art ...` — and no source contains that mark, so a correct citation failed. `scripts/check-quotes.py` now has `fragments()`, which splits on sentence ends **and** on ellipses (`...`, spaced dots, `…`) and drops punctuation-only pieces; `check_online` tests those runs, and the two existing stitch tests call the same function instead of re-splitting the needle beside production code.
+- **The teeth are pinned in both directions:** `test_an_ellipsis_stitched_quotation_is_not_a_mismatch` (the real Seneca page, verbatim) and `test_an_invented_clause_across_an_ellipsis_is_still_caught` (one word changed → fail). The whole suite runs 755, all green; the file's online sweep now reads `stitched: every run present`.
+- **Nothing in the letter changed.** The piece published and was sent at 06:00 CT; the fix is in the checker, per "a false accusation is fixed at the gate". The sent draft was archived to `pending/archive/stoic-saturday-hubris.md` after `digest-campaign --check --date 2026-12-12` confirmed campaign 3163906 sent.
+
+---
+
 ### Maintenance — December 12, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
