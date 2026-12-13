@@ -9,7 +9,7 @@ week3_link = "/challenge/week3/"
 week4_link = "/challenge/week4/"
 +++
 
-The #ThinkLiveLove Challenge is a 4-week social media initiative designed to help you apply and share the principles of "Think Clearly. Live Intentionally. Love Immediately." Each week focuses on one aspect of the credo, with daily prompts, community support, and opportunities to share your journey.
+The #ThinkLiveLove Challenge is a 4-week social media initiative designed to help you apply and share the principles of "Think clearly. Live intentionally. Love deeply." Each week focuses on one aspect of the credo, with daily prompts, community support, and opportunities to share your journey.
 
 ## How It Works
 
@@ -43,13 +43,13 @@ The #ThinkLiveLove Challenge is a 4-week social media initiative designed to hel
 - Share a tool or framework you use for deliberate living
 - Reflect on your week of deliberate action
 
-### Week 3: Love Immediately
+### Week 3: Love Deeply
 **Focus**: Connection, vulnerability, and authentic relationships
 **Prompts**:
 - Share a moment of authentic connection
 - Describe a relationship that changed you
 - How do you practice vulnerability?
-- What does "love immediately" mean to you?
+- What does "love deeply" mean to you?
 - Share a story of unexpected kindness
 - How do you maintain meaningful connections?
 - Reflect on your week of intense love

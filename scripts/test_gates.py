@@ -7635,6 +7635,43 @@ class TestModelBenchScorers(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------
+# The credo: one wording, and the gate holds it in drafts too.
+# --------------------------------------------------------------------------
+class TestCredoGate(unittest.TestCase):
+    """Three lines, one rendering, everywhere it can render.
+
+    The failure this exists for is not a typo in a published essay; it is the
+    four draft Blue Sky pages, which read "Love Immediately" for months while
+    their own layout banners read "Love deeply" and no build contained them.
+    So the gate has no draft exemption, and the corpus assertion is on the real
+    tree rather than a fixture.
+    """
+
+    def run_gate(self, text: str):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "page.md"
+            p.write_text(text, encoding="utf-8")
+            return subprocess.run(
+                [sys.executable, "scripts/check-credo.py", "--file", str(p)],
+                cwd=REPO, capture_output=True, text=True)
+
+    def test_a_retired_variant_is_caught(self):
+        r = self.run_gate("The principles of \"Think Clearly. Live Intentionally. "
+                          "Love Immediately.\"\n")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("retired credo variant", r.stdout)
+
+    def test_the_canonical_lines_pass(self):
+        r = self.run_gate("Think clearly. Live intentionally. Love deeply.\n")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_the_corpus_is_consistent(self):
+        r = subprocess.run([sys.executable, "scripts/check-credo.py"],
+                           cwd=REPO, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+# --------------------------------------------------------------------------
 # Coverage: what a gate inspected, so a blind gate cannot report OK.
 # --------------------------------------------------------------------------
 class TestGateCoverage(unittest.TestCase):
@@ -7679,6 +7716,7 @@ class TestGateCoverage(unittest.TestCase):
         ("check-gallery-pages.py", (), 40, "items"),
         ("check-hero-paths.py", (), 100, "paths"),
         ("check-content-frontmatter.py", (), 100, "files"),
+        ("check-credo.py", (), 400, "files"),
     )
 
     def coverage_of(self, script, args):

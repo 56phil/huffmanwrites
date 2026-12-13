@@ -105,6 +105,14 @@ jobs:
       - name: Check gallery pagination
         run: python3 scripts/check-gallery-pages.py
 
+      # Fail before deploy if a retired form of the site's credo survives
+      # anywhere it could render — including a draft page, which no build
+      # contains. "Love Immediately" outlived the 2026-09-08 hand fix in the
+      # four Blue Sky drafts, each of which would have rendered two credos the
+      # day it was published.
+      - name: Check credo wording
+        run: python3 scripts/check-credo.py
+
       # Fail before deploy if an epigraph lacks a checkable source. The site has
       # pre-rule quotations listed in scripts/quote-baseline.txt; those pass, and
       # editing one withdraws its exemption (the baseline is keyed by the quoted

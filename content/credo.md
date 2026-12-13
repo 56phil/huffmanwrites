@@ -1,7 +1,7 @@
 +++
 title = "Credo"
 date = 2026-05-29
-description = "The guiding principles behind Philip Huffman's work: Think Clearly. Live Intentionally. Love Deeply."
+description = "The guiding principles behind Philip Huffman's work: Think clearly. Live intentionally. Love deeply."
 +++
 
 # Credo

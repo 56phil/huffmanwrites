@@ -1,11 +1,11 @@
 +++
 title = "The Credo Podcast"
-description = "Exploring 'Think Clearly. Live Intentionally. Love Immediately.' through conversation and inquiry"
+description = "Exploring 'Think clearly. Live intentionally. Love deeply.' through conversation and inquiry"
 layout = "list"
 draft = true
 +++
 
-The Credo Podcast is an audio exploration of the principles "Think Clearly. Live Intentionally. Love Immediately." Each episode features conversations with philosophers, psychologists, scientists, and practitioners who help us understand how to apply these principles to modern life.
+The Credo Podcast is an audio exploration of the principles "Think clearly. Live intentionally. Love deeply." Each episode features conversations with philosophers, psychologists, scientists, and practitioners who help us understand how to apply these principles to modern life.
 
 ## About the Podcast
 
@@ -31,7 +31,7 @@ Explore the cognitive foundations of clear thinking, including common biases, de
 *Guest: Dr. Marcus Aurelius Johnson, Philosopher*
 Discuss the philosophical underpinnings of deliberate living, including Stoic principles, value alignment, and the discipline of action.
 
-**Episode 3: Love Immediately - The Psychology of Connection**
+**Episode 3: Love Deeply - The Psychology of Connection**
 *Guest: Dr. Elena Rodriguez, Social Psychologist*
 Examine the science of authentic connection, including vulnerability, empathy, and the role of relationships in personal growth.
 
@@ -58,7 +58,6 @@ The Credo Podcast is available on all major podcast platforms:
 The Credo Podcast is made possible by listeners like you. Consider supporting the show through:
 
 - **Patreon**: Access bonus content and early releases
-- **Merchandise**: Wear your commitment to the credo
 - **Donations**: Help cover production costs
 - **Reviews**: Leave a review on your favorite platform
 
