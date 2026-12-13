@@ -73,7 +73,6 @@ The Credo Community is ideal for:
 - Full resource library access
 - Member-only content and workshops
 - Priority Q&A session participation
-- Discounts on merchandise and events
 - Ad-free experience
 
 ## Join Us

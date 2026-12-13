@@ -7672,6 +7672,100 @@ class TestCredoGate(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------
+# Retired surfaces: the shop stays retired, and prose that says "shop" is fine.
+# --------------------------------------------------------------------------
+class TestRetiredSurfaceGate(unittest.TestCase):
+    """Shape tests in both directions.
+
+    The defect this catches is a page selling something after the shop was
+    retired (two drafts did, for months). The false positive it must not
+    produce is a sentence like "a discount shop with a handshake", which the
+    published corpus contains — hence comments and bold labels only.
+    """
+
+    def run_gate(self, text: str, suffix: str = ".md"):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / f"probe{suffix}"
+            p.write_text(text, encoding="utf-8")
+            return subprocess.run(
+                [sys.executable, "scripts/check-retired.py", "--file", str(p)],
+                cwd=REPO, capture_output=True, text=True)
+
+    def test_a_merchandise_label_is_caught(self):
+        r = self.run_gate("- **Merchandise**: Wear your commitment to the credo\n")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("merchandise label", r.stdout)
+
+    def test_a_shop_route_is_caught(self):
+        r = self.run_gate("Browse the [store](/shop/) collection.\n")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("shop route", r.stdout)
+
+    def test_a_comment_naming_the_shop_is_caught(self):
+        r = self.run_gate("/* Shop renders the credo with an adverb span. */\n", ".css")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("comment names", r.stdout)
+
+    def test_prose_that_uses_the_word_passes(self):
+        r = self.run_gate(
+            "I want the quiet efficiency of a discount shop. Merchants imported "
+            "merchandise; we shop, we grill, we go to the lake. The gift shop moved.\n")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_the_corpus_has_no_retired_surface(self):
+        r = subprocess.run([sys.executable, "scripts/check-retired.py"],
+                           cwd=REPO, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+# --------------------------------------------------------------------------
+# The catalogue count: three surfaces state it, and they must agree.
+# --------------------------------------------------------------------------
+class TestBookCountGate(unittest.TestCase):
+    """A claim that drifts from the catalogue is the defect; a claim file that
+    stops stating a number is the blind gate, and both fail."""
+
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.root = Path(self.td.name)
+        for slug in ("one", "two"):
+            (self.root / "books" / slug).mkdir(parents=True)
+            (self.root / "books" / slug / "index.md").write_text("---\ntitle: x\n---\n")
+        self.claim = self.root / "claim.html"
+
+    def tearDown(self):
+        self.td.cleanup()
+
+    def run_gate(self, claim_text: str):
+        self.claim.write_text(claim_text, encoding="utf-8")
+        return subprocess.run(
+            [sys.executable, "scripts/check-book-count.py",
+             "--books", str(self.root / "books"), "--claim", str(self.claim)],
+            cwd=REPO, capture_output=True, text=True)
+
+    def test_a_mismatched_claim_is_caught(self):
+        r = self.run_gate("Twelve books on Stoicism.\n")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("catalogue holds 2", r.stdout)
+
+    def test_a_matching_claim_passes(self):
+        r = self.run_gate("Two books on Stoicism.\n")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_a_claim_file_without_a_count_fails(self):
+        # The blind-gate direction: if a claim file stops stating the number,
+        # the gate must say so rather than pass on zero matches.
+        r = self.run_gate("Books on Stoicism and civic life.\n")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("states no catalogue count", r.stdout)
+
+    def test_the_real_surfaces_agree(self):
+        r = subprocess.run([sys.executable, "scripts/check-book-count.py"],
+                           cwd=REPO, capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+
+# --------------------------------------------------------------------------
 # Coverage: what a gate inspected, so a blind gate cannot report OK.
 # --------------------------------------------------------------------------
 class TestGateCoverage(unittest.TestCase):
@@ -7717,6 +7811,8 @@ class TestGateCoverage(unittest.TestCase):
         ("check-hero-paths.py", (), 100, "paths"),
         ("check-content-frontmatter.py", (), 100, "files"),
         ("check-credo.py", (), 400, "files"),
+        ("check-retired.py", (), 300, "files"),
+        ("check-book-count.py", (), 3, "claims"),
     )
 
     def coverage_of(self, script, args):

@@ -113,6 +113,21 @@ jobs:
       - name: Check credo wording
         run: python3 scripts/check-credo.py
 
+      # The shop was retired 2026-09-19 and nothing watched for it: two drafts
+      # still sold merchandise in December and three stylesheet comments still
+      # described a layouts/shop template, with every gate green. Shape-based,
+      # because the corpus legitimately says "a discount shop" and "imported
+      # merchandise" in prose.
+      - name: Check retired surfaces
+        run: python3 scripts/check-retired.py
+
+      # The home hero, the about page and the catalogue essay state the size of
+      # the catalogue in words. Nothing compared those numbers to the books
+      # directory, so a thirteenth book would have made three statements false
+      # while every gate passed.
+      - name: Check catalogue count
+        run: python3 scripts/check-book-count.py
+
       # Fail before deploy if an epigraph lacks a checkable source. The site has
       # pre-rule quotations listed in scripts/quote-baseline.txt; those pass, and
       # editing one withdraws its exemption (the baseline is keyed by the quoted

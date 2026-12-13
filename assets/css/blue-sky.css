@@ -1,5 +1,5 @@
 /* Blue Sky initiative styles. Extracted from layouts/{api,community,
-   podcast,challenge,shop}/list.html on 2026-06-11 to keep
+   podcast,challenge}/list.html on 2026-06-11 to keep
    the layout templates focused on structure. Each section's CSS was
    previously an inline <style> block in the corresponding layout.
 
@@ -45,10 +45,11 @@
   color: var(--primary);
 }
 
-/* Shop renders the credo with explicit <span class="credo-adverb">
-   wrapping the adverb (e.g. "Think Clearly.") — a slightly different
-   markup from the other five pages. Styles the adverb in normal
-   weight to contrast with the small-caps verb. */
+/* The /credo/ hero renders the credo with explicit
+   <span class="credo-adverb"> wrapping the adverb (e.g. "Think
+   clearly.") — a slightly different markup from the other pages.
+   Styles the adverb in normal weight to contrast with the small-caps
+   verb. */
 .credo-adverb {
   font-weight: 400;
 }
