@@ -14,6 +14,21 @@ can, Socrates asks whether the many are not, collectively, stronger, and the
 doctrine eats itself. Trump arrives at the same place from the other direction —
 an election he wins is the voice of the people, one he loses is fraudulent.
 
+## The charge, named 13DEC26
+
+Philip named the act: **the continuing resolution itself.** H.R. 1520, signed 12DEC26,
+funds ten of the twelve annual bills at the fiscal 2026 rate through 19MAR27, funds the
+legislative branch and military construction with veterans affairs for the full year, and
+carries no restriction on the Iran war (Duckworth's amendment blocked). The bill also
+forbids new starts, high initial obligation rates, and, at Defense, increased production
+rates and certain multiyear procurements.
+
+Drafted at `content/posts/essays/running-bill-2026-12-18.md`, `draft: true`, dated
+`2026-12-18T07:00-06:00`. The Thrasymachus frame survives as the lens and occupies one
+section. The counting-of-heads argument is stated in the column's own voice rather than
+attributed to Socrates: that move belongs to the *Gorgias* (Callicles), not to *Republic* I,
+which is the only text cited.
+
 ## What this does NOT license
 
 The form is still a bill, not an essay. Four parts, in order: the ledger, one
