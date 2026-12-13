@@ -12,6 +12,16 @@
 
 ---
 
+### Ops — 13DEC26 — Credo audit: one wording, and a gate that holds it
+
+- **The audit's finding was in drafts, not in the output.** A fresh production build (`hugo --gc --minify` to a temp destination) rendered 694 real pages, every one carrying the same footer credo — `Think clearly.` / `Live intentionally.` / `Love deeply.` — and zero occurrences of any retired form. The four draft Blue Sky pages (`content/{api,challenge,community,podcast}`) still read "Love Immediately" in body copy while their own layout banners read "Love deeply", so each would have rendered two credos the day `draft: true` was flipped; nothing could see it while they were drafts.
+- **Fixed:** the four draft `_index.md` files, `layouts/api/list.html` (the JSON sample), `layouts/challenge/list.html` (the Week 3 heading); the quoted credo normalized to sentence case on `/credo/` and `/about/` (the about line was the only prose instance in title case); the podcast draft's `Merchandise` line dropped (surface retired 19SEP26); the dead `.book-credo*` / `.credo-icon` rules deleted from `phbooks.css` (no template referenced them); `CLAUDE.md` corrected — book detail pages carry only the footer credo, not a block of their own — and the one-wording rule recorded.
+- **New gate, `scripts/check-credo.py`:** fails on `live deliberately`, `love intensely`, `love immediately`, `love fully`, or `love like there's no tomorrow` anywhere under `content/`, `layouts/`, `assets/css/` or `data/`, drafts included with no exemption, and prints `coverage: 477 files`. It runs in CI before deploy; `TestCredoGate` pins the caught variant, the canonical pass, and the real corpus, and `TestGateCoverage` carries a 400-file floor.
+- **Verified:** both builds after the last edit (production, and `--buildDrafts` to render the four pages) show one credo everywhere — 694 and 698 footer instances respectively, 0 retired wordings; 9 gate tests green; em-dash, preposition, content-frontmatter and gallery-pages gates OK. Commit `820904e`, merged to `main` as `7192f67`.
+- **The commit took the branch-and-PR route because this harness blocks a direct `git push origin main`** ("Direct push to protected branch"): branch `fix/credo-consistency`, PR #102 merged `--rebase`, remote and local branches deleted, Pages run `49167636322` on `7192f67` succeeded in 50s, and the live home, about, credo and book pages were fetched afterwards and confirmed serving "Love deeply".
+
+---
+
 ### Maintenance — December 13, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
