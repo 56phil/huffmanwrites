@@ -19,13 +19,16 @@
 # by some runner — no gate is orphaned, and none is silently dropped from a job.
 #
 # Scope, stated plainly: this file carries the corpus gates that no other job
-# can run — the ONLINE ones (link rot, quotation wording, credential liveness)
-# and one that is offline but local to this machine: the vault-currency check,
-# which asks whether every published post reached `~/SimpleBrain`. The rest of
-# the deterministic corpus gates (hero paths, render integrity, gallery pages,
-# series posts, report frontmatter, content frontmatter, dashes, prepositions)
-# run in CI on every push and, per-file, in the publishing tail; this file does
-# not duplicate them.
+# can run — the ONLINE ones (link rot, quotation wording, credential liveness),
+# the vault-currency check, and the three wording gates (credo, retired shop
+# surface, catalogue count). The vault check is offline but local to this
+# machine, asking whether every published post reached `~/SimpleBrain`; the
+# three wording gates also run in CI on every push and are repeated here because
+# the weekly sweep is the only reader of the tree as it stands on disk. The rest
+# of the deterministic corpus gates (hero paths, render integrity, gallery
+# pages, series posts, report frontmatter, content frontmatter, dashes,
+# prepositions) run in CI and, per-file, in the publishing tail; this file does
+# not duplicate those.
 #
 # Why a local-only gate lives here rather than in a second list: the same reason
 # this file exists at all. A rule that lives in one runner and not another holds
@@ -53,6 +56,16 @@ _corpus_gate() {
 
 run_corpus_gates() {
   local hard="${1:-run}" soft="${2:-run_soft}"
+
+  # The three wording gates: credo, retired shop surface, catalogue count. They
+  # are offline, seconds each, and run in CI on every push — they are here as
+  # well because this sweep reads the tree as it exists on disk, including an
+  # uncommitted edit or a change a failed push left behind, and because they are
+  # the corpus-wide rules a content edit breaks silently. Nothing else in either
+  # runner looks at any of them.
+  _corpus_gate "$hard" "$soft" fatal "credo (wording)"        python3 scripts/check-credo.py
+  _corpus_gate "$hard" "$soft" fatal "retired (shop surface)" python3 scripts/check-retired.py
+  _corpus_gate "$hard" "$soft" fatal "catalogue (count)"      python3 scripts/check-book-count.py
 
   # links. --check first (offline, cheap, catches placeholders and any
   # re-introduced blocklisted URL), then --online to find real rot. Only a
