@@ -12,6 +12,17 @@
 
 ---
 
+### Content — 14DEC26 — The Trailer Park with Nukes: a plain-language piece on the 1999 handover
+
+- **Published `content/posts/essays/the-trailer-park-with-nukes.md`**, "The Trailer Park with Nukes: How Russia Got Here," 2,007 words whole-file. The request was a simple explainer of the period: what a handover was, what hardening means, and why the gap between Russia's pretension and its material base has lasted.
+- **The spine:** the handover of 31DEC99 (Yeltsin's resignation, the Article 92 succession, the immunity decree, the March 2000 election), the 1990s collapse that made it possible (GDP −43% 1990–98, 2,509% inflation in 1992, the 17AUG98 default, about half the population below $8.30 a day in 1999), and the hardening that followed (federal districts 2000, the Federation Council law 2000, NTV 2001, TV-6 2002, Khodorkovsky 2003, Beslan and the end of gubernatorial elections 2004, the NGO law 2006, foreign agents 2012, the term reset 2020, the 2022 invasion).
+- **The material gap, sourced:** GDP about $2.19T in 2024, smaller than Italy's; military spending 7.1% of GDP, third in the world; about 5,459 warheads, 1,718 deployed; oil and gas about 30% of the federal budget and over 60% of exports; population 143.5M.
+- **The phrase:** Malcolm Nance's 2018 PBS line, "Russia's essentially a trailer park with atomic bombs," quoted exactly and verified against the fetched transcript. The piece traces the genre back through "Upper Volta with rockets" to Herzen's Genghis Khan with the telegraph, and then argues where the metaphor fails: Russia is middle-income rather than destitute, the condescension understates the danger, and the phrase is a Western artifact.
+- **New plate 180** (`180-trailer-park-nukes_16x9.webp` / `_4x5.webp`), generated and graded onto `#131E39`, plus a gallery entry. 182 gallery items, 16 pages, every stub present.
+- **Verified:** `check-report-frontmatter --file` publishable; 0 em-dashes; 0 sentence-final prepositions (one fixed, "what the hardening was for"); `check-quotes --file` 0 attributions, so both quotations were checked directly against the fetched PBS and Kremlin pages; `check-links --online --titles` 23 ok, 0 redirecting, 0 dead, 5 blocked (World Bank 403s); content frontmatter 405 files, hero paths 620, anchors and attribution corpus 392 posts each, credo and retired 495 files, book count 3 claims; `hugo --gc --minify` 721 pages and the drafts build to a scratch destination; home feed and gallery page 1 both carry the piece, and the page renders its hero eager with the caption.
+
+---
+
 ### Ops — 14DEC26 — Two Thursday jobs: the column and the letter's reflection
 
 - **Philip, 14DEC26: "Schedule the Running Bill for Thursday morning and the reflection for Thursday afternoon."** Both were the two pieces of writing the repo had deliberately left unscheduled, and both sentences said "no job writes this". They now say "no job **publishes** this": Thursday produces, Friday reads, assembles and publishes. The reasons the old sentence gave are unchanged and are still the reason the review exists.
