@@ -12,6 +12,14 @@
 
 ---
 
+### Ops — 14DEC26 — The Running Bill watchdog was asking for a file the series never writes
+
+- **Its first by-hand run, on a Monday, reported the published 11DEC installment missing and asked for `running-bill-2026-12-14.md`.** The checker took today's date; the plist fires Fridays, which is right — but launchd runs a missed `StartCalendarInterval` on wake, so a Friday 07:30 fire can land on Saturday, and the banner would have told its reader to publish on a day the column does not publish. It now targets the most recent Friday, so a late run answers "did the last Friday publish?" instead of inventing a due date. Pinned by `test_a_late_run_checks_the_friday_that_just_passed` and `test_a_monday_run_does_not_invent_a_monday_installment`.
+- **No smoke run had ever exercised it, which is why the warning sat in `check-plists` as "installed but has this job ever run?".** It has now: a Monday run at 14:39 answered OK for 11DEC26, exit 0, and the run writes its log for the first time.
+- **Verified:** `TestRunningBillWatch` 9 tests green; full suite 821; the runner's own smoke run on the real corpus exits 0.
+
+---
+
 ### Ops — 14DEC26 — The vault now keeps itself current: a list mode, a deterministic mirror, a daily job
 
 - **What the Monday sweep found, and what it could not do about it.** Nine summaries were published by hand in one morning and none reached `~/SimpleBrain`; `weekly-integrity` named them at 14:16, four hours later, and it is the only thing that looks — Mondays 14:00 and Fridays 21:00, so a Friday afternoon publish waits two and a half days. A gate that names a defect and leaves a person to do the work again is the shape `essay-watch` was written to replace, so the vault got the same treatment.

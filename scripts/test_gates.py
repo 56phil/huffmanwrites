@@ -11214,6 +11214,30 @@ class TestRunningBillWatch(unittest.TestCase):
             self.assertEqual(r.returncode, 0)
             self.assertIn("not due", r.stdout)
 
+    def test_a_late_run_checks_the_friday_that_just_passed(self):
+        # launchd runs a missed StartCalendarInterval on wake, so a Friday 07:30
+        # fire can land on Saturday. Asking for *today's* file then reports a
+        # Saturday that never exists as missing, and the banner sends its reader
+        # to publish on a day the column does not publish.
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "running-bill-2026-12-18.md").write_text(
+                "---\ntitle: x\ndraft: false\n---\nbody\n", encoding="utf-8")
+            r = self.run_watch(now="2026-12-19T08:00-06:00", section=tmp)
+            self.assertEqual(r.returncode, 0, r.stdout)
+            self.assertIn("2026-12-18", r.stdout)
+
+    def test_a_monday_run_does_not_invent_a_monday_installment(self):
+        # Measured 14DEC26 on the job's first by-hand run: it asked for
+        # running-bill-2026-12-14.md and called the published 11DEC installment
+        # missing. The question is "did the last Friday publish?".
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "running-bill-2026-12-11.md").write_text(
+                "---\ntitle: x\ndraft: false\n---\nbody\n", encoding="utf-8")
+            r = self.run_watch(now="2026-12-14T14:38-06:00", section=tmp)
+            self.assertEqual(r.returncode, 0, r.stdout)
+            self.assertIn("2026-12-11", r.stdout)
+            self.assertNotIn("2026-12-14", r.stdout)
+
     def test_a_missing_content_root_is_not_a_missing_installment(self):
         # "I could not look" is never reported as "it is not there".
         r = self.run_watch(section="/nonexistent-running-bill-root")

@@ -11,6 +11,11 @@ still a draft; 3 the content root could not be read. Non-zero routes to
 `scripts/alert-failure.sh` through `running-bill-watch-runner.sh`, and the state
 file keeps one banner per date.
 
+The check is about **the most recent Friday**, not about today. The plist fires
+Fridays, but launchd runs a missed `StartCalendarInterval` on wake, and a
+Saturday asking for Saturday's installment reported a file the series never
+writes as missing (measured 14DEC26, on the job's first by-hand run).
+
 Usage:
     python3 scripts/running-bill-watch.py
     python3 scripts/running-bill-watch.py --now 2026-12-18T07:30-06:00
@@ -24,7 +29,7 @@ import argparse
 import json
 import re
 import sys
-from datetime import datetime, time
+from datetime import datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -33,6 +38,7 @@ SECTION = REPO / "content" / "posts" / "essays"
 SERIES = "running-bill"
 STATE_FILE = Path.home() / "Library" / "Logs" / "running-bill-watch-state.json"
 CT = ZoneInfo("America/Chicago")
+FRIDAY = 4          # datetime.weekday(): Monday is 0, Sunday is 6
 
 
 def ct_now(override: str | None) -> datetime:
@@ -78,6 +84,23 @@ def mark_alerted(date_key: str, kind: str) -> None:
         pass
 
 
+def most_recent_friday(now: datetime) -> "date":
+    """The Friday this check is about: today's, or the one just passed.
+
+    The plist fires on Fridays, but the check cannot assume it did. launchd runs
+    a missed `StartCalendarInterval` on wake, so the run can land on a Saturday;
+    asking for *today's* installment then reported a Saturday that will never
+    exist as missing, and the banner would have told its reader to publish on a
+    day the column does not publish. Measured 14DEC26, on the job's first
+    by-hand run: a Monday asked for `running-bill-2026-12-14.md`, a file the
+    series never writes, and called a correctly published Friday missing.
+
+    The question the job actually asks is "did the last Friday publish?", and a
+    late run should answer that rather than invent a new due date.
+    """
+    return (now - timedelta(days=(now.weekday() - FRIDAY) % 7)).date()
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Alert when a Friday has no Running Bill.")
     ap.add_argument("--now", help="ISO timestamp to treat as the current time (CT assumed)")
@@ -87,7 +110,8 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     now = ct_now(args.now)
-    date_key = now.date().isoformat()
+    due = most_recent_friday(now)
+    date_key = due.isoformat()
     section = Path(args.section) if args.section else SECTION
 
     hh, mm = (int(x) for x in args.deadline.split(":"))
@@ -101,7 +125,8 @@ def main(argv: list[str] | None = None) -> int:
 
     target = section / f"{SERIES}-{date_key}.md"
     covered = len(list(section.glob(f"{SERIES}-*.md")))
-    print(f"coverage: 1 date ({date_key}), {covered} installment(s) in {section}")
+    print(f"coverage: 1 date ({date_key}, the most recent Friday), "
+          f"{covered} installment(s) in {section}")
 
     if not target.exists():
         if not args.no_state and already_alerted(date_key, "missing"):

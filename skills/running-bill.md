@@ -131,9 +131,17 @@ dropped, and the dropping is stated in `SESSION_STATE.md`.
 ## The watchdog
 
 `com.huffmanwrites.running-bill-watch` fires **Friday 07:30 CT** and alerts when
-the day has no installment, because a column that requires a conversation is
+that Friday has no installment, because a column that requires a conversation is
 exactly the kind that goes quiet without anything noticing. It exits 0 when the
 piece exists, 0 before 06:00, and alerts once per date.
+
+**It checks the most recent Friday, not today.** The plist fires Fridays, but
+launchd runs a missed `StartCalendarInterval` on wake, so a run can land on the
+Saturday; asking for today's file then reported a day the series never publishes
+as missing, and the banner sent its reader to publish on the wrong day. Measured
+14DEC26 on the job's first by-hand run — a Monday asked for
+`running-bill-2026-12-14.md` and called the published 11DEC installment missing.
+A late run now answers the question the job asks.
 
 The clock is injectable (`--now`) and the content root is injectable
 (`--section`) for the same reason `sitrep-watchdog.py`'s are: a test that reads
