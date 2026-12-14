@@ -12,6 +12,16 @@
 
 ---
 
+### Ops — 14DEC26 — Profiles in Compliance re-submitted: three editions, no new jackets
+
+- **Philip submitted revised files for all three editions of *Profiles in Compliance* on 14DEC26**: paperback (202 pages), hardcover (188 pages) and the Kindle ePub, against the live title published 2026-11-16 (`B0HRXL35Y5`). The cover PDFs did not go with them, because a proof was the budget item he declined. The title stays on sale through review and no page copy changed: `published: 2026-11-16`, `availability: "Now available."`, and the Amazon link all remain true.
+- **Leaving the wraps out costs the book nothing visible, and that was measured rather than assumed.** The current `pic/cover/pb-cover.png` front panel is pixel-identical to the publication-day one at `d37e955` (RMSE 0 on both fronts cropped to 1500×2400), and the only cover change since publication is the hardcover spine: `2f0925c` corrected `hc_page_count` from 187 to 188, which widens that spine by 0.0023 in. All three editions carry the same front art the site now shows.
+- **The site's jacket was one render behind, and that was a visible defect.** `assets/img/books/profiles-in-compliance.jpg` was cropped on 31OCT26, before the subtitle lost its comma (pic `4a25c2d`, 15NOV26): the page's own `subtitle:` and the live listing read "The Standard and Who Pays for It", while the image on the page read "The Standard, and Who Pays for It", with the author line higher than the printed one. Verified against the listing's own cover image (`m.media-amazon.com/images/I/41q7BhlZCIL._AC_.jpg`, fetched 14DEC26), then replaced with a 1500×2400 crop of the current paperback front panel (`x` 1674, `y` 37 of the 3211×2475 wrap at 300 dpi, which excludes the 0.125-in bleed).
+- **`CLAUDE.md`'s overview sentence was stale in the other direction.** It said "one title is announced but not yet released", while every directory in `content/books/` carries both `published` and `link`. It now reads "twelve titles, all released". The count surfaces `check-book-count.py` guards (`about.md` twelve, `all-my-books.md` twelve) already agreed with the directory count.
+- **Verification:** `check-hero-paths.py`, `check-content-frontmatter.py`, `check-credo.py`, `check-prepositions.py`, `check-emdashes.py` on the changed files, `hugo --gc --minify`, and the built book page's cover rendered from the new file. Nothing else in the working tree changed.
+
+---
+
 ### Ops — 14DEC26 — Build matrix: pb, hc and ePub for twelve, and four spines a page short
 
 - **Every bind now builds for every title.** `make pb hc` across the twelve: 24 builds, all exit 0, zero missing-character or undefined-reference warnings in any log, and `make gates-font` green twelve times. Interiors land in each repo's `build/{pb,hc}/`, which every `.gitignore` covers, so the trees stayed clean. Page counts (pb/hc): unstuck 81/83, almw 252/215, tsc 136/140, cgm 105/105, letters 210/184, Misaligned 188/147, sg 116/114, proportion 112/95, bws 190/137, rtr 272/252, pic 202/188, wall 214/161. All clear KDP's thresholds — paperback ≥24, hardcover ≥75, *Unstuck*'s 83 the closest.
