@@ -8,10 +8,13 @@ Three decisions were made the same afternoon and they govern everything below.
 
 - **The name is The Running Bill.** Every installment opens with the standing
   bill and then argues one charge.
-- **Philip reads it before it posts.** No launchd job writes or publishes this
-  column; the only scheduled piece is the watchdog that notices a Friday without
-  one. Contempt stated as a factual charge is the highest-risk copy on this
+- **Philip reads it before it posts.** No launchd job **publishes** this column;
+  `com.huffmanwrites.running-bill-draft` drafts it on Thursday morning and
+  `com.huffmanwrites.running-bill-watch` alerts on a Friday without one (both
+  below). Contempt stated as a factual charge is the highest-risk copy on this
   site, and the owner's eyes are part of the process, not an obstacle to it.
+  Philip, 14DEC26: "Schedule the Running Bill for Thursday morning" — the
+  writing moved a day earlier; the reading did not move.
 - **It complements the Monday Weekly Satire rather than replacing it.** That
   column is comedy; this one never tells a joke. If a sentence would work in
   both, it belongs in neither.
@@ -127,6 +130,39 @@ CLAUDE.md, "Things to know before editing the Weekly Satire job").
 A gate failure means the artifact is fixed, not the gate. A citation that went
 stale is corrected to an archived copy; a claim that cannot be sourced is
 dropped, and the dropping is stated in `SESSION_STATE.md`.
+
+## The Thursday draft
+
+`com.huffmanwrites.running-bill-draft` fires **Thursday 08:00 CT** and writes
+`content/posts/essays/running-bill-<Friday>.md` with `draft: true`, uncommitted,
+for the review a day later. It is the writing that moved; publishing stays by hand.
+
+- **The ledger is collected, not recalled.** The runner runs
+  `python3 scripts/running-bill-figures.py` first and hands the writer its exact
+  output; a collector failure aborts before the writer runs, because a column
+  without its ledger is a mood with citations.
+- **The charge is the writer's choice, on the record.** The job has no
+  conversation with Philip, so the brief asks for the single act with the
+  strongest documentary record from the seven days before the column runs, and
+  says so in one sentence. He overrules the choice if he wants another — cheaper
+  than a week with no draft. That is the one place this brief departs from
+  "pick the charge with Philip", and it is stated in the prompt.
+- **It refuses to overwrite.** An existing draft for that Friday is a hand edit
+  and outranks a scheduled one; the runner logs it and exits 0. The 18DEC26
+  installment was written three days before the first Thursday run could fire.
+- **Gates before the review:** the shape (`--validate`: series plate, the date in
+  the title, the attribution line, `## Sources` with a date inside the seven-day
+  window, 700–1600 words, no placeholders), `check-emdashes`, `check-prepositions`,
+  `check-hero-paths`, and both builds including `--buildDrafts`, which is the one
+  that renders a `draft: true` file. A failure leaves the draft in place for
+  repair and alerts; it never deletes work.
+- **Smoke without spending a draft:** `RUNNING_BILL_DRAFT_SMOKE=1` replaces the
+  brief with a one-line reply, and `RUNNING_BILL_DRAFT_TODAY=YYYY-MM-DD` pins the
+  clock (`RUNNING_BILL_DRAFT_LOG_DIR`, `…_ALERT` keep a rehearsal out of the real
+  log and the banner).
+- **Run it by hand:**
+  `RUNNING_BILL_DRAFT_TODAY=2026-12-17 scripts/running-bill-draft-runner.sh`.
+  Log: `~/Library/Logs/running-bill-draft.out.log`.
 
 ## The watchdog
 

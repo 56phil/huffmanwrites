@@ -11263,6 +11263,264 @@ class TestRunningBillWatch(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------
+class TestRunningBillDraft(unittest.TestCase):
+    """Thursday's draft of Friday's Running Bill.
+
+    Philip, 14DEC26: "Schedule the Running Bill for Thursday morning." The
+    column's review stays his; what the job buys is the writing, a day earlier,
+    with the ledger collected and the shape checked before anyone reads it.
+
+    The date guard, the refusal to overwrite, and the shape rules are asserted
+    against a `tempfile` essays directory: the real corpus already holds the
+    18DEC26 draft, and a test that read it would change its answer the week the
+    column published.
+    """
+
+    SCRIPT = SCRIPTS / "running-bill-draft.py"
+
+    def draft(self, **overrides) -> str:
+        fm = {
+            "title": '"The Running Bill: The Deferral, December 18, 2026"',
+            "date": "2026-12-18T07:00:00-06:00",
+            "lastmod": "2026-12-18T07:00:00-06:00",
+            "draft": "true",
+            "featuredOnHome": "true",
+            "hero_desktop": '"img/articles/178-running-bill_16x9.webp"',
+            "hero_mobile": '"img/articles/178-running-bill_4x5.webp"',
+        }
+        fm.update({k: f'"{v}"' for k, v in overrides.items()})
+        body = "\n".join(f"word {n}" for n in range(760))
+        return ("---\n" + "\n".join(f"{k}: {v}" for k, v in fm.items())
+                + "\n---\n\n" + body
+                + "\n\n## Sources\n\n- [A report](https://example.com/x),"
+                  " (2026, December 15).\n\n"
+                  "*PRH | [huffmanwrites.org](https://www.huffmanwrites.org)"
+                  " | © Philip Huffman*\n")
+
+    def run_script(self, *args):
+        return subprocess.run([sys.executable, str(self.SCRIPT), *args],
+                              capture_output=True, text=True)
+
+    def check(self, today, section):
+        return self.run_script("--check", "--today", today, "--section", str(section))
+
+    def test_thursday_is_due_for_the_friday(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self.check("2026-12-17", tmp)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("2026-12-18", r.stdout)
+            self.assertIn("running-bill-2026-12-18.md", r.stdout)
+
+    def test_a_monday_is_not_due(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self.check("2026-12-14", tmp)
+            self.assertEqual(r.returncode, 3, r.stdout)
+            self.assertIn("not due", r.stdout)
+
+    def test_a_late_friday_run_is_still_useful(self):
+        # launchd runs a missed StartCalendarInterval on wake; a draft on Friday
+        # morning is late, not wrong.
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self.check("2026-12-18", tmp)
+            self.assertEqual(r.returncode, 0, r.stdout)
+            self.assertIn("2026-12-18", r.stdout)
+
+    def test_an_existing_draft_is_never_overwritten(self):
+        # The 18DEC26 installment was drafted three days before the first
+        # Thursday run could have fired. A scheduled draft does not outrank a
+        # hand edit.
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "running-bill-2026-12-18.md").write_text(
+                self.draft(), encoding="utf-8")
+            r = self.check("2026-12-17", tmp)
+            self.assertEqual(r.returncode, 5, r.stdout)
+            self.assertIn("drafted", r.stdout)
+
+    def test_a_draft_that_holds_the_shape_validates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "d.md"
+            path.write_text(self.draft(), encoding="utf-8")
+            r = self.run_script("--validate", str(path), "--date", "2026-12-18")
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_a_missing_attribution_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "d.md"
+            path.write_text(self.draft().replace("*PRH |", "PRH |"),
+                            encoding="utf-8")
+            r = self.run_script("--validate", str(path), "--date", "2026-12-18")
+            self.assertEqual(r.returncode, 4)
+            self.assertIn("attribution", r.stderr)
+
+    def test_a_source_outside_the_seven_day_window_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "d.md"
+            path.write_text(self.draft().replace("(2026, December 15)",
+                                                 "(2026, December 1)"),
+                            encoding="utf-8")
+            r = self.run_script("--validate", str(path), "--date", "2026-12-18")
+            self.assertEqual(r.returncode, 4)
+            self.assertIn("seven days", r.stderr)
+
+    def test_a_foreign_plate_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "d.md"
+            path.write_text(self.draft().replace("178-running-bill", "999-other"),
+                            encoding="utf-8")
+            r = self.run_script("--validate", str(path), "--date", "2026-12-18")
+            self.assertEqual(r.returncode, 4)
+            self.assertIn("plate", r.stderr)
+
+    def test_the_prompt_names_the_skill_the_ledger_and_the_target(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            figures = Path(tmp) / "f.txt"
+            figures.write_text("Public debt added: $4.59 trillion\n")
+            r = self.run_script("--prompt", "--date", "2026-12-18",
+                                "--figures", str(figures), "--section", tmp)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("skills/running-bill.md", r.stdout)
+            self.assertIn("$4.59 trillion", r.stdout)
+            self.assertIn("running-bill-2026-12-18.md", r.stdout)
+            self.assertIn("draft: true", r.stdout)
+
+    def test_the_runner_collects_the_ledger_before_the_writer_and_never_publishes(self):
+        code = "\n".join(
+            ln for ln in (SCRIPTS / "running-bill-draft-runner.sh")
+            .read_text(encoding="utf-8").splitlines()
+            if not ln.lstrip().startswith("#"))
+        self.assertLess(code.find("running-bill-figures.py"), code.find("claude -p"),
+                        "the draft can be written without its ledger")
+        self.assertIn("ollama_require", code)
+        self.assertLess(code.find("ollama_require"), code.find("claude -p"))
+        self.assertNotIn("git commit", code)
+        self.assertNotIn("git push", code)
+        self.assertIn("--buildDrafts", code,
+                      "the draft is never rendered, so a broken one passes")
+        self.assertIn("running-bill-draft.py --validate", code)
+        # The two prose checkers are the only scripts the writer may run.
+        grant = code.split("--allowedTools", 1)[1].split("\n", 1)[0]
+        self.assertIn("check-emdashes.py", grant)
+        self.assertIn("check-prepositions.py", grant)
+        self.assertNotIn("git", grant)
+        self.assertNotIn("hugo", grant)
+
+    def test_the_schedule_is_thursday_morning(self):
+        import plistlib
+        d = plistlib.loads(
+            (SCRIPTS / "com.huffmanwrites.running-bill-draft.plist").read_bytes())
+        self.assertEqual(d["Label"], "com.huffmanwrites.running-bill-draft")
+        self.assertEqual(d["StartCalendarInterval"],
+                         {"Weekday": 4, "Hour": 8, "Minute": 0})
+        self.assertIn("running-bill-draft-runner.sh", " ".join(d["ProgramArguments"]))
+
+
+# --------------------------------------------------------------------------
+class TestDigestReflection(unittest.TestCase):
+    """The Thursday draft of the Saturday letter's reflection.
+
+    Philip, 14DEC26: "Schedule the reflection for Thursday afternoon." The
+    letter is still assembled and reviewed on Friday; what moves earlier is its
+    centre. The file lands in `pending/`, which is gitignored, so nothing here
+    owes a commit.
+
+    The shape rules are the ones a reviewer would otherwise check first: three
+    paragraphs, a real epigraph with a linked and dated attribution, a word
+    floor. `check-quotes.py --online` runs in the runner, because an epigraph
+    whose wording cannot be linked must never reach the letter.
+    """
+
+    SCRIPT = SCRIPTS / "digest-reflection.py"
+
+    def reflection(self, *, paragraphs=3, link=True) -> str:
+        body = "\n\n".join(f"Paragraph {n} " + "word " * 100 for n in range(paragraphs))
+        source = ("[Meditations 4.18](https://en.wikiquote.org/wiki/X)"
+                  if link else "Meditations 4.18")
+        return (f"# Reflection — 2026-12-19\n\n"
+                f'> "Nothing is so much to be shunned as a lie."\n'
+                f"> — Marcus Aurelius, *Meditations* 4.18 "
+                f"(trans. George Long, 1862), {source}\n\n{body}\n")
+
+    def run_script(self, *args):
+        return subprocess.run([sys.executable, str(self.SCRIPT), *args],
+                              capture_output=True, text=True)
+
+    def check(self, today, pending):
+        return self.run_script("--check", "--today", today, "--pending", str(pending))
+
+    def test_thursday_is_due_for_saturdays_reflection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self.check("2026-12-17", tmp)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            self.assertIn("2026-12-19", r.stdout)
+
+    def test_a_tuesday_is_not_due(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self.check("2026-12-15", tmp)
+            self.assertEqual(r.returncode, 3, r.stdout)
+
+    def test_an_existing_reflection_is_left_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "2026-12-19-reflection.md").write_text(
+                self.reflection(), encoding="utf-8")
+            r = self.check("2026-12-17", tmp)
+            self.assertEqual(r.returncode, 5, r.stdout)
+
+    def test_a_shape_that_holds_validates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "r.md"
+            path.write_text(self.reflection(), encoding="utf-8")
+            r = self.run_script("--validate", str(path), "--date", "2026-12-19")
+            self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_two_paragraphs_fail(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "r.md"
+            path.write_text(self.reflection(paragraphs=2), encoding="utf-8")
+            r = self.run_script("--validate", str(path), "--date", "2026-12-19")
+            self.assertEqual(r.returncode, 4)
+            self.assertIn("paragraph", r.stderr)
+
+    def test_an_epigraph_without_a_link_fails(self):
+        # "A quotation whose wording cannot be linked should not appear as a
+        # quotation", and in this file the epigraph is the quotation.
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "r.md"
+            path.write_text(self.reflection(link=False), encoding="utf-8")
+            r = self.run_script("--validate", str(path), "--date", "2026-12-19")
+            self.assertEqual(r.returncode, 4)
+            self.assertIn("link", r.stderr)
+
+    def test_the_prompt_names_the_week_and_the_letter_rules(self):
+        r = self.run_script("--prompt", "--date", "2026-12-19")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("skills/weekly-digest.md", r.stdout)
+        self.assertIn("2026-12-19-reflection.md", r.stdout)
+        self.assertIn("Do not write the rest of the letter", r.stdout)
+
+    def test_the_runner_gates_the_quotation_online_and_never_publishes(self):
+        code = "\n".join(
+            ln for ln in (SCRIPTS / "digest-reflection-runner.sh")
+            .read_text(encoding="utf-8").splitlines()
+            if not ln.lstrip().startswith("#"))
+        self.assertIn("ollama_require", code)
+        self.assertLess(code.find("ollama_require"), code.find("claude -p"))
+        self.assertIn("check-quotes.py --file", code)
+        self.assertIn("--online", code)
+        self.assertNotIn("git commit", code)
+        self.assertNotIn("git push", code)
+        self.assertNotIn("digest-campaign", code)
+
+    def test_the_schedule_is_thursday_afternoon(self):
+        import plistlib
+        d = plistlib.loads(
+            (SCRIPTS / "com.huffmanwrites.digest-reflection.plist").read_bytes())
+        self.assertEqual(d["Label"], "com.huffmanwrites.digest-reflection")
+        self.assertEqual(d["StartCalendarInterval"],
+                         {"Weekday": 4, "Hour": 14, "Minute": 0})
+        self.assertIn("digest-reflection-runner.sh", " ".join(d["ProgramArguments"]))
+
+
+# --------------------------------------------------------------------------
 # The downloadable reading list.
 # --------------------------------------------------------------------------
 class TestReadingList(unittest.TestCase):

@@ -18,12 +18,15 @@ edits it before it sends, so nothing here commits or pushes on your behalf.
   the reflection supplied, the week's items assembled, the reports roundup
   summarized and linked, the Practice placed, and the draft left in `pending/`.
   Saturday owns only the release and the send. **A Friday that ends without a
-  draft in `pending/` is the failure this bullet exists to name**, because nothing
-  else notices it: no job writes this letter, and `digest-release` at 05:53
-  releases whichever page happens to exist. (The slot is not new: the retired
-  `digest-prep` job held Friday 16:00 for the 2026-10-24 issue. What changed on
-  2026-11-05 is that the window is the process, run by hand or by an agent, rather
-  than a one-shot script.)
+  draft in `pending/` is the failure this bullet exists to name**, because
+  nothing else notices it: no job writes the letter, and `digest-release` at
+  05:53 releases whichever page happens to exist. (The slot is not new: the
+  retired `digest-prep` job held Friday 16:00 for the 2026-10-24 issue. What
+  changed on 2026-11-05 is that the window is the process, run by hand or by an
+  agent, rather than a one-shot script.) **Since 14DEC26 the reflection is
+  drafted on Thursday afternoon** by `com.huffmanwrites.digest-reflection`,
+  into `pending/<Saturday>-reflection.md`; Friday's assembly builds the letter
+  around it, and Philip's review is unchanged.
 - Written each **Saturday** to reach readers at **06:00 CT**. The embargo lifts at
   **05:53 CT**, the page is dated `<Saturday>T05:53:00-05:00>`, and because Hugo builds
   with `buildFuture: false` it appears only in a deploy that runs *after* that minute —
@@ -62,6 +65,37 @@ edits it before it sends, so nothing here commits or pushes on your behalf.
 - Draft in `pending/` (`pending/TEMPLATE.md` is the shape); published page in
   `content/posts/digests/`. Slug `stoic-saturday-<phrase>.md`, lowercase and hyphenated,
   from the title's phrase; title `Stoic Saturday: <Phrase>`.
+
+## The Thursday reflection job
+
+`com.huffmanwrites.digest-reflection` fires **Thursday 14:00 CT** and drafts the
+reflection — the letter's centre — into `pending/<Saturday>-reflection.md`. Philip,
+14DEC26: "Schedule the reflection for Thursday afternoon."
+
+- **What it writes, and what it does not.** The file holds one epigraph with its
+  attribution and link, then the prose: 250–600 words in at least three
+  paragraphs, arguing one thing the week produced. It does not write the news
+  items, the reports roundup or The Practice; Friday's assembly does those around
+  it. Nothing here publishes, commits or sends — `pending/` is gitignored, and
+  `digest-release` still owns the page and the 06:00 send.
+- **Where the subject comes from.** The model cannot know what Philip is thinking
+  about, so the brief points it at the week this site published — the seven
+  SITREPs and the week's essays — and asks for one idea found there. A review can
+  accept, replace or rewrite that subject; it cannot have been produced by
+  guessing at his week.
+- **The epigraph is gated.** `check-quotes.py --online --file` must pass, so the
+  wording exists on the linked page and a translated author names a translator.
+  An epigraph that cannot be linked is not an epigraph; the brief says to drop the
+  quotation marks and attribute the idea in prose instead.
+- **Gates before the review:** `--validate` (word floor, three paragraphs, a
+  blockquote, an attribution line carrying a link and a year), `check-emdashes`,
+  `check-prepositions`, and the online quotation check. A red gate leaves the
+  draft in `pending/` and alerts.
+- **Smoke:** `DIGEST_REFLECTION_SMOKE=1` and `DIGEST_REFLECTION_TODAY=YYYY-MM-DD`;
+  `DIGEST_REFLECTION_LOG_DIR` and `…_ALERT` keep a rehearsal out of the real log.
+- **Run it by hand:**
+  `DIGEST_REFLECTION_TODAY=2026-12-17 scripts/digest-reflection-runner.sh`. Log:
+  `~/Library/Logs/digest-reflection.out.log`.
 
 ## The release job
 

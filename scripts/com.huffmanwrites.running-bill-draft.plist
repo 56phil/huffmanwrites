@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.huffmanwrites.running-bill-draft</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/prh/Developer/huffmanwrites/scripts/running-bill-draft-runner.sh</string>
+  </array>
+  <!-- Drafts Friday's Running Bill on Thursday at 08:00 CT, a day before the
+       review. Philip, 14DEC26: "Schedule the Running Bill for Thursday
+       morning." Nothing is published or committed: the draft sits at
+       content/posts/essays/running-bill-<Friday>.md with draft true until a
+       person reads it and publishes it.
+
+       Thursday is Weekday 4 in launchd (Sunday is 0). One dict: the schedule is
+       once a week. A missed fire runs on wake and the runner accepts Friday as
+       well, because a draft on Friday morning is late but still useful. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>4</integer>
+    <key>Hour</key>
+    <integer>8</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>WorkingDirectory</key>
+  <string>/Users/prh/Developer/huffmanwrites</string>
+  <key>StandardOutPath</key>
+  <string>/Users/prh/Library/Logs/running-bill-draft.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/prh/Library/Logs/running-bill-draft.err.log</string>
+</dict>
+</plist>

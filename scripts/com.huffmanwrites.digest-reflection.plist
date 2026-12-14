@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.huffmanwrites.digest-reflection</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/prh/Developer/huffmanwrites/scripts/digest-reflection-runner.sh</string>
+  </array>
+  <!-- Drafts the Stoic Saturday reflection on Thursday at 14:00 CT, a day before
+       the letter is assembled. Philip, 14DEC26: "Schedule the reflection for
+       Thursday afternoon." The draft lands in pending/, which is gitignored;
+       nothing is published, committed or sent. Friday's letter is built around
+       it by hand, and digest-release still owns the page and the send.
+
+       Thursday is Weekday 4 in launchd (Sunday is 0). One dict: once a week. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>4</integer>
+    <key>Hour</key>
+    <integer>14</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>WorkingDirectory</key>
+  <string>/Users/prh/Developer/huffmanwrites</string>
+  <key>StandardOutPath</key>
+  <string>/Users/prh/Library/Logs/digest-reflection.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/prh/Library/Logs/digest-reflection.err.log</string>
+</dict>
+</plist>
