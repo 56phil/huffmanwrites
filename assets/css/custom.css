@@ -519,6 +519,32 @@ main, .post-content, .entry-content {
 /* The note is the argument for the book, not a caption under it: it gets body
    colour and body size, and the entry's own spacing separates it from the next
    title. */
+.reading-list-past {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--secondary);
+    margin: 3rem 0 0.75rem;
+}
+
+.reading-list-past-list {
+    margin: 0;
+    padding: 0 0 0 1.1em;
+    color: var(--secondary);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.reading-list-past-list a {
+    color: var(--secondary);
+}
+
+.reading-list-past-month {
+    color: var(--content);
+    font-weight: 600;
+}
+
 .reading-list-note {
     display: block;
     color: var(--content);

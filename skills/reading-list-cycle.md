@@ -92,6 +92,15 @@ after the current one. `TestReadingListCycle` pins that a queued cycle is found 
 promotion removes only that entry, that an out-of-order queue is refused, and
 that a month with no queued cycle is refused.
 
+## Retiring a cycle
+
+When a queued cycle is promoted, the outgoing one is appended to
+`data/reading_list_archive.json` before the source file is rewritten, expanded
+to titles, authors and URLs so a later summary rename cannot change what a past
+month held. The page renders the archive under "Previous months".
+`archive_current` is idempotent (a month is archived once), and the gate checks
+the archive's order, its shape and that it does not overlap the live cycle.
+
 ## Running it by hand
 
 ```bash

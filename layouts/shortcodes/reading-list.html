@@ -6,7 +6,17 @@
 <hr class="reading-list-rule">
 <ul class="reading-list">
 {{- range .entries }}
-<li class="reading-list-entry"><a href="{{ .url }}">{{ .title }}</a> &mdash; {{ .author }}<span class="reading-list-note">{{ .note }}</span></li>
+<li class="reading-list-entry"><a href="{{ .url }}">{{ .title }}</a> — {{ .author }}<span class="reading-list-note">{{ .note }}</span></li>
+{{- end }}
+{{- with hugo.Data.reading_list_archive }}
+{{- with .cycles }}
+<h2 class="reading-list-past">Previous months</h2>
+<ul class="reading-list-past-list">
+{{- range . }}
+<li><span class="reading-list-past-month">{{ (time (printf "%s-01" .month)).Format "January 2006" }}</span> · {{ .concept }} — {{ range $i, $p := .picks }}{{ if $i }}; {{ end }}<a href="{{ $p.url }}">{{ $p.title }}</a>{{ end }}</li>
+{{- end }}
+</ul>
+{{- end }}
 {{- end }}
 </ul>
 <p class="reading-list-cta"><a class="newsletter-cta" href="/downloads/reading-list.pdf" download>Download this month&rsquo;s list (PDF)</a></p>

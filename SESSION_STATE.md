@@ -24,6 +24,15 @@ Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
 
 ---
 
+### Content — 14DEC26 — The reading list keeps its past months
+
+- **A rotation used to delete the month it replaced.** The source holds one live cycle and a queue, so every boundary would have overwritten the previous list; December's gratitude cycle survived only in git history (`9b38f72`). `data/reading_list_archive.json` now records retired cycles, and the page renders them under **Previous months** with the month, the concept and links to each summary.
+- **The archive stores the expanded cycle.** Titles, authors and URLs are resolved at retirement rather than at read time, so renaming a summary slug later cannot rewrite what a past month said it held. December 2026 was recovered from git and is the first entry.
+- **A test wrote to the live archive, and that is how it was found.** `apply_prepared` archived to the module default even when a test passed a scratch source, so the first run of the new test put January into the real archive. Both `apply` and `apply_prepared` now take the archive path, the tests pass a scratch one, and the stray entry was removed. The gate now refuses an archive that duplicates a month or overlaps the live cycle, which is the check that would have caught it.
+- **Verified:** page renders one previous month (December 2026 · Gratitude, five linked titles); `check-reading-list` green; 27 tests green across the reading-list classes; production build clean.
+
+---
+
 ### Content — 14DEC26 — May queued: Attention
 
 - **Philip set May's concept, attention.** Five picks, none reused from February through April: *The Power of Now* (the invitation: the present moment is the only place attention lands), *Pilgrim at Tinker Creek* (the practice: a year of looking, which is a discipline with hours in it), *Thinking, Fast and Slow* (the accounting: deliberate thought is expensive and the budget is small), *The Bullet Journal Method* (the system: keeping the day where attention can reach it), and *Radical Acceptance* (the kindness that makes looking at yourself sustainable).

@@ -40,6 +40,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 BUILDER = REPO / "scripts" / "build-reading-list.py"
 SOURCE = REPO / "data" / "reading_list_source.json"
+ARCHIVE = REPO / "data" / "reading_list_archive.json"
 SUMMARIES = REPO / "content" / "posts" / "summaries"
 
 CATCHUP_DAYS = 3
@@ -87,6 +88,35 @@ def pool() -> list[dict]:
     return builder().parse_entries()
 
 
+def archive_current(source: Path = SOURCE, archive: Path = ARCHIVE) -> "dict | None":
+    """Retire the live cycle into the archive before it is replaced.
+
+    The source file holds one current cycle and a queue, so a rotation would
+    otherwise delete the month it replaces: December's gratitude list survived
+    only in git history until this existed. The archived copy is the expanded
+    one — titles, authors and URLs resolved at retirement — so a later rename of
+    a summary slug cannot change what a past month said it held.
+    """
+    data = json.loads(source.read_text(encoding="utf-8"))
+    current = {k: data[k] for k in ("month", "concept", "decided", "reflection")}
+    entries = builder().selected_entries(data)
+    current["picks"] = [{k: e[k] for k in ("slug", "title", "author", "url", "note")}
+                        for e in entries]
+    try:
+        stored = json.loads(archive.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        stored = {"cycles": []}
+    cycles = stored.get("cycles") or []
+    if any(cycle["month"] == current["month"] for cycle in cycles):
+        return None
+    cycles.append(current)
+    cycles.sort(key=lambda cycle: cycle["month"])
+    stored["cycles"] = cycles
+    archive.write_text(json.dumps(stored, indent=2, ensure_ascii=False) + "\n",
+                       encoding="utf-8")
+    return current
+
+
 def queued(source: Path = SOURCE) -> list[dict]:
     """Cycles written ahead of their months, in the order they will be needed.
 
@@ -123,7 +153,8 @@ def prepared(source: Path = SOURCE, month: str | None = None) -> "dict | None":
     return None
 
 
-def apply_prepared(target: str, source: Path = SOURCE) -> str:
+def apply_prepared(target: str, source: Path = SOURCE,
+                   archive: Path = ARCHIVE) -> str:
     """Promote the queued cycle for `target`, and drop it from the queue."""
     data = json.loads(source.read_text(encoding="utf-8"))
     items = data.get("upcoming") or []
@@ -132,6 +163,7 @@ def apply_prepared(target: str, source: Path = SOURCE) -> str:
         raise ValueError(f"no prepared cycle for {target}")
     builder().validate_cycle(match)
     builder().selected_entries(match)
+    archive_current(source, archive)
     current = {k: match[k] for k in
                ("month", "concept", "decided", "reflection", "picks")}
     rest = [cycle for cycle in items if cycle["month"] != target]
@@ -204,8 +236,10 @@ def validate(candidate: Path, target: str) -> dict:
     return merged
 
 
-def apply(candidate: Path, target: str) -> str:
+def apply(candidate: Path, target: str, source: Path = SOURCE,
+          archive: Path = ARCHIVE) -> str:
     merged = validate(candidate, target)
+    archive_current(source, archive)
     SOURCE.write_text(json.dumps(merged, indent=2, ensure_ascii=False) + "\n",
                       encoding="utf-8")
     return merged["concept"]

@@ -40,6 +40,7 @@ DATA = REPO / "data" / "reading_list.json"
 PDF = REPO / "static" / "downloads" / "reading-list.pdf"
 SHA = REPO / "static" / "downloads" / "reading-list.sha256"
 PAGE = REPO / "content" / "reading-list" / "_index.md"
+ARCHIVE = REPO / "data" / "reading_list_archive.json"
 SHORTCODE = REPO / "layouts" / "shortcodes" / "reading-list.html"
 
 FIELDS = ("slug", "title", "author", "url", "note")
@@ -93,6 +94,38 @@ def main() -> int:
         problems.append(
             f"the queue starts at {months[0]}, and the month after "
             f"{cycle['month']} is {month_after(cycle['month'])}")
+
+    # Retired cycles are the record, so they are checked like the live one:
+    # a rotation must not be able to delete a month, duplicate one, or leave a
+    # half-expanded entry behind.
+    if ARCHIVE.exists():
+        try:
+            archived = json.loads(ARCHIVE.read_text(encoding="utf-8")).get("cycles") or []
+        except json.JSONDecodeError as exc:
+            problems.append(f"{ARCHIVE.relative_to(REPO)} is not valid JSON: {exc}")
+            archived = []
+        months = [item.get("month") for item in archived]
+        if months != sorted(months) or len(set(months)) != len(months):
+            problems.append(f"the archive is not in month order: {months}")
+        if cycle["month"] in months:
+            problems.append(
+                f"{cycle['month']} is both the live cycle and an archived one")
+        for item in archived:
+            label = item.get("month", "?")
+            for field in ("month", "concept", "decided", "reflection", "picks"):
+                if not item.get(field):
+                    problems.append(f"archived {label}: {field} is missing")
+            if len(str(item.get("reflection", "")).split()) < 25:
+                problems.append(f"archived {label}: the reflection is too short")
+            picks = item.get("picks") or []
+            if not 3 <= len(picks) <= 5:
+                problems.append(f"archived {label}: {len(picks)} picks")
+            for pick in picks:
+                for field in ("slug", "title", "author", "url", "note"):
+                    if not pick.get(field):
+                        problems.append(
+                            f"archived {label}: a pick has no {field} "
+                            f"({pick.get('slug', '?')})")
 
     # The page renders this file, so it is the first thing that can drift.
     data = None

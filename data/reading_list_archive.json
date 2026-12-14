@@ -1,0 +1,47 @@
+{
+  "cycles": [
+    {
+      "month": "2026-12",
+      "concept": "Gratitude",
+      "decided": "2026-11-30",
+      "reflection": "Gratitude is easy to announce and hard to practise, because it asks for attention before it asks for words. These five books come at it from five directions: reciprocity with a living world, attention paid to a creek, endurance that survives loss, a way of measuring a year that makes the gains visible, and a discipline kept by a man who had every reason to stop keeping it. None of them treats thanks as a mood. Each treats it as work you can do again tomorrow.",
+      "picks": [
+        {
+          "slug": "braiding-sweetgrass-summary",
+          "title": "Braiding Sweetgrass: Indigenous Wisdom, Scientific Knowledge, and the Teachings of Plants",
+          "author": "Robin Wall Kimmerer",
+          "url": "/posts/summaries/braiding-sweetgrass-summary/",
+          "note": "Kimmerer's claim that the living world is made of relatives rather than resources is where gratitude stops being a feeling and becomes a debt that can be paid."
+        },
+        {
+          "slug": "pilgrim-at-tinker-creek-summary",
+          "title": "Pilgrim at Tinker Creek",
+          "author": "Annie Dillard",
+          "url": "/posts/summaries/pilgrim-at-tinker-creek-summary/",
+          "note": "Dillard looks at one creek for a year until the looking itself becomes the thanks."
+        },
+        {
+          "slug": "mans-search-for-meaning-summary",
+          "title": "Man's Search for Meaning",
+          "author": "Viktor Frankl",
+          "url": "/posts/summaries/mans-search-for-meaning-summary/",
+          "note": "Frankl's last freedom, the choice of attitude, is gratitude in its hardest form: the kind that survives what cannot be fixed."
+        },
+        {
+          "slug": "the-gap-and-the-gain-summary",
+          "title": "The Gap and the Gain",
+          "author": "Sullivan & Hardy",
+          "url": "/posts/summaries/the-gap-and-the-gain-summary/",
+          "note": "The one instrument on this shelf. Measure backward from where you started, and the same year reads as gain."
+        },
+        {
+          "slug": "meditations-summary",
+          "title": "Meditations",
+          "author": "Marcus Aurelius",
+          "url": "/posts/summaries/meditations-summary/",
+          "note": "A private journal of self-correction by a man with every reason to be pleased with himself, and mostly a record of what he still owed."
+        }
+      ]
+    }
+  ]
+}

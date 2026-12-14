@@ -11079,7 +11079,8 @@ class TestReadingListCycle(unittest.TestCase):
             source = Path(tmp) / "source.json"
             source.write_text(json.dumps(dict(self.base_cycle("2027-01", "Stewardship", picks),
                                               upcoming=queue)))
-            concept = self.cycle.apply_prepared("2027-02", source)
+            concept = self.cycle.apply_prepared("2027-02", source,
+                                               Path(tmp) / "archive.json")
             stored = json.loads(source.read_text())
         self.assertEqual(concept, "Resilience")
         self.assertEqual(stored["month"], "2027-02")
@@ -11106,7 +11107,28 @@ class TestReadingListCycle(unittest.TestCase):
             source = Path(tmp) / "source.json"
             source.write_text((REPO / "data" / "reading_list_source.json").read_text())
             with self.assertRaises(ValueError):
-                self.cycle.apply_prepared(target, source)
+                self.cycle.apply_prepared(target, source, Path(tmp) / "archive.json")
+
+    def test_archiving_retires_the_live_cycle_once(self):
+        # The archive is the only record a rotation leaves behind, so it must be
+        # complete and it must be idempotent.
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source.json"
+            archive = Path(tmp) / "archive.json"
+            source.write_text((REPO / "data" / "reading_list_source.json").read_text())
+            first = self.cycle.archive_current(source, archive)
+            second = self.cycle.archive_current(source, archive)
+            stored = json.loads(archive.read_text())["cycles"]
+        self.assertIsNotNone(first)
+        self.assertIsNone(second, "a second pass must not duplicate the month")
+        self.assertEqual(len(stored), 1)
+        self.assertTrue(all(p["title"] and p["url"] for p in stored[0]["picks"]))
+
+    def test_the_archive_holds_only_months_in_order(self):
+        cycles = json.loads((REPO / "data" / "reading_list_archive.json").read_text())["cycles"]
+        months = [c["month"] for c in cycles]
+        self.assertEqual(months, sorted(months))
+        self.assertEqual(len(months), len(set(months)))
 
     def test_the_brief_names_the_month_and_the_whole_pool(self):
         text = self.cycle.prompt("2027-01", "/tmp/c.json")
