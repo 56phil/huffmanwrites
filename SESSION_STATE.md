@@ -24,6 +24,14 @@ Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
 
 ---
 
+### Content — 14DEC26 — April queued: Growth
+
+- **Philip set April's concept, growth.** Five picks in reading order, none of them reused from February or March: *Tiny Experiments* (the method: a pact with an end date instead of a decade-long forecast), *Bird by Bird* (the craft: a book or a skill is built paragraph by paragraph, and the permission to write badly first), *Daring Greatly* (the prerequisite: being seen before you are ready), *The Gap and the Gain* (the instrument: measure backward or the year reads as distance remaining), and *Braiding Sweetgrass* (the widening: growth met with reciprocity rather than extraction).
+- **The queue is now three deep.** `upcoming` holds February, March and April, in month order, each a complete validated cycle; the month-end job applies the entry naming the month it is due for and leaves the rest. January keeps the page until the boundary.
+- **Verified:** `check-reading-list` green with three queued cycles; 25 reading-list tests green; production build clean; the page still reads `Reading List for January 2027 · Stewardship` with four entries. April's reflection is 87 words, and its notes run 57 to 71 words each, all above the 25-word floor.
+
+---
+
 ### Content — 14DEC26 — March queued: Ambition, in a good light
 
 - **Philip set March's concept, ambition, and in a good light rather than a loud one.** The cycle is written and queued, not published: February stays next, March follows it, and January keeps the page. Five picks in the order a reader should take them: *The 7 Habits* (the moral architecture, character before tactics), *Mindset* (the engine, because ambition that cannot survive failure is a mood), *Grit* (the persistence and its critics), *Atomic Habits* (the hinge, where a standard becomes a Tuesday), and *The Obstacle Is the Way* (the oldest discipline, which February does not want and March does).

@@ -77,6 +77,34 @@
           "note": "Holiday closes the list with the oldest discipline, and after the year's most ambitious month it is the right correction. The obstacle is not what interrupts the work; it is the work. Read last, because a Roman practice is easier to hear as a method once the reader has a standard, a frame, the evidence and a system in hand."
         }
       ]
+    },
+    {
+      "month": "2027-04",
+      "concept": "Growth",
+      "decided": "2026-12-14",
+      "reflection": "April is the month the garden says what the plan could not. Growth is slow, mostly invisible, and indifferent to the schedule I had in mind. I want to spend the month on that kind of growth rather than the kind in a quarterly review: the compounding of small experiments, the apprenticeship that takes years, the honesty that has to come before a person changes, and the reciprocity that makes a living system give more than it takes. These five books are about growing something rather than announcing that I have grown.",
+      "picks": [
+        {
+          "slug": "tiny-experiments-summary",
+          "note": "Le Cunff starts the month with a method, which is where a list about growth should start. Her pact is a sentence with an end date, and the point is to make growth testable rather than aspirational: commit, act, review, decide. It is the least romantic book here and the most useful, because it gives a reader a way to find out what works without betting a decade on the answer."
+        },
+        {
+          "slug": "bird-by-bird-summary",
+          "note": "Lamott supplies the craft half, and her father's instruction is the whole idea of the month in five words. A book, a skill or a year is built paragraph by paragraph, and the permission to write badly first is what makes the second draft possible. Read her second, as the voice that keeps scale honest when ambition wants to write the whole book in one sitting."
+        },
+        {
+          "slug": "daring-greatly-summary",
+          "note": "Brown is the inner prerequisite, because growth requires being seen before a person is ready. Her argument that vulnerability is not weakness but the willingness to show up without a guarantee is the condition every experiment in this month runs on. Read her third, when the method starts to feel like exposure and the temptation is to retreat to the planning stage."
+        },
+        {
+          "slug": "the-gap-and-the-gain-summary",
+          "note": "Sullivan and Hardy answer a question the first three raise: how do you know it is working? Measuring backward from where you started turns the same year into evidence of growth, while measuring forward keeps it a story about distance remaining. Read them fourth, as the instrument that lets a reader see progress without lying about it."
+        },
+        {
+          "slug": "braiding-sweetgrass-summary",
+          "note": "Kimmerer ends the month by widening it. Her argument that a living system gives more when it is met with reciprocity is the ecological version of everything the earlier books say about attention and exchange. Read her last, because growth that only measures the self ends in extraction, and the month needs one book that makes the case for growing with something rather than over it."
+        }
+      ]
     }
   ]
 }
