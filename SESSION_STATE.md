@@ -24,6 +24,15 @@ Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
 
 ---
 
+### Content — 14DEC26 — Four summaries that fill the shelf's gaps: Deep Work, Stolen Focus, Give and Take, Range
+
+- **The queued months exposed four holes, and these are the books that fill them.** *Deep Work* (Newport, 2016) gives May an account of the practice, not only the cost and the system; *Stolen Focus* (Hari, 2022) gives May the structural argument, that attention is spent by design; *Give and Take* (Grant, 2013) gives March the moral case for ambition moving through other people; *Range* (Epstein, 2019) gives April the counterweight, growth as breadth. The pool is now 54 summaries.
+- **Each summary earns its quotation at source.** Deep Work closes on "A deep life is a good life" via Ezra Klein's Vox interview, where Newport names it as the book's last line; Stolen Focus closes on Hari's definition of cruel optimism as *Stir to Action* prints it; Range closes on the book's own OCR text at archive.org; Give and Take closes on the BookBrowse excerpt, which answers 403 to the checker's client, so the sentence was verified by hand on page 4 before it stayed.
+- **The disagreements are sourced, not improvised.** Marshall Meyer and Amy Frykholm supply the objections to Newport; Stuart Ritchie, Matthew Sweet, Sune Lehmann and Hugh Linehan the ones to Hari, including his own page-176 admission that no long-term study exists; Brian Martin and Robin Hanson the ones to Epstein; the 2022 prosociality meta-analysis and the survivorship problem the ones to Grant. Where an argument rests on the author's reading rather than a source — Newport's four modes against a shift worker's day — the sentence is hedged rather than asserted.
+- **Verified:** `check-content-frontmatter` 403 files, `check-quotes` 106 attributions with each new closing quotation verified online, `--anchors-corpus` 390 posts, credo 492, prepositions and em-dashes ratchets clean on 439 files, all four pages build with their epigraph and attribution. Deployed and checked live.
+
+---
+
 ### Content — 14DEC26 — The reading list keeps its past months
 
 - **A rotation used to delete the month it replaced.** The source holds one live cycle and a queue, so every boundary would have overwritten the previous list; December's gratitude cycle survived only in git history (`9b38f72`). `data/reading_list_archive.json` now records retired cycles, and the page renders them under **Previous months** with the month, the concept and links to each summary.
