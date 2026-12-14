@@ -1,15 +1,12 @@
 {{- $data := hugo.Data.reading_list -}}
 {{- with $data }}
-<p class="reading-list-meta">{{ .count }} books, generated {{ .generated }}.</p>
-<p><a class="newsletter-cta" href="/downloads/reading-list.pdf" download>Download the reading list (PDF)</a></p>
-<div class="reading-list">
-{{- $letter := "" -}}
-{{- range .entries -}}
-{{- if ne .letter $letter -}}
-{{- $letter = .letter -}}
-<h2 class="reading-list-letter" id="letter-{{ $letter }}">{{ $letter }}</h2>
+{{- $cycle := .cycle }}
+<p class="reading-list-concept">{{ (time (printf "%s-01" $cycle.month)).Format "January 2006" }} &middot; {{ $cycle.concept }}</p>
+<p class="reading-list-reflection">{{ $cycle.reflection }}</p>
+<ul class="reading-list">
+{{- range .entries }}
+<li class="reading-list-entry"><a href="{{ .url }}">{{ .title }}</a> &mdash; {{ .author }}<span class="reading-list-note">{{ .note }}</span></li>
 {{- end }}
-<p class="reading-list-entry"><a href="{{ .url }}">{{ .title }}</a> — {{ .author }}</p>
-{{- end }}
-</div>
+</ul>
+<p class="reading-list-cta"><a class="newsletter-cta" href="/downloads/reading-list.pdf" download>Download this month&rsquo;s list (PDF)</a></p>
 {{- end }}

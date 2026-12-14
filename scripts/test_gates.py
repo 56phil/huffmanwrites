@@ -7813,7 +7813,7 @@ class TestGateCoverage(unittest.TestCase):
         ("check-credo.py", (), 400, "files"),
         ("check-retired.py", (), 300, "files"),
         ("check-book-count.py", (), 3, "claims"),
-        ("check-reading-list.py", (), 40, "entries"),
+        ("check-reading-list.py", (), 5, "picks"),
     )
 
     def coverage_of(self, script, args):
@@ -10871,13 +10871,13 @@ class TestRunningBillWatch(unittest.TestCase):
 # The downloadable reading list.
 # --------------------------------------------------------------------------
 class TestReadingList(unittest.TestCase):
-    """The list says what the summaries say, and says so about the right books.
+    """The list is a rotating five, and the rotation is the point.
 
-    The page and the PDF are both generated, so the interesting failures are in
-    the parser: a byline read as a subtitle, a subtitle read as an author, or
-    Philip's own books listed as recommended reading. The staleness half is the
-    fingerprint, which must change when the entries do, or the gate would pass
-    over a PDF describing last month's shelf.
+    The page and the PDF are generated from `data/reading_list_source.json`, so
+    the failures worth pinning are in the source rules — a sixth pick, a pick
+    that names no summary, a pick with no reason, a month that is not a month —
+    and in the staleness fingerprint, which must move when the concept does or
+    the gate would pass over a PDF describing last month's idea.
     """
 
     @classmethod
@@ -10885,56 +10885,69 @@ class TestReadingList(unittest.TestCase):
         cls.builder = load("build-reading-list")
         cls.gate = load("check-reading-list")
 
+    def cycle(self, **overrides):
+        base = json.loads((REPO / "data" / "reading_list_source.json").read_text())
+        base.update(overrides)
+        return base
+
+    def refused(self, cycle):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "source.json"
+            path.write_text(json.dumps(cycle))
+            with self.assertRaises(ValueError):
+                self.builder.load_cycle(path)
+
     def test_a_byline_is_preferred_over_a_surname(self):
         self.assertEqual(
             self.builder.author_from("Brené Brown, 2012", "Brene"), "Brené Brown")
         self.assertEqual(
-            self.builder.author_from("Alexis de Tocqueville, 1835 & 1840",
-                                     "Tocqueville"),
-            "Alexis de Tocqueville")
-        self.assertEqual(
-            self.builder.author_from("Marcus Aurelius, ~170–180 AD",
-                                     "Aurelius"),
+            self.builder.author_from("Marcus Aurelius, ~170–180 AD", "Aurelius"),
             "Marcus Aurelius")
 
     def test_a_subtitle_is_not_read_as_an_author(self):
-        # Three real shapes from the summaries: a subtitle with a number in it,
-        # a subtitle with a comma, and no byline at all.
         self.assertEqual(
             self.builder.author_from("Tiny Changes, Remarkable Results", "Clear"),
             "Clear")
-        self.assertEqual(
-            self.builder.author_from("100+ Ways to Recharge, De-Stress, and "
-                                     "Prioritize Yourself", "Hamdani"),
-            "Hamdani")
         self.assertEqual(self.builder.author_from(None, "Lamott"), "Lamott")
 
-    def test_the_list_excludes_philips_own_books(self):
-        entries = self.builder.parse_entries()
-        self.assertTrue(entries)
-        for entry in entries:
-            self.assertNotIn(entry["author"], ("Huffman", "Philip Huffman"))
-            self.assertNotEqual(entry["title"], "Unstuck")
-        self.assertEqual(len({e["url"] for e in entries}), len(entries))
-
-    def test_the_entries_are_in_surname_order(self):
-        keys = [e["sort"].lower() for e in self.builder.parse_entries()]
-        self.assertEqual(keys, sorted(keys))
-
-    def test_the_fingerprint_changes_when_a_title_does(self):
-        # The staleness check is the whole point of committing a fingerprint.
-        entries = self.builder.parse_entries()
-        before = self.builder.fingerprint(entries)
-        after = self.builder.fingerprint(
-            [dict(entries[0], title=entries[0]["title"] + " (second edition)")]
-            + entries[1:])
-        self.assertNotEqual(before, after)
-
-    def test_every_entry_links_to_a_published_summary(self):
+    def test_the_pool_excludes_philips_own_books(self):
         for entry in self.builder.parse_entries():
-            slug = entry["url"].strip("/").split("/")[-1]
-            page = REPO / "content" / "posts" / "summaries" / f"{slug}.md"
-            self.assertTrue(page.exists(), f"{entry['title']}: {entry['url']}")
+            self.assertNotIn(entry["author"], ("Huffman", "Philip Huffman"))
+
+    def test_six_picks_are_refused(self):
+        picks = self.cycle()["picks"]
+        self.refused(self.cycle(picks=picks + [picks[0]]))
+
+    def test_a_pick_with_no_note_is_refused(self):
+        picks = self.cycle()["picks"]
+        picks[0] = dict(picks[0], note="")
+        self.refused(self.cycle(picks=picks))
+
+    def test_a_month_that_is_not_a_month_is_refused(self):
+        self.refused(self.cycle(month="December 2026"))
+
+    def test_a_pick_that_names_no_summary_is_refused(self):
+        cycle = self.cycle()
+        cycle["picks"][0] = dict(cycle["picks"][0], slug="not-a-summary")
+        with self.assertRaises(ValueError):
+            self.builder.selected_entries(cycle)
+
+    def test_the_published_cycle_is_five_or_fewer_real_summaries(self):
+        cycle = self.builder.load_cycle()
+        entries = self.builder.selected_entries(cycle)
+        self.assertTrue(1 <= len(entries) <= 5)
+        slugs = [e["slug"] for e in entries]
+        self.assertEqual(len(slugs), len(set(slugs)))
+        for entry in entries:
+            page = REPO / "content" / "posts" / "summaries" / f"{entry['slug']}.md"
+            self.assertTrue(page.exists(), entry["url"])
+
+    def test_the_fingerprint_moves_with_the_concept(self):
+        cycle = self.builder.load_cycle()
+        entries = self.builder.selected_entries(cycle)
+        before = self.builder.fingerprint(cycle, entries)
+        after = self.builder.fingerprint(dict(cycle, concept="Attention"), entries)
+        self.assertNotEqual(before, after)
 
 
 if __name__ == "__main__":

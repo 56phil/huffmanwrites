@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""The reading list must agree with the summaries it claims to collect.
+"""The monthly reading list must agree with the month it claims to be.
 
-Three artifacts are committed for /reading-list/: the data file the page
-renders from, the PDF a reader downloads, and the fingerprint that ties them to
-a particular set of summaries. Each of them can go stale on its own, and a
-stale one is invisible: the page still builds, the PDF still opens, and the
-list on it quietly describes a shelf that has since changed.
+One concept a month, at most five summarized books, a reflection on the concept
+and a note on each pick — all recorded in `data/reading_list_source.json` and
+expanded by `scripts/build-reading-list.py` into three committed artifacts: the
+data file the page renders, the PDF a reader downloads, and the fingerprint
+that ties both to one decision.
 
-So this gate re-derives the entries from `content/posts/summaries/` using the
-builder's own parser, and fails when the data file, the PDF or the fingerprint
-disagrees. It reads the fingerprint file rather than the PDF's text because the
-fingerprint is the claim being made; the PDF is checked for being a real PDF
-and for being big enough to hold a list.
+Each of those can go stale on its own, and a stale one is invisible: the page
+still builds, the PDF still opens, and the list on it quietly describes a cycle
+that has been replaced. So this gate re-reads the source and the summaries with
+the builder's own functions and fails when the data file, the PDF or the
+fingerprint disagrees.
 
-A failure here is a rebuild, not an argument: run
+A failure here is a rebuild, not an argument:
 
     python3 scripts/build-reading-list.py
+
+The list is meant to change monthly, so a cycle that belongs to a past month is
+reported as a reminder rather than a failure: a gate that reds the site on the
+first of the month would block deploys until the next concept is written, and
+the rotation is a standing decision, not an emergency.
 
 Usage:
   python3 scripts/check-reading-list.py
@@ -26,6 +31,7 @@ from __future__ import annotations
 import importlib.util
 import json
 import sys
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
@@ -34,9 +40,10 @@ DATA = REPO / "data" / "reading_list.json"
 PDF = REPO / "static" / "downloads" / "reading-list.pdf"
 SHA = REPO / "static" / "downloads" / "reading-list.sha256"
 PAGE = REPO / "content" / "reading-list.md"
+SHORTCODE = REPO / "layouts" / "shortcodes" / "reading-list.html"
 
-FIELDS = ("title", "author", "url", "sort", "letter")
-MIN_PDF_BYTES = 20000
+FIELDS = ("slug", "title", "author", "url", "note")
+MIN_PDF_BYTES = 8000
 
 
 def load_builder():
@@ -50,53 +57,62 @@ def load_builder():
 def main() -> int:
     problems: list[str] = []
     builder = load_builder()
-    entries = builder.parse_entries()
-    if not entries:
-        print("reading-list: parser returned no entries")
+
+    try:
+        cycle = builder.load_cycle()
+        entries = builder.selected_entries(cycle)
+    except ValueError as exc:
+        print(f"reading-list: {exc}")
+        print("reading-list: fix data/reading_list_source.json, then rerun "
+              "`python3 scripts/build-reading-list.py`")
         return 1
 
     # The page renders this file, so it is the first thing that can drift.
+    data = None
     if not DATA.exists():
         problems.append(f"{DATA.relative_to(REPO)} is missing")
-        data = None
     else:
         try:
             data = json.loads(DATA.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             problems.append(f"{DATA.relative_to(REPO)} is not valid JSON: {exc}")
-            data = None
 
     if data is not None:
+        stored_cycle = data.get("cycle") or {}
+        for field in ("month", "concept", "reflection"):
+            if stored_cycle.get(field) != cycle[field]:
+                problems.append(
+                    f"{DATA.relative_to(REPO)} {field} is "
+                    f"{stored_cycle.get(field)!r}, the source says {cycle[field]!r}")
         stored = data.get("entries") or []
         if len(stored) != len(entries):
             problems.append(
                 f"{DATA.relative_to(REPO)} lists {len(stored)} entries, the "
-                f"summaries give {len(entries)}")
+                f"cycle gives {len(entries)}")
         for i, (have, want) in enumerate(zip(stored, entries)):
             for field in FIELDS:
                 if have.get(field) != want[field]:
                     problems.append(
                         f"entry {i + 1} ({want['title']}): {field} is "
-                        f"{have.get(field)!r}, the summary says {want[field]!r}")
+                        f"{have.get(field)!r}, the source says {want[field]!r}")
         if data.get("count") != len(entries):
             problems.append(
                 f"{DATA.relative_to(REPO)} count is {data.get('count')}, "
-                f"the summaries give {len(entries)}")
+                f"the cycle gives {len(entries)}")
 
     # The download itself: a real PDF, of a plausible size.
     if not PDF.exists():
         problems.append(f"{PDF.relative_to(REPO)} is missing")
     else:
-        head = PDF.read_bytes()[:5]
-        if head != b"%PDF-":
+        if PDF.read_bytes()[:5] != b"%PDF-":
             problems.append(f"{PDF.relative_to(REPO)} is not a PDF")
         elif PDF.stat().st_size < MIN_PDF_BYTES:
             problems.append(
-                f"{PDF.relative_to(REPO)} is {PDF.stat().st_size} bytes, "
-                f"under the {MIN_PDF_BYTES}-byte floor for a list this long")
+                f"{PDF.relative_to(REPO)} is {PDF.stat().st_size} bytes, under "
+                f"the {MIN_PDF_BYTES}-byte floor for a five-book list")
 
-    # The fingerprint ties the two to one set of summaries.
-    digest = builder.fingerprint(entries)
+    # The fingerprint ties the two to one month's decision.
+    digest = builder.fingerprint(cycle, entries)
     if not SHA.exists():
         problems.append(f"{SHA.relative_to(REPO)} is missing")
     else:
@@ -104,11 +120,15 @@ def main() -> int:
         if not parts or parts[0] != digest:
             problems.append(
                 f"{SHA.relative_to(REPO)} records {parts[0] if parts else 'nothing'}, "
-                f"the summaries give {digest}")
+                f"the source gives {digest}")
         if len(parts) > 1 and parts[1] != str(len(entries)):
             problems.append(
                 f"{SHA.relative_to(REPO)} records {parts[1]} entries, "
-                f"the summaries give {len(entries)}")
+                f"the cycle gives {len(entries)}")
+        if len(parts) > 2 and parts[2] != cycle["month"]:
+            problems.append(
+                f"{SHA.relative_to(REPO)} records {parts[2]}, "
+                f"the cycle is {cycle['month']}")
 
     # And the page that offers it.
     if not PAGE.exists():
@@ -117,7 +137,7 @@ def main() -> int:
         text = PAGE.read_text(encoding="utf-8")
         if "draft: true" in text:
             problems.append(f"{PAGE.relative_to(REPO)} is a draft")
-        if "/downloads/reading-list.pdf" not in text + (REPO / "layouts/shortcodes/reading-list.html").read_text(encoding="utf-8"):
+        if "/downloads/reading-list.pdf" not in text + SHORTCODE.read_text(encoding="utf-8"):
             problems.append("no link to /downloads/reading-list.pdf reaches the page")
 
     for problem in problems:
@@ -126,8 +146,16 @@ def main() -> int:
         print("reading-list: rerun `python3 scripts/build-reading-list.py`")
         return 1
 
-    print(f"reading-list: {len(entries)} entries, data, PDF and page agree")
-    print(f"coverage: {len(entries)} entries")
+    # The rotation is a standing decision, so an old month is a reminder.
+    current = time.strftime("%Y-%m")
+    if cycle["month"] < current:
+        print(f"reading-list: note: the cycle is {cycle['month']} and it is "
+              f"{current}; choose next month's concept and picks in "
+              f"data/reading_list_source.json, then rebuild")
+
+    print(f"reading-list: {len(entries)} picks on {cycle['concept'].lower()} "
+          f"for {cycle['month']}; data, PDF and page agree")
+    print(f"coverage: {len(entries)} picks")
     return 0
 
 

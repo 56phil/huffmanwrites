@@ -1,13 +1,15 @@
 ---
 title: "Reading List"
-description: "Every book this site has summarized, as one downloadable PDF, in surname order."
+description: "Five books a month on one idea, chosen from the summaries on this site, with a short reflection and a downloadable PDF."
 date: 2026-12-14
 lastmod: 2026-12-14
 ShowToc: false
 ---
 
-The summaries on this site are a record of books I have read closely enough to dispute. Taken together they are also a reading list, so here it is in one file: every book summarized here, alphabetically by author, each linked to its own summary.
+The summaries on this site are a record of books I have read closely enough to dispute. Once a month I take one idea from that shelf and choose up to five books that speak to it, with a short reflection on why the idea matters now and a note on what each book contributes.
 
-The PDF is generated from the summaries themselves, not typed separately, so a title in the download is the title on the page. It does not include my own books; those live under [Books](/books/). The full text of every summary is at [Book Summaries](/posts/summaries/).
+The idea changes at the end of each month, so the list for December is chosen in November. It is a small list on purpose: five books is a month of reading for most people, and a list of forty-five is a bibliography rather than a plan. Every title links to its summary, and the whole month is one page as a PDF.
 
 {{< reading-list >}}
+
+The full shelf of summaries stays where it has always been, at [Book Summaries](/posts/summaries/), and my own books are under [Books](/books/).

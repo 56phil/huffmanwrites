@@ -24,6 +24,16 @@ Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
 
 ---
 
+### Content — 14DEC26 — Reading list rotated to a monthly concept: December is Gratitude
+
+- **The list is no longer the whole shelf.** It is a rotating five: one concept a month, at most five summarized books chosen for it, a short reflection on the concept and a one-line reason for each pick. December's concept is gratitude, decided at the end of November, which is the process now written down: `data/reading_list_source.json` carries `month`, `concept`, `decided`, the reflection and the picks with their notes, and the rotation is two edits plus `python3 scripts/build-reading-list.py`.
+- **December's five, each picked for a different face of the idea:** *Braiding Sweetgrass* (gratitude as reciprocity with a living world), *Pilgrim at Tinker Creek* (attention until looking becomes thanks), *Man's Search for Meaning* (the last freedom, gratitude that survives what cannot be fixed), *The Gap and the Gain* (measuring backward so the same year reads as gain) and *Meditations* (a discipline kept by a man with every reason to stop keeping it). Every note is grounded in that book's own summary, and the reflections and notes were written against those executive summaries rather than from memory of the books.
+- **The builder refuses rather than trims.** `load_cycle` rejects a month that is not `YYYY-MM`, a reflection under 25 words, more than five picks, a duplicate pick, a pick with no note, and `selected_entries` rejects a slug that names no summary; a refused cycle writes nothing. That matters because the alternative is a list that silently loses a book when a summary is renamed.
+- **The gate follows the same source.** `check-reading-list.py` compares the data file, the PDF and the fingerprint against the source and the summaries, and now also reports, without failing, when the cycle belongs to a past month: a gate that reds the site on the first of the month would block deploys until the next concept is written, and the rotation is a standing decision rather than an emergency. The coverage floor dropped from 40 entries to 5 picks, and `TestReadingList` was rewritten around the source rules (nine tests: the cap, the note, the month, the unknown slug, the byline-versus-subtitle parse, the exclusion of Philip's books, duplicates, and that the fingerprint moves with the concept).
+- **Verified:** build clean; the page renders the eyebrow, the reflection, five entries with notes and the download; PDF regenerated at 26,304 bytes for December; desktop and 390-px screenshots checked; the gate prints `5 picks on gratitude for 2026-12` and `coverage: 5 picks`.
+
+---
+
 ### New surface — 14DEC26 — The downloadable reading list, generated from the summaries
 
 - **There was nothing to download.** Checked before building: `/downloads/`, `/reading-list/` and five other candidate paths all answered 404, no `.pdf`/`.epub`/`.mobi` existed anywhere under `static/`, `assets/` or `content/`, and git history had never carried a downloads page or a reading-list file. The only trace was a bullet in the draft `content/community/_index.md`, which is not built.

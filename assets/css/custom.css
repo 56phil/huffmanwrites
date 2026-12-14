@@ -461,36 +461,37 @@ main, .post-content, .entry-content {
 }
 
 /* --- Reading list (/reading-list/) -------------------------------------
-   The list is rendered from data/reading_list.json, which
-   scripts/build-reading-list.py writes from the summaries themselves. The
-   letter heads are a bibliography convention, not decoration: the entries run
-   in surname order and the heads are where a reader's eye lands when hunting a
-   name. */
-.reading-list-meta {
-    color: var(--secondary);
-    font-size: 0.9rem;
-    margin-top: 1.5rem;
-}
-
-.reading-list {
-    margin-top: 2rem;
-}
-
-.reading-list-letter {
-    font-size: 0.95rem;
+   One concept a month, at most five summarized books, and a reflection on the
+   concept. The page and the PDF are both generated from
+   data/reading_list_source.json (see scripts/build-reading-list.py), so the
+   concept, the reflection and the notes are written once, in one file. */
+.reading-list-concept {
+    font-size: 0.85rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--primary);
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 0.25rem;
-    margin: 2.25rem 0 0.9rem;
+    color: var(--secondary);
+    margin: 2rem 0 0.75rem;
+}
+
+.reading-list-reflection {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    margin: 0;
+}
+
+.reading-list-cta {
+    margin: 1.5rem 0 2rem;
+}
+
+.post-content .reading-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
 }
 
 .reading-list-entry {
-    margin: 0 0 0.55rem;
-    padding-left: 1.25em;
-    text-indent: -1.25em;
+    margin: 0 0 1.6rem;
     line-height: 1.6;
 }
 
@@ -504,4 +505,11 @@ main, .post-content, .entry-content {
 
 .reading-list-entry a:hover {
     text-decoration-color: currentColor;
+}
+
+.reading-list-note {
+    display: block;
+    color: var(--secondary);
+    font-size: 0.95rem;
+    margin-top: 0.25rem;
 }
