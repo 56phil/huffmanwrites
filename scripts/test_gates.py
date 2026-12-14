@@ -6544,8 +6544,14 @@ class TestVaultSync(unittest.TestCase):
                                               "one time a day")
         self.assertEqual((schedule["Hour"], schedule["Minute"]), (7, 20))
         self.assertNotIn("Weekday", schedule)
-        self.assertEqual(plist["ProgramArguments"][1],
-                         str(self.runner_path))
+        # The repo plist carries the absolute path of the machine the LaunchAgent
+        # runs on, so comparing it with `self.runner_path` made this test true
+        # only on the author's laptop: on CI the checkout is not /Users/prh, and
+        # every push after the job was added on 14DEC26 failed the deploy. What
+        # must hold anywhere is that the plist runs the vault-sync runner, which
+        # is the shape the other plist tests already use.
+        self.assertTrue(
+            plist["ProgramArguments"][1].endswith("scripts/vault-sync-runner.sh"))
 
     def test_the_skill_and_the_job_table_name_it(self):
         # The four-file contract: a plist, a runner, a skill, and this class. A job
