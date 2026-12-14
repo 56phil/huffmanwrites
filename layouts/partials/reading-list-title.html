@@ -1,0 +1,7 @@
+{{- /* The page's title names the month it is for, and the month lives in the
+       cycle data rather than in frontmatter, because frontmatter cannot move.
+       Both the heading and <title> read this partial, so they cannot disagree. */ -}}
+{{- with hugo.Data.reading_list -}}
+{{- $month := (time (printf "%s-01" .cycle.month)).Format "January 2006" -}}
+{{- printf "Reading List for %s" $month -}}
+{{- end -}}

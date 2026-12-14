@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Decide next month's reading-list concept, on the last day of this one.
 
-The list rotates monthly (see `content/reading-list.md` and
+The list rotates monthly (see `content/reading-list/_index.md` and
 `data/reading_list_source.json`), and the rule is that a month's concept is
 chosen at the end of the month before. That is a decision with a date attached,
 which is exactly the kind that gets forgotten, so

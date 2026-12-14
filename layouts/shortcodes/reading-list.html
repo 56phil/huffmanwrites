@@ -1,7 +1,7 @@
 {{- $data := hugo.Data.reading_list -}}
 {{- with $data }}
 {{- $cycle := .cycle }}
-<p class="reading-list-concept">{{ (time (printf "%s-01" $cycle.month)).Format "January 2006" }} &middot; {{ $cycle.concept }}</p>
+<p class="reading-list-concept">{{ $cycle.concept }}</p>
 <p class="reading-list-reflection">{{ $cycle.reflection }}</p>
 <ul class="reading-list">
 {{- range .entries }}

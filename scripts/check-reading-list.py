@@ -39,7 +39,7 @@ BUILDER = REPO / "scripts" / "build-reading-list.py"
 DATA = REPO / "data" / "reading_list.json"
 PDF = REPO / "static" / "downloads" / "reading-list.pdf"
 SHA = REPO / "static" / "downloads" / "reading-list.sha256"
-PAGE = REPO / "content" / "reading-list.md"
+PAGE = REPO / "content" / "reading-list" / "_index.md"
 SHORTCODE = REPO / "layouts" / "shortcodes" / "reading-list.html"
 
 FIELDS = ("slug", "title", "author", "url", "note")

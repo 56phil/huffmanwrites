@@ -15,7 +15,11 @@
 {{- end }}
 
 {{- /* Title */}}
-<title>{{ if .IsHome }}{{ else }}{{ if .Title }}{{ .Title }} | {{ end }}{{ end }}{{ site.Title }}</title>
+{{- /* The reading list names the month it is for, and that month lives in
+       the cycle data, so its <title> comes from the same partial as its heading. */ -}}
+{{- $pageTitle := .Title -}}
+{{- if eq .Section "reading-list" -}}{{- $pageTitle = partial "reading-list-title.html" . -}}{{- end -}}
+<title>{{ if .IsHome }}{{ else }}{{ if $pageTitle }}{{ $pageTitle }} | {{ end }}{{ end }}{{ site.Title }}</title>
 
 {{- /* Meta */}}
 {{- if .IsHome }}

@@ -194,7 +194,7 @@ def month_label(month: str) -> str:
 def render_markdown(cycle: dict, entries: list[dict], generated: str) -> str:
     lines = [
         "---",
-        f'title: "Reading List — {month_label(cycle["month"])}"',
+        f'title: "Reading List for {month_label(cycle["month"])}"',
         f'subtitle: "{cycle["concept"]}"',
         f'date: "{generated}"',
         "geometry: margin=0.9in",

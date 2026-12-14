@@ -4,7 +4,7 @@
 #
 # WHY THIS JOB EXISTS. The reading list rotates monthly and the rule is that a
 # month's concept is chosen at the end of the month before (see
-# `content/reading-list.md`). That is a decision with a date attached, which is
+# `content/reading-list/_index.md`). That is a decision with a date attached, which is
 # the kind that gets forgotten: the page would simply keep saying "December
 # 2026 · Gratitude" into February, the build would stay green, and nothing else
 # in the repo would notice. The checker in `check-reading-list.py` prints a
