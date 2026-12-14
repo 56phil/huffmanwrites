@@ -1,0 +1,322 @@
+{
+  "generated": "December 14, 2026",
+  "count": 45,
+  "fingerprint": "373a429439a5e8e891abc514be1268fd6bc3698d260d6eac41c0676ece0570e9",
+  "entries": [
+    {
+      "title": "Eichmann in Jerusalem: A Report on the Banality of Evil",
+      "author": "Hannah Arendt",
+      "url": "/posts/summaries/eichmann-in-jerusalem-summary/",
+      "sort": "Arendt, Hannah",
+      "letter": "A"
+    },
+    {
+      "title": "Meditations",
+      "author": "Marcus Aurelius",
+      "url": "/posts/summaries/meditations-summary/",
+      "sort": "Aurelius, Marcus",
+      "letter": "A"
+    },
+    {
+      "title": "The Ethics of Ambiguity",
+      "author": "Simone de Beauvoir",
+      "url": "/posts/summaries/ethics-of-ambiguity-summary/",
+      "sort": "Beauvoir, Simone de",
+      "letter": "B"
+    },
+    {
+      "title": "The Unsettling of America: Culture and Agriculture",
+      "author": "Wendell Berry",
+      "url": "/posts/summaries/unsettling-of-america-summary/",
+      "sort": "Berry, Wendell",
+      "letter": "B"
+    },
+    {
+      "title": "Radical Acceptance: Embracing Your Life with the Heart of a Buddha",
+      "author": "Tara Brach",
+      "url": "/posts/summaries/radical-acceptance-summary/",
+      "sort": "Brach, Tara",
+      "letter": "B"
+    },
+    {
+      "title": "Daring Greatly",
+      "author": "Brené Brown",
+      "url": "/posts/summaries/daring-greatly-summary/",
+      "sort": "Brown, Brene",
+      "letter": "B"
+    },
+    {
+      "title": "The Bullet Journal Method",
+      "author": "Carroll",
+      "url": "/posts/summaries/the-bullet-journal-method-summary/",
+      "sort": "Carroll, Ryder",
+      "letter": "C"
+    },
+    {
+      "title": "Silent Spring",
+      "author": "Rachel Carson",
+      "url": "/posts/summaries/silent-spring-summary/",
+      "sort": "Carson, Rachel",
+      "letter": "C"
+    },
+    {
+      "title": "Atomic Habits",
+      "author": "Clear",
+      "url": "/posts/summaries/atomic-habits-summary/",
+      "sort": "Clear, James",
+      "letter": "C"
+    },
+    {
+      "title": "The 7 Habits of Highly Effective People",
+      "author": "Stephen Covey",
+      "url": "/posts/summaries/7-habits-summary/",
+      "sort": "Covey, Stephen",
+      "letter": "C"
+    },
+    {
+      "title": "Pilgrim at Tinker Creek",
+      "author": "Annie Dillard",
+      "url": "/posts/summaries/pilgrim-at-tinker-creek-summary/",
+      "sort": "Dillard, Annie",
+      "letter": "D"
+    },
+    {
+      "title": "Mindset: The New Psychology of Success",
+      "author": "Carol Dweck",
+      "url": "/posts/summaries/mindset-summary/",
+      "sort": "Dweck, Carol",
+      "letter": "D"
+    },
+    {
+      "title": "Man's Search for Meaning",
+      "author": "Viktor Frankl",
+      "url": "/posts/summaries/mans-search-for-meaning-summary/",
+      "sort": "Frankl, Viktor",
+      "letter": "F"
+    },
+    {
+      "title": "The Law of the Sublime",
+      "author": "Robert Greene",
+      "url": "/posts/summaries/the-law-of-the-sublime-summary/",
+      "sort": "Greene, Robert",
+      "letter": "G"
+    },
+    {
+      "title": "Self-Care for People with ADHD",
+      "author": "Hamdani",
+      "url": "/posts/summaries/self-care-for-people-with-adhd-summary/",
+      "sort": "Hamdani, Sasha",
+      "letter": "H"
+    },
+    {
+      "title": "Too Sensitive",
+      "author": "Hamdani",
+      "url": "/posts/summaries/too-sensitive-summary/",
+      "sort": "Hamdani, Sasha",
+      "letter": "H"
+    },
+    {
+      "title": "A Brief History of Time",
+      "author": "Stephen Hawking",
+      "url": "/posts/summaries/a-brief-history-of-time-summary/",
+      "sort": "Hawking, Stephen",
+      "letter": "H"
+    },
+    {
+      "title": "The Grand Design",
+      "author": "Stephen Hawking and Leonard Mlodinow",
+      "url": "/posts/summaries/the-grand-design-summary/",
+      "sort": "Hawking, Stephen",
+      "letter": "H"
+    },
+    {
+      "title": "Dune",
+      "author": "Frank Herbert",
+      "url": "/posts/summaries/dune-summary/",
+      "sort": "Herbert, Frank",
+      "letter": "H"
+    },
+    {
+      "title": "Ego is the Enemy",
+      "author": "Ryan Holiday",
+      "url": "/posts/summaries/ego-is-the-enemy-summary/",
+      "sort": "Holiday, Ryan",
+      "letter": "H"
+    },
+    {
+      "title": "The Obstacle Is the Way",
+      "author": "Ryan Holiday",
+      "url": "/posts/summaries/the-obstacle-is-the-way-summary/",
+      "sort": "Holiday, Ryan",
+      "letter": "H"
+    },
+    {
+      "title": "The Stoic Virtues",
+      "author": "Ryan Holiday",
+      "url": "/posts/summaries/the-stoic-virtues-summary/",
+      "sort": "Holiday, Ryan",
+      "letter": "H"
+    },
+    {
+      "title": "Thinking, Fast and Slow",
+      "author": "Daniel Kahneman",
+      "url": "/posts/summaries/thinking-fast-and-slow-summary/",
+      "sort": "Kahneman, Daniel",
+      "letter": "K"
+    },
+    {
+      "title": "Profiles in Courage",
+      "author": "John F. Kennedy",
+      "url": "/posts/summaries/profiles-in-courage-summary/",
+      "sort": "Kennedy, John F.",
+      "letter": "K"
+    },
+    {
+      "title": "Braiding Sweetgrass: Indigenous Wisdom, Scientific Knowledge, and the Teachings of Plants",
+      "author": "Robin Wall Kimmerer",
+      "url": "/posts/summaries/braiding-sweetgrass-summary/",
+      "sort": "Kimmerer, Robin Wall",
+      "letter": "K"
+    },
+    {
+      "title": "The Courage to Be Disliked",
+      "author": "Ichiro Kishimi and Fumitake Koga",
+      "url": "/posts/summaries/the-courage-to-be-disliked-summary/",
+      "sort": "Kishimi, Ichiro",
+      "letter": "K"
+    },
+    {
+      "title": "The Courage to Be Happy",
+      "author": "Ichiro Kishimi and Fumitake Koga",
+      "url": "/posts/summaries/the-courage-to-be-happy-summary/",
+      "sort": "Kishimi, Ichiro",
+      "letter": "K"
+    },
+    {
+      "title": "The Sixth Extinction: An Unnatural History",
+      "author": "Elizabeth Kolbert",
+      "url": "/posts/summaries/sixth-extinction-summary/",
+      "sort": "Kolbert, Elizabeth",
+      "letter": "K"
+    },
+    {
+      "title": "Bird by Bird",
+      "author": "Lamott",
+      "url": "/posts/summaries/bird-by-bird-summary/",
+      "sort": "Lamott, Anne",
+      "letter": "L"
+    },
+    {
+      "title": "Tiny Experiments",
+      "author": "Le Cunff",
+      "url": "/posts/summaries/tiny-experiments-summary/",
+      "sort": "Le Cunff, Anne-Laure",
+      "letter": "L"
+    },
+    {
+      "title": "A Sand County Almanac",
+      "author": "Aldo Leopold",
+      "url": "/posts/summaries/sand-county-almanac-summary/",
+      "sort": "Leopold, Aldo",
+      "letter": "L"
+    },
+    {
+      "title": "Thus Spoke Zarathustra",
+      "author": "Friedrich Nietzsche",
+      "url": "/posts/summaries/thus-spoke-zarathustra-summary/",
+      "sort": "Nietzsche, Friedrich",
+      "letter": "N"
+    },
+    {
+      "title": "Not for Profit: Why Democracy Needs the Humanities",
+      "author": "Martha Nussbaum",
+      "url": "/posts/summaries/not-for-profit-summary/",
+      "sort": "Nussbaum, Martha",
+      "letter": "N"
+    },
+    {
+      "title": "Nonviolent Communication",
+      "author": "Rosenberg",
+      "url": "/posts/summaries/nonviolent-communication-summary/",
+      "sort": "Rosenberg, Marshall B.",
+      "letter": "R"
+    },
+    {
+      "title": "Broca's Brain: Reflections on the Romance of Science",
+      "author": "Carl Sagan",
+      "url": "/posts/summaries/brocas-brain-summary/",
+      "sort": "Sagan, Carl",
+      "letter": "S"
+    },
+    {
+      "title": "Cosmos",
+      "author": "Carl Sagan",
+      "url": "/posts/summaries/cosmos-summary/",
+      "sort": "Sagan, Carl",
+      "letter": "S"
+    },
+    {
+      "title": "Pale Blue Dot: A Vision of the Human Future in Space",
+      "author": "Carl Sagan",
+      "url": "/posts/summaries/pale-blue-dot-summary/",
+      "sort": "Sagan, Carl",
+      "letter": "S"
+    },
+    {
+      "title": "The Demon-Haunted World: Science as a Candle in the Dark",
+      "author": "Carl Sagan",
+      "url": "/posts/summaries/demon-haunted-world-summary/",
+      "sort": "Sagan, Carl",
+      "letter": "S"
+    },
+    {
+      "title": "Betrayed: America Didn't Vote for This",
+      "author": "Ira Shapiro and Anne Kim (eds.)",
+      "url": "/posts/summaries/betrayed-summary/",
+      "sort": "Shapiro, Ira",
+      "letter": "S"
+    },
+    {
+      "title": "10x Is Easier Than 2x",
+      "author": "Sullivan & Hardy",
+      "url": "/posts/summaries/10x-is-easier-than-2x-summary/",
+      "sort": "Sullivan, Dan",
+      "letter": "S"
+    },
+    {
+      "title": "The Gap and the Gain",
+      "author": "Sullivan & Hardy",
+      "url": "/posts/summaries/the-gap-and-the-gain-summary/",
+      "sort": "Sullivan, Dan",
+      "letter": "S"
+    },
+    {
+      "title": "The Art of War",
+      "author": "Sun Tzu",
+      "url": "/posts/summaries/art-of-war-summary/",
+      "sort": "Sun Tzu",
+      "letter": "S"
+    },
+    {
+      "title": "Democracy in America",
+      "author": "Alexis de Tocqueville",
+      "url": "/posts/summaries/democracy-in-america-summary/",
+      "sort": "Tocqueville, Alexis de",
+      "letter": "T"
+    },
+    {
+      "title": "The Power of Now",
+      "author": "Eckhart Tolle",
+      "url": "/posts/summaries/power-of-now-summary/",
+      "sort": "Tolle, Eckhart",
+      "letter": "T"
+    },
+    {
+      "title": "Astrophysics for People in a Hurry",
+      "author": "Neil deGrasse Tyson",
+      "url": "/posts/summaries/astrophysics-for-people-in-a-hurry-summary/",
+      "sort": "Tyson, Neil deGrasse",
+      "letter": "T"
+    }
+  ]
+}

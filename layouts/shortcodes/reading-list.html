@@ -1,0 +1,15 @@
+{{- $data := hugo.Data.reading_list -}}
+{{- with $data }}
+<p class="reading-list-meta">{{ .count }} books, generated {{ .generated }}.</p>
+<p><a class="newsletter-cta" href="/downloads/reading-list.pdf" download>Download the reading list (PDF)</a></p>
+<div class="reading-list">
+{{- $letter := "" -}}
+{{- range .entries -}}
+{{- if ne .letter $letter -}}
+{{- $letter = .letter -}}
+<h2 class="reading-list-letter" id="letter-{{ $letter }}">{{ $letter }}</h2>
+{{- end }}
+<p class="reading-list-entry"><a href="{{ .url }}">{{ .title }}</a> — {{ .author }}</p>
+{{- end }}
+</div>
+{{- end }}

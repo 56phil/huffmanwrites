@@ -459,3 +459,49 @@ main, .post-content, .entry-content {
         border-radius: 6px;
     }
 }
+
+/* --- Reading list (/reading-list/) -------------------------------------
+   The list is rendered from data/reading_list.json, which
+   scripts/build-reading-list.py writes from the summaries themselves. The
+   letter heads are a bibliography convention, not decoration: the entries run
+   in surname order and the heads are where a reader's eye lands when hunting a
+   name. */
+.reading-list-meta {
+    color: var(--secondary);
+    font-size: 0.9rem;
+    margin-top: 1.5rem;
+}
+
+.reading-list {
+    margin-top: 2rem;
+}
+
+.reading-list-letter {
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--primary);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.25rem;
+    margin: 2.25rem 0 0.9rem;
+}
+
+.reading-list-entry {
+    margin: 0 0 0.55rem;
+    padding-left: 1.25em;
+    text-indent: -1.25em;
+    line-height: 1.6;
+}
+
+.reading-list-entry a {
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.reading-list-entry a:hover {
+    text-decoration-color: currentColor;
+}

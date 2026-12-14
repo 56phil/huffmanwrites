@@ -12,6 +12,16 @@
 
 ---
 
+### New surface — 14DEC26 — The downloadable reading list, generated from the summaries
+
+- **There was nothing to download.** Checked before building: `/downloads/`, `/reading-list/` and five other candidate paths all answered 404, no `.pdf`/`.epub`/`.mobi` existed anywhere under `static/`, `assets/` or `content/`, and git history had never carried a downloads page or a reading-list file. The only trace was a bullet in the draft `content/community/_index.md`, which is not built.
+- **Built one, with the summaries as the only source.** `scripts/build-reading-list.py` parses `content/posts/summaries/` and writes three artifacts: `data/reading_list.json` (the page's data), `static/downloads/reading-list.pdf` (pandoc plus xelatex, letter page, surname sections, clickable titles), and `static/downloads/reading-list.sha256` (a fingerprint of the entries). The page is `content/reading-list.md` plus `layouts/shortcodes/reading-list.html`; the summaries hub now links to it.
+- **The rules the list follows, each with a reason.** Entries are read from the summaries and never typed separately, so a title in the PDF is the title on the page. Philip's own eleven books are excluded by name, leaving 45. The `### ` line is used as the author when its last comma-separated field carries a year or an era marker (`Brené Brown, 2012`, `Marcus Aurelius, ~170–180 AD`), because the frontmatter `title:` suffix is often a bare surname and sometimes an unaccented one (`Daring Greatly — Brene`); otherwise the surname stands. Six entries therefore print surname-only (Carroll, Clear, Hamdani ×2, Lamott, Rosenberg) because those six summaries give a subtitle in the `### ` line and no byline anywhere; the list inherits that rather than inventing a full name.
+- **Staleness is the failure mode, so it is gated.** `scripts/check-reading-list.py` re-parses the corpus with the builder's own parser and fails when the data file, the PDF (missing, not a PDF, or under 20 KB) or the fingerprint disagrees with it, and when the page loses its link to the PDF. It runs in `scripts/corpus-gates.sh` and in `TestGateCoverage` at a 40-entry floor; `TestReadingList` pins the byline-versus-subtitle rules, the exclusion of Philip's books, surname ordering, and that the fingerprint changes when a title does.
+- **Verified:** `hugo --gc --minify` clean; the built page renders 45 entries across the letter sections, the download answers 200 at 35,031 bytes, and desktop and 390-px screenshots were checked (a table of contents was being generated from the letter headings and is disabled with `ShowToc: false`).
+
+---
+
 ### Maintenance — December 14, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.

@@ -67,6 +67,13 @@ run_corpus_gates() {
   _corpus_gate "$hard" "$soft" fatal "retired (shop surface)" python3 scripts/check-retired.py
   _corpus_gate "$hard" "$soft" fatal "catalogue (count)"      python3 scripts/check-book-count.py
 
+  # The downloadable reading list. Three committed artifacts — the data file the
+  # page renders, the PDF a reader downloads, and the fingerprint tying both to
+  # one set of summaries — are generated from `content/posts/summaries/`, and
+  # each can go stale on its own with nothing red. A failure here is a rebuild:
+  # `python3 scripts/build-reading-list.py`.
+  _corpus_gate "$hard" "$soft" fatal "reading list (artifact)" python3 scripts/check-reading-list.py
+
   # links. --check first (offline, cheap, catches placeholders and any
   # re-introduced blocklisted URL), then --online to find real rot. Only a
   # 404/410 or a slug-changing redirect fails a link: timeouts, resets and

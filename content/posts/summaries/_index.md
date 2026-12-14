@@ -10,3 +10,5 @@ Reading, like writing, is the process of standing on the shoulders of giants. In
 
 These summaries are not meant to replace the reading experience but to serve as a map for it—highlighting the core's architecture and providing a point of entry for those seeking to understand the essence of a work before diving deep.
 
+Every book summarized here is collected in one file: the [reading list](/reading-list/), downloadable as a PDF.
+
