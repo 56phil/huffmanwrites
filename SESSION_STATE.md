@@ -46,7 +46,7 @@ Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
 
 - **Philip raised the timing problem: the page names January while it is still December.** Two options were on the table, and the first is the one taken: January stays as written and the rotation begins at the January boundary, with February promoted on 31JAN27. The alternative — retitling the current cycle as December and rotating into January on 01JAN27 — would shift all five staged cycles back a month and leave May empty, so the concepts and picks bought in December would be re-labelled for no gain.
 - **Taking the first option exposed a real bug on 31DEC26.** `due()` looked only at the date, so on the last day of December it would have targeted 2027-01, found no queued cycle for that month, and let the writer generate a second January — archiving a cycle nobody had read and replacing it. The guard now answers "not due" whenever the source cycle is already ahead of the clock, and `test_a_cycle_written_ahead_is_not_regenerated` pins it.
-- **June is deliberately not written.** Philip will choose it later; May is the last queued month, so the 30APR27 run will fall through to the writer unless a cycle is queued in the meantime.
+- **June is deliberately not written, and Philip expects to choose it in February.** May is the last queued month, so the 30APR27 run falls through to the writer unless June is queued by then; queueing it early is the same edit as any other month, appended after May so the months keep running forward.
 - **Verified:** `--check --today 2026-12-31` answers not due (exit 3) and `--today 2027-01-31` answers due for 2027-02; 17 cycle tests green; prepositions ratchet clean; production build clean.
 
 ---
