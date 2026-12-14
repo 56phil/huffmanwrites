@@ -19,9 +19,13 @@ publish would have waited up to two and a half days.
 
 ## What it does
 
-1. `python3 scripts/check-vault-currency.py --list` — the misses as repo-relative
-   paths on stdout (the gate's own predicate; the runner does not re-derive it).
-   Exit 0 with nothing to do, which costs a tenth of a second.
+1. `python3 scripts/check-vault-currency.py --list --vault "$VAULT"` — the misses
+   as repo-relative paths on stdout (the gate's own predicate; the runner does not
+   re-derive it). **The `--vault` is load-bearing:** the first end-to-end run
+   called the gate without it, so the gate compared the real vault while the
+   mirror wrote into the configured one, and the job answered "nothing to do"
+   about a vault that was empty. Exit 0 with nothing to do, which costs a tenth of
+   a second.
 2. For each miss, `python3 scripts/mirror-article.py --file <path> --vault <vault>
    --check-live` — deterministic, no model. It writes `wiki/articles/<slug>.md`,
    inserts and prunes the Recent Highlights line, copies the published file into

@@ -6489,6 +6489,17 @@ class TestVaultSync(unittest.TestCase):
                         "the runner writes vault paths itself instead of calling "
                          "the mirror")
 
+    def test_the_gate_and_the_mirror_are_pointed_at_the_same_vault(self):
+        # Measured on the first end-to-end run: the gate was called without
+        # `--vault`, so it compared the real vault while the mirror wrote into the
+        # configured one, and the run answered "nothing to do" about a vault that
+        # was empty. An injectable path that only half the job honours is worse
+        # than none, because the smoke run passes.
+        gate = self.code.split("check-vault-currency.py", 1)[1].split("\n", 1)[0]
+        self.assertIn('--vault "$VAULT"', gate)
+        self.assertIn('--vault "$VAULT"', self.code.split("mirror-article.py", 1)[1]
+                      .split("\n", 1)[0])
+
     def test_each_miss_is_mirrored_with_the_live_check(self):
         self.assertIn("mirror-article.py", self.code)
         self.assertIn("--check-live", self.code)

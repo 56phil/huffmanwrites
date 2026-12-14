@@ -61,7 +61,8 @@ misses="$(mktemp "${TMPDIR:-/tmp}/vault-misses-XXXXXX")"
 trap 'rm -f "$misses"' EXIT
 
 set +e
-python3 scripts/check-vault-currency.py --list > "$misses" 2>>"$ERR_LOG"
+python3 scripts/check-vault-currency.py --list --vault "$VAULT" \
+  > "$misses" 2>>"$ERR_LOG"
 RC=$?
 set -e
 case "$RC" in
