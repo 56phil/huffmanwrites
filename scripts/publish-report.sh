@@ -569,23 +569,38 @@ publish_simplebrain() {
   git -C "$sb" status --porcelain --untracked-files=all \
     | sed -n 's/^?? //p' | sort > "$sb_baseline"
 
-  mkdir -p "$sb/raw/content/posts/$subdir"
-  cp "$REPO/$article" "$sb/raw/content/posts/$subdir/"
-
-  local sb_prompt
-  sb_prompt="Read $sb/translate.md and follow it, then follow the post-commit SimpleBrain flow in $REPO/CLAUDE.md. The raw file is $sb/raw/content/posts/$subdir/$slug.md. Write the translated entry to $sb/wiki/articles/$slug.md, add a [$slug](articles/$slug.md) line to the Recent Highlights section of $sb/wiki/index.md (prune the oldest highlight if the list grows past 7), move the raw file to $sb/archive/ and git add that archived copy into the same commit (archive/ is tracked and the raw copy is gitignored, so the move alone leaves it untracked), then commit the SimpleBrain repo. Do not push; the runner pushes."
-  # Resolve model auth here rather than trusting the caller's environment: a
-  # hand-run recovery does not bind ANTHROPIC_API_KEY, and without it this
-  # session falls back to a dead OAuth token (2026-10-06, 2026-10-11).
-  report_model_env
+  # Two mirror paths, one verdict (below). The deterministic one is the default:
+  # for a published article every step is mechanical, and the model spent about
+  # thirty seconds a piece to produce the same five artefacts, one of which it
+  # reliably forgot to stage (24NOV26, the archived raw copy). An entry that
+  # already exists is the case that is not mechanical — a merge rather than an
+  # overwrite — so that is the one that keeps the session.
   sb_rc=0
-  claude -p "$sb_prompt" \
-    -n "$JOB-simplebrain-$(date '+%Y-%m-%d')" \
-    --permission-mode acceptEdits \
-    --add-dir "$sb" \
-    --allowedTools "Read,Write,Edit,Glob,Grep,Bash(mkdir *),Bash(mv *),Bash(git -C $sb *),Bash(diff *),Bash(cmp *)" \
-    >> "$OUT_LOG" 2>> "$ERR_LOG" || sb_rc=$?
-  echo "$(stamp): SimpleBrain translate finished (exit $sb_rc)" >> "$OUT_LOG"
+  if [ -f "$sb/wiki/articles/$slug.md" ] || [ "${MIRROR_MODEL:-0}" = "1" ]; then
+    mkdir -p "$sb/raw/content/posts/$subdir"
+    cp "$REPO/$article" "$sb/raw/content/posts/$subdir/"
+
+    local sb_prompt
+    sb_prompt="Read $sb/translate.md and follow it, then follow the post-commit SimpleBrain flow in $REPO/CLAUDE.md. The raw file is $sb/raw/content/posts/$subdir/$slug.md. Write the translated entry to $sb/wiki/articles/$slug.md, add a [$slug](articles/$slug.md) line to the Recent Highlights section of $sb/wiki/index.md (prune the oldest highlight if the list grows past 7), move the raw file to $sb/archive/ and git add that archived copy into the same commit (archive/ is tracked and the raw copy is gitignored, so the move alone leaves it untracked), then commit the SimpleBrain repo. Do not push; the runner pushes."
+    # Resolve model auth here rather than trusting the caller's environment: a
+    # hand-run recovery does not bind ANTHROPIC_API_KEY, and without it this
+    # session falls back to a dead OAuth token (2026-10-06, 2026-10-11).
+    report_model_env
+    claude -p "$sb_prompt" \
+      -n "$JOB-simplebrain-$(date '+%Y-%m-%d')" \
+      --permission-mode acceptEdits \
+      --add-dir "$sb" \
+      --allowedTools "Read,Write,Edit,Glob,Grep,Bash(mkdir *),Bash(mv *),Bash(git -C $sb *),Bash(diff *),Bash(cmp *)" \
+      >> "$OUT_LOG" 2>> "$ERR_LOG" || sb_rc=$?
+    echo "$(stamp): SimpleBrain translate finished (exit $sb_rc)" >> "$OUT_LOG"
+  else
+    # `--no-guards`: this tail has just committed, pushed and verified the piece,
+    # so the tracked/clean/pushed checks would only re-fetch a remote for an
+    # answer it already holds.
+    python3 "$REPO/scripts/mirror-article.py" --file "$article" --vault "$sb" \
+      --no-guards >> "$OUT_LOG" 2>> "$ERR_LOG" || sb_rc=$?
+    echo "$(stamp): SimpleBrain deterministic mirror finished (exit $sb_rc)" >> "$OUT_LOG"
+  fi
 
   [ -f "$sb/wiki/articles/$slug.md" ] \
     || { echo "$(stamp): SimpleBrain FAILED — no wiki entry written" >> "$OUT_LOG"; sb_fail=1; }

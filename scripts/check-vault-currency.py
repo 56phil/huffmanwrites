@@ -57,6 +57,13 @@ a `.git/index` file would otherwise lend its stem to every Hugo book page,
 whose own file is `index.md` (stem `index`), and mask a real miss. Hidden data is
 not vault content.
 
+`--list` is the machine-readable form, added 14DEC26 for the job that mirrors what
+this gate names (`com.huffmanwrites.vault-sync`). It prints the repo-relative path
+of each miss, one per line, on stdout and nothing else, so a caller can loop over
+the output without re-implementing the predicate; the human sentence and coverage
+go to stderr. A gate that names a defect and leaves every consumer to re-derive
+it is a gate with two definitions of the defect.
+
 Exit codes:
   0  every examined post has a vault counterpart (or there is nothing to check)
   1  at least one examined post has no counterpart
@@ -179,6 +186,10 @@ def main() -> int:
                          "pin it instead of inheriting it (embargoed posts are those "
                          "dated after it)")
     ap.add_argument("--quiet", action="store_true", help="only report problems")
+    ap.add_argument("--list", action="store_true",
+                    help="print the repo-relative path of each miss, one per line, "
+                         "and nothing else on stdout; the sentence and coverage go "
+                         "to stderr (for a caller that mirrors what this names)")
     args = ap.parse_args()
 
     import datetime as _dt
@@ -216,6 +227,21 @@ def main() -> int:
 
     stems = vault_stems(vault)
     misses = [(p, stem) for p, stem in posts if stem not in stems]
+
+    if args.list:
+        # Machine-readable: the paths on stdout and nothing else, so a caller can
+        # loop over them without parsing a sentence. The verdict and the coverage
+        # count go to stderr, because a gate that inspects nothing must still say
+        # so, and stdout is the caller's channel rather than the reader's.
+        for path, _stem in misses:
+            print(rel_of(path))
+        if misses:
+            print(f"vault-currency: {len(misses)} published post(s) have no "
+                  f"counterpart under {vault}", file=sys.stderr)
+            print(f"coverage: {len(posts)} posts", file=sys.stderr)
+            return 1
+        print(f"coverage: {len(posts)} posts", file=sys.stderr)
+        return 0
 
     if misses:
         print(f"vault-currency: {len(misses)} published post(s) have no counterpart "

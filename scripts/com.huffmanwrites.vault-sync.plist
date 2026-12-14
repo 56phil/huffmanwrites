@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.huffmanwrites.vault-sync</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/prh/Developer/huffmanwrites/scripts/vault-sync-runner.sh</string>
+  </array>
+  <!-- Mirrors any published post the vault is missing, daily at 07:20.
+
+       The gap this closes: a piece published BY HAND never enters
+       publish_article, which is where the mirror lives, and the only other
+       watcher is the weekly-integrity sweep (Mon 14:00, Fri 21:00). Nine
+       summaries sat unmirrored on 14DEC26 until that sweep named them.
+
+       07:20, after the daily SITREP's push (06:00) and its deploy have settled,
+       so the page it mirrors is being served. It is daily rather than immediate
+       because a piece pushed a minute ago may not be served yet, and the mirror
+       correctly refuses one that is not.
+
+       One dict: the schedule is once a day, every day. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>7</integer>
+    <key>Minute</key>
+    <integer>20</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>WorkingDirectory</key>
+  <string>/Users/prh/Developer/huffmanwrites</string>
+  <key>StandardOutPath</key>
+  <string>/Users/prh/Library/Logs/vault-sync.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/prh/Library/Logs/vault-sync.err.log</string>
+</dict>
+</plist>

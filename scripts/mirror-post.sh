@@ -35,9 +35,27 @@ JOB="mirror-post"
 . "$REPO/scripts/publish-report.sh"
 
 usage() {
-  echo "usage: $(basename "$0") <path relative to the repo root, e.g. content/posts/essays/<slug>.md>" >&2
+  echo "usage: $(basename "$0") [--model] <path relative to the repo root, e.g. content/posts/essays/<slug>.md>" >&2
+  echo "  --model  run the translate session instead of the deterministic mirror" >&2
+  echo "           (needed only when the vault already holds an entry to merge)" >&2
   exit "${1:-2}"
 }
+
+# The deterministic mirror is the default: for a published article the entry is
+# the body with a heading and a Source line, which a script writes exactly and a
+# model wrote in about thirty seconds, sometimes leaving the archive step
+# half-done. `--model` is for the merge case, where the entry exists and a person
+# wants the session rather than a refusal.
+MIRROR_MODEL="${MIRROR_MODEL:-0}"
+export MIRROR_MODEL
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -h|--help) usage 0 ;;
+    --model) MIRROR_MODEL=1; shift ;;
+    -*) usage 2 ;;
+    *) break ;;
+  esac
+done
 
 [ "$#" -eq 1 ] || usage
 case "$1" in

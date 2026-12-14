@@ -81,6 +81,7 @@ drel = load("digest-release")
 ilw = load("is-last-weekday")
 nsw = load("nord-stream-watch")
 ew = load("essay-watch")
+ma = load("mirror-article")
 
 EM = "\u2014"
 
@@ -3410,6 +3411,22 @@ class TestVaultCurrencyRules(unittest.TestCase):
             sys.argv = old
         return rc, buf.getvalue()
 
+    def invoke_split(self, *extra):
+        """(rc, stdout, stderr) — for the mode whose channels mean different things."""
+        import io
+        import contextlib
+        out, err = io.StringIO(), io.StringIO()
+        old = sys.argv
+        sys.argv = ["check-vault-currency.py",
+                    "--content", str(self.content),
+                    "--vault", str(self.vault), *extra]
+        try:
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                rc = cvc.main()
+        finally:
+            sys.argv = old
+        return rc, out.getvalue(), err.getvalue()
+
     def test_a_post_with_a_counterpart_passes(self):
         self.post("posts/sitrep-2026-10-09.md", date="2026-10-09")
         self.vault_file("archive/sitrep-2026-10-09.md")
@@ -3494,6 +3511,33 @@ class TestVaultCurrencyRules(unittest.TestCase):
         rc, out = self.invoke()
         self.assertEqual(rc, 0, out)
         self.assertIn("coverage: 0 posts", out)
+
+    def test_list_prints_only_the_missing_paths(self):
+        # The machine-readable form `vault-sync` consumes: stdout is the caller's
+        # channel, so it carries paths and nothing else, while the human sentence
+        # and the coverage count go to stderr. A caller that had to parse a
+        # sentence would be a second definition of the defect.
+        self.post("posts/missing-a.md", date="2026-10-09")
+        self.post("posts/missing-b.md", date="2026-10-09")
+        self.post("posts/present.md", date="2026-10-09")
+        self.vault_file("wiki/articles/present.md")
+        rc, out, err = self.invoke_split("--list")
+        self.assertEqual(rc, 1, out + err)
+        lines = [ln for ln in out.splitlines() if ln.strip()]
+        self.assertEqual(len(lines), 2, out)
+        for line in lines:
+            self.assertTrue(line.endswith(".md"), line)
+            self.assertIn("posts/", line)
+        self.assertNotIn("no file in the vault has stem", out)
+        self.assertIn("coverage: 3 posts", err)
+
+    def test_list_prints_nothing_when_every_post_has_a_counterpart(self):
+        self.post("posts/present.md", date="2026-10-09")
+        self.vault_file("wiki/articles/present.md")
+        rc, out, err = self.invoke_split("--list")
+        self.assertEqual(rc, 0, out + err)
+        self.assertEqual(out.split(), [])
+        self.assertIn("coverage: 1 posts", err)
 
     def test_the_weekly_job_runs_the_vault_check(self):
         # A gate nobody runs is a gate that does not exist; this one must be in
@@ -6104,6 +6148,13 @@ class TestMirrorTreeVerdict(unittest.TestCase):
             (self.sb / rel).mkdir(parents=True)
         (self.sb / "wiki/index.md").write_text("# Index\n\n## Recent Highlights\n",
                                                encoding="utf-8")
+        # The entry exists, so `publish_simplebrain` takes its model path: merging
+        # an existing note is the one mirror step that is not mechanical, and it is
+        # the branch these tests are about. The deterministic path has its own
+        # class (`TestMirrorArticle`).
+        (self.sb / "wiki/articles").mkdir(parents=True, exist_ok=True)
+        (self.sb / f"wiki/articles/{self.SLUG}.md").write_text(
+            "# Earlier\n", encoding="utf-8")
         (self.sb / ".gitignore").write_text("raw/*\n", encoding="utf-8")
         self.git("init", "-q")
         self.git("config", "user.email", "t@example.invalid")
@@ -6201,6 +6252,297 @@ class TestMirrorTreeVerdict(unittest.TestCase):
         self.assertIn("this run left untracked files behind", log)
         self.assertIn("leftover.md", log)
         self.assertIn("alerted", self.alert_log.read_text(encoding="utf-8"))
+
+
+# --------------------------------------------------------------------------
+class TestMirrorArticle(unittest.TestCase):
+    """`scripts/mirror-article.py` — the deterministic mirror.
+
+    The model was doing five mechanical steps for a published article (copy the
+    raw file, write the entry, add the highlights line, move the raw copy to
+    `archive/`, commit) at about thirty seconds a piece, and it forgot the archive
+    staging often enough that the shell grew a repair step for it. Measured
+    14DEC26: nine hand-published summaries, five minutes of model calls. The
+    output here is byte-for-byte what the vault already holds, written by a script.
+
+    Every input is a `tempfile` tree: a scratch site repo and a scratch vault, so
+    no test touches ~/SimpleBrain and none depends on the real content.
+    """
+
+    SLUG = "the-candle-and-the-dark"
+
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(prefix="mirror-article-"))
+        self.addCleanup(shutil.rmtree, self.tmp, ignore_errors=True)
+        self.repo = self.tmp / "repo"
+        self.vault = self.tmp / "vault"
+        (self.repo / "content/posts/essays").mkdir(parents=True)
+        self.article = self.repo / "content/posts/essays" / f"{self.SLUG}.md"
+        self.article.write_text(
+            "---\n"
+            "title: The Candle and the Dark\n"
+            "subtitle: On Small Lights\n"
+            "date: 2026-11-08T00:00:00-06:00\n"
+            "draft: false\n"
+            "---\n"
+            "\n"
+            "The body, verbatim.\n"
+            "\n"
+            "*PRH | [huffmanwrites.org](https://www.huffmanwrites.org) | © Philip Huffman*\n",
+            encoding="utf-8")
+        for rel in ("wiki/articles", "archive", "images"):
+            (self.vault / rel).mkdir(parents=True)
+        (self.vault / "wiki/index.md").write_text(
+            "# Wiki Index\n\n# Recent Highlights\n"
+            + "".join(f"- [old-{n}](articles/old-{n}.md)\n" for n in range(7)),
+            encoding="utf-8")
+        (self.vault / ".gitignore").write_text("raw/*\n", encoding="utf-8")
+        self.git(self.repo, "init", "-q")
+        self.git(self.repo, "config", "user.email", "t@example.invalid")
+        self.git(self.repo, "config", "user.name", "Test")
+        self.git(self.repo, "add", "-A")
+        self.git(self.repo, "commit", "-q", "-m", "seed")
+        self.git(self.vault, "init", "-q")
+        self.git(self.vault, "config", "user.email", "t@example.invalid")
+        self.git(self.vault, "config", "user.name", "Test")
+        self.git(self.vault, "add", "-A")
+        self.git(self.vault, "commit", "-q", "-m", "seed")
+        # The mirror pushes. A bare remote keeps that step real rather than
+        # stubbed: the push is part of the verdict.
+        remote = self.tmp / "remote.git"
+        subprocess.run(["git", "init", "-q", "--bare", str(remote)], check=True)
+        self.git(self.vault, "remote", "add", "origin", str(remote))
+        self.git(self.vault, "push", "-q", "-u", "origin", "HEAD")
+
+    def git(self, repo, *args):
+        return subprocess.run(["git", "-C", str(repo), *args], check=True,
+                              capture_output=True, text=True)
+
+    def run_mirror(self, **kwargs):
+        return ma.mirror(self.repo, self.vault,
+                         kwargs.pop("article", f"content/posts/essays/{self.SLUG}.md"),
+                         **{"guards": False, **kwargs})
+
+    def entry(self):
+        return (self.vault / "wiki/articles" / f"{self.SLUG}.md").read_text(
+            encoding="utf-8")
+
+    def test_the_entry_is_the_body_under_its_title_and_a_source_line(self):
+        self.run_mirror()
+        entry = self.entry()
+        self.assertTrue(entry.startswith("# The Candle and the Dark\n"))
+        self.assertIn("### On Small Lights\n", entry)
+        self.assertIn("The body, verbatim.", entry)
+        self.assertIn("© Philip Huffman", entry,
+                      "the body was condensed instead of copied verbatim")
+        self.assertIn(f"Source: huffmanwrites.org/posts/essays/{self.SLUG}/", entry)
+        self.assertNotIn("draft:", entry, "frontmatter leaked into the entry")
+        self.assertNotIn("date:", entry)
+
+    def test_the_archived_copy_is_the_published_file_with_its_frontmatter(self):
+        # The archive is the vault's provenance for the entry: the file the site
+        # shipped, frontmatter and all. A translated copy would lose the evidence.
+        self.run_mirror()
+        self.assertEqual(
+            (self.vault / "archive" / f"{self.SLUG}.md").read_bytes(),
+            self.article.read_bytes())
+
+    def test_the_highlight_line_goes_on_top_and_the_list_stays_at_seven(self):
+        self.run_mirror()
+        index = (self.vault / "wiki/index.md").read_text(encoding="utf-8")
+        lines = index.splitlines()
+        start = lines.index("# Recent Highlights") + 1
+        while not lines[start].strip():
+            start += 1
+        bullets = []
+        for line in lines[start:]:
+            if not line.startswith("- "):
+                break
+            bullets.append(line)
+        self.assertEqual(bullets[0], f"- [{self.SLUG}](articles/{self.SLUG}.md)")
+        self.assertEqual(len(bullets), 7)
+        self.assertNotIn("- [old-6](articles/old-6.md)", index,
+                         "the oldest highlight was not pruned")
+
+    def test_it_commits_only_the_three_paths_it_wrote(self):
+        # A vault with someone else's work in progress must not have it swept into
+        # a mirror commit.
+        (self.vault / "wiki/stray.md").write_text("x\n", encoding="utf-8")
+        self.run_mirror()
+        files = self.git(self.vault, "show", "--name-only", "--format=",
+                         "HEAD").stdout.split()
+        self.assertEqual(sorted(files), sorted([
+            f"wiki/articles/{self.SLUG}.md", "wiki/index.md",
+            f"archive/{self.SLUG}.md"]))
+        self.assertIn("wiki/stray.md",
+                      self.git(self.vault, "status", "--porcelain").stdout)
+
+    def test_an_existing_entry_is_refused_rather_than_overwritten(self):
+        (self.vault / "wiki/articles" / f"{self.SLUG}.md").write_text(
+            "# Earlier\n", encoding="utf-8")
+        with self.assertRaises(ma.Refused):
+            self.run_mirror()
+        self.assertEqual(
+            (self.vault / "wiki/articles" / f"{self.SLUG}.md").read_text(),
+            "# Earlier\n")
+
+    def test_an_article_outside_content_posts_is_refused(self):
+        (self.repo / "content/now.md").write_text("---\ntitle: Now\n---\nx\n",
+                                                  encoding="utf-8")
+        with self.assertRaises(ma.Refused):
+            self.run_mirror(article="content/now.md")
+
+    def test_an_index_without_the_highlights_heading_is_refused(self):
+        (self.vault / "wiki/index.md").write_text("# Wiki Index\n", encoding="utf-8")
+        with self.assertRaises(ma.Refused):
+            self.run_mirror()
+        self.assertFalse((self.vault / "wiki/articles" / f"{self.SLUG}.md").exists(),
+                         "a refused run left an entry behind")
+
+    def test_a_dry_run_writes_nothing(self):
+        report = self.run_mirror(dry_run=True)
+        self.assertIn("The body, verbatim.", report["entry"])
+        self.assertFalse((self.vault / "wiki/articles" / f"{self.SLUG}.md").exists())
+        self.assertFalse((self.vault / "archive" / f"{self.SLUG}.md").exists())
+        index_lines = report["index"].splitlines()
+        start = index_lines.index("# Recent Highlights") + 1
+        while not index_lines[start].strip():
+            start += 1
+        self.assertEqual(index_lines[start],
+                         f"- [{self.SLUG}](articles/{self.SLUG}.md)")
+
+    def test_guards_refuse_an_article_that_is_not_committed(self):
+        self.article.write_text(self.article.read_text() + "\nLate edit.\n",
+                                encoding="utf-8")
+        with self.assertRaises(ma.Refused):
+            self.run_mirror(guards=True)
+
+    def test_guards_refuse_an_untracked_article(self):
+        (self.repo / "content/posts/essays/new.md").write_text(
+            "---\ntitle: New\n---\nx\n", encoding="utf-8")
+        with self.assertRaises(ma.Refused):
+            self.run_mirror(article="content/posts/essays/new.md", guards=True)
+
+    def test_publish_simplebrain_mirrors_without_a_model(self):
+        # The default path must not reach for `claude` at all: PATH here has no
+        # such binary, so a regression that reintroduced the session would fail
+        # this test with "claude: command not found" and a nonzero verdict.
+        driver = (
+            "set -uo pipefail\n"
+            'REPO="$1"; SB="$2"; OUT_LOG="$3"; ERR_LOG="$4"\n'
+            'JOB="test-mirror"\n'
+            '. "$REPO/scripts/publish-report.sh"\n'
+            'report_model_env() { :; }\n'
+            f'publish_simplebrain "content/posts/essays/{self.SLUG}.md" "$SB"\n'
+            'echo "rc=$?"\n'
+        )
+        scripts = self.repo / "scripts"
+        scripts.mkdir()
+        shutil.copy(SCRIPTS / "publish-report.sh", scripts / "publish-report.sh")
+        shutil.copy(SCRIPTS / "mirror-article.py", scripts / "mirror-article.py")
+        (scripts / "alert-failure.sh").write_text("#!/bin/bash\nexit 0\n")
+        (scripts / "alert-failure.sh").chmod(0o755)
+        out_log = self.tmp / "run.log"
+        out_log.touch()
+        env = dict(os.environ)
+        env["PATH"] = "/usr/bin:/bin:/usr/sbin:/sbin"   # no claude
+        env.pop("REPORT_SKIP_SIMPLEBRAIN", None)
+        env.pop("MIRROR_MODEL", None)
+        out = subprocess.run(
+            ["/bin/bash", "-c", driver, "driver", str(self.repo), str(self.vault),
+             str(out_log), str(self.tmp / "run.err")],
+            capture_output=True, text=True, env=env)
+        log = out_log.read_text(encoding="utf-8")
+        self.assertIn("rc=0", out.stdout, log + out.stderr)
+        self.assertIn("deterministic mirror finished (exit 0)", log)
+        self.assertTrue((self.vault / "wiki/articles" / f"{self.SLUG}.md").is_file())
+        self.assertIn(self.SLUG,
+                      (self.vault / "wiki/index.md").read_text(encoding="utf-8"))
+
+
+# --------------------------------------------------------------------------
+class TestVaultSync(unittest.TestCase):
+    """`com.huffmanwrites.vault-sync` — the daily mirror of what the vault is missing.
+
+    Exists because a piece published BY HAND never enters `publish_article`, where
+    the mirror lives, and the only other watcher is the weekly sweep (Mon 14:00,
+    Fri 21:00). On 14DEC26 nine summaries were published by hand and the Monday
+    sweep named them four hours later; a Friday publish would have waited two and
+    a half days. The repo's rule is that a condition needing a fix gets a job that
+    fixes it, not a banner asking a person to do it again.
+
+    The wiring is what is asserted here (the runner's own text, comments stripped),
+    plus one executed no-op run against a scratch log directory, which is the path
+    every ordinary morning takes.
+    """
+
+    def setUp(self):
+        self.runner_path = SCRIPTS / "vault-sync-runner.sh"
+        self.text = self.runner_path.read_text(encoding="utf-8")
+        self.code = "\n".join(ln for ln in self.text.splitlines()
+                              if not ln.lstrip().startswith("#"))
+
+    def test_it_consumes_the_gates_list_mode_rather_than_its_own_predicate(self):
+        self.assertIn("check-vault-currency.py --list", self.code)
+        self.assertNotIn("rglob", self.code)
+        self.assertNotIn("wiki/articles", self.code,
+                        "the runner writes vault paths itself instead of calling "
+                         "the mirror")
+
+    def test_each_miss_is_mirrored_with_the_live_check(self):
+        self.assertIn("mirror-article.py", self.code)
+        self.assertIn("--check-live", self.code)
+        self.assertIn('--vault "$VAULT"', self.code)
+
+    def test_the_run_is_capped_and_the_cap_is_injectable(self):
+        self.assertIn("VAULT_SYNC_CAP", self.code)
+        self.assertIn('if [ "$mirrored" -ge "$CAP" ]', self.code)
+
+    def test_a_deferred_piece_is_not_a_failure(self):
+        # verify-published's 1 (settled absence) and 3 (unconfirmed) are the
+        # expected state for a piece pushed an hour ago. The banner is for real
+        # failures only, or it becomes noise on a job that runs daily.
+        arm = self.code.split("1|3)", 1)[1].split(";;", 1)[0]
+        self.assertIn("deferred", arm)
+        self.assertIn("absent=", arm)
+        self.assertFalse(any(ln.strip().startswith("exit") for ln in arm.splitlines()),
+                         "a deferred piece exits the run as a failure")
+
+    def test_a_failed_mirror_alerts_and_exits_nonzero(self):
+        self.assertIn('"$ALERT" "$JOB" 1', self.code)
+        self.assertIn("exit 1", self.code)
+        self.assertIn("$failed_list", self.code)
+
+    def test_the_vault_push_happens_once_after_every_piece(self):
+        self.assertEqual(self.code.count('git -C "$VAULT" push'), 1)
+        self.assertLess(self.code.find("mirror-article.py"),
+                        self.code.find('git -C "$VAULT" push'))
+
+    def test_a_machine_without_the_vault_exits_zero(self):
+        self.assertIn('[ ! -d "$VAULT" ]', self.code)
+        self.assertLess(self.code.find('[ ! -d "$VAULT" ]'),
+                        self.code.find("check-vault-currency.py"))
+
+    def test_the_plist_is_one_daily_fire(self):
+        import plistlib
+        plist = plistlib.loads(
+            (SCRIPTS / "com.huffmanwrites.vault-sync.plist").read_bytes())
+        self.assertEqual(plist["Label"], "com.huffmanwrites.vault-sync")
+        schedule = plist["StartCalendarInterval"]
+        self.assertIsInstance(schedule, dict, "an array of dicts is for more than "
+                                              "one time a day")
+        self.assertEqual((schedule["Hour"], schedule["Minute"]), (7, 20))
+        self.assertNotIn("Weekday", schedule)
+        self.assertEqual(plist["ProgramArguments"][1],
+                         str(self.runner_path))
+
+    def test_the_skill_and_the_job_table_name_it(self):
+        # The four-file contract: a plist, a runner, a skill, and this class. A job
+        # nobody documented is a job whose next editor guesses.
+        self.assertTrue((REPO / "skills/vault-sync.md").is_file())
+        table = (REPO / "CLAUDE.md").read_text(encoding="utf-8")
+        self.assertIn("| `vault-sync` | Every day 07:20 |", table)
+        self.assertIn("skills/vault-sync.md", table)
 
 
 # --------------------------------------------------------------------------
