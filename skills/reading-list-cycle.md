@@ -6,7 +6,7 @@ month's reading-list concept at the end of this one, and publishes it.
 ## What it is for
 
 `/reading-list/` carries one concept a month, at most five summarized books
-chosen for it, a short reflection and a line of reason for each pick. The rule
+chosen for it, a short reflection and a paragraph arguing each pick's place. The rule
 the page states is that a month's concept is chosen at the end of the month
 before. That is a decision with a date attached, and nothing else in the repo
 would notice its absence: the page keeps rendering the old cycle, the build
@@ -23,7 +23,8 @@ stays green, and only `check-reading-list.py` prints a reminder in a weekly log.
    prints a brief naming the pool of summarized books and requiring the writer
    to read the summaries it picks. The writer writes one JSON file.
 3. **The runner validates it** against the builder's own rules (3–5 distinct
-   picks, real slugs, a note each, a real month, a reflection of 25+ words) plus
+   picks, real slugs, a real month, a 25+ word reflection, and a note of at least
+   25 words that argues the book's place) plus
    two the source file needs of its own: no quotation marks and no URLs in the
    prose. A failed attempt is retried once, then the run alerts and changes
    nothing.

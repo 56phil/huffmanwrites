@@ -51,6 +51,8 @@ SHA = REPO / "static" / "downloads" / "reading-list.sha256"
 SITE = "https://www.huffmanwrites.org"
 OWN_NAMES = {"Huffman", "Philip Huffman"}
 MIN_PICKS = 3
+NOTE_MIN_WORDS = 25
+NOTE_MAX_WORDS = 140
 MAX_PICKS = 5
 
 
@@ -146,8 +148,14 @@ def validate_cycle(cycle: dict) -> dict:
         if slug in seen:
             raise ValueError(f"{slug} is picked twice")
         seen.add(slug)
-        if not str(pick.get("note", "")).strip():
-            raise ValueError(f"{slug} has no note saying why it is here")
+        note = str(pick.get("note", "")).strip()
+        if not note:
+            raise ValueError(f"{slug} has no note arguing its place on the list")
+        words = len(note.split())
+        if words < NOTE_MIN_WORDS:
+            raise ValueError(
+                f"{slug}: the note is {words} words, and each note must argue "
+                f"the book's place in at least {NOTE_MIN_WORDS}")
     return cycle
 
 
@@ -216,7 +224,7 @@ def render_markdown(cycle: dict, entries: list[dict], generated: str) -> str:
         lines += [
             f"**[{entry['title']}]({SITE}{entry['url']})** — {entry['author']}",
             "",
-            f"*{entry['note']}*",
+            entry["note"],
             "",
         ]
     lines += [

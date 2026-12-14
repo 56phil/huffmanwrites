@@ -95,8 +95,8 @@ def prompt(target: str, output: str) -> str:
 
 The site summarizes books and publishes one short reading list a month: one
 concept, three to five of the summarized books that genuinely speak to it, a
-short reflection on the concept, and one line per book saying what it
-contributes. The concept for this month is yours to choose.
+short reflection on the concept, and a paragraph per book arguing for its
+place on that month's list. The concept for this month is yours to choose.
 
 The pool, and the only pool you may choose from (slug | title | author):
 
@@ -113,8 +113,10 @@ Rules, all of which are checked:
   person singular, plain declarative prose. No quotations, no statistics, no
   em dashes beyond one, and no sentence that ends with a preposition.
 - "picks": three to five, each an exact slug from the pool, no duplicates.
-- "note": 15 to 35 words on what that book contributes to the concept. No
-  quotations. No invented page numbers, names or dates.
+- "note": 55 to 90 words making the case for that book's place on THIS
+  month's list: why the concept needs it, what it adds that the others do not,
+  and where it sits in the reading order. A paragraph, not a description of the
+  book. No quotations. No invented page numbers, names or dates.
 
 Write only this JSON to {output}:
 

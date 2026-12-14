@@ -10929,6 +10929,12 @@ class TestReadingList(unittest.TestCase):
         picks[0] = dict(picks[0], note="")
         self.refused(self.cycle(picks=picks))
 
+    def test_a_one_line_note_is_refused(self):
+        # Each note argues the book's place, so a sentence is not enough.
+        picks = self.cycle()["picks"]
+        picks[0] = dict(picks[0], note="A discipline of returning.")
+        self.refused(self.cycle(picks=picks))
+
     def test_a_month_that_is_not_a_month_is_refused(self):
         self.refused(self.cycle(month="December 2026"))
 
@@ -10971,16 +10977,18 @@ class TestReadingListCycle(unittest.TestCase):
     def setUpClass(cls):
         cls.cycle = load("reading-list-cycle")
 
+    @staticmethod
+    def paragraph():
+        return " ".join(["This book earns its place because the month needs its argument,"] * 6)
+
     def candidate(self, **overrides):
         body = {
             "concept": "Attention",
             "reflection": " ".join(["Attention is the first act of love."] * 6),
             "picks": [
-                {"slug": "meditations-summary", "note": "A discipline of returning."},
-                {"slug": "pilgrim-at-tinker-creek-summary",
-                 "note": "A year spent looking closely."},
-                {"slug": "braiding-sweetgrass-summary",
-                 "note": "Reciprocity with the living world."},
+                {"slug": "meditations-summary", "note": self.paragraph()},
+                {"slug": "pilgrim-at-tinker-creek-summary", "note": self.paragraph()},
+                {"slug": "braiding-sweetgrass-summary", "note": self.paragraph()},
             ],
         }
         body.update(overrides)

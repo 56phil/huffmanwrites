@@ -507,9 +507,13 @@ main, .post-content, .entry-content {
     text-decoration-color: currentColor;
 }
 
+/* The note is the argument for the book, not a caption under it: it gets body
+   colour and body size, and the entry's own spacing separates it from the next
+   title. */
 .reading-list-note {
     display: block;
-    color: var(--secondary);
-    font-size: 0.95rem;
-    margin-top: 0.25rem;
+    color: var(--content);
+    font-size: 1rem;
+    line-height: 1.7;
+    margin-top: 0.6rem;
 }

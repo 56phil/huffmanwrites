@@ -24,6 +24,15 @@ Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
 
 ---
 
+### Content — 14DEC26 — Each pick on the reading list now argues its place
+
+- **The note under each book is a paragraph, not a sentence.** The brief now asks for 55 to 90 words making the case for that book's place on this month's list: why the concept needs it, what it adds that the others do not, and where it sits in the reading order. A description of the book is not the ask.
+- **January's four were rewritten by hand, because the model had written one-liners.** Berry as the foundation (soil and people as one question), Leopold as the criterion (the land ethic's test), Carson as the civic turn (the right to know, and its price), Kolbert as the ledger (the sixth extinction as the only one with a choice). Every claim comes from that book's own summary.
+- **The rules follow the shape.** `validate_cycle` refuses a note under 25 words as well as an empty one, so a collapsed note cannot publish; `TestReadingList` pins that a one-line note is refused, and the cycle tests now build paragraph-length notes. The PDF prints the notes upright rather than in italic, and the page styles them as body prose instead of caption text.
+- **Verified:** 21 tests green, `check-reading-list` at 4 picks, production build clean, desktop screenshot checked (notes at body colour and size), PDF now two pages with the arguments as paragraphs. Live PDF and page re-checked after the deploy.
+
+---
+
 ### Ops — 14DEC26 — The month-end concept decision is now a job
 
 - **`com.huffmanwrites.reading-list-cycle` runs on the last day of each month at 23:50 and publishes the next month's list.** launchd has no "last day", so the plist offers days 28–31 as four dictionaries and `scripts/reading-list-cycle.py --check` exits 3 on the three that are not the end. A missed fire is caught on the first three days of the following month, but only while the source file has not been rotated, so a current cycle is never replaced by a second decision.
