@@ -134,7 +134,11 @@ HRC=$?
 hugo --gc --minify --quiet >> "$OUT_LOG" 2>&1
 B1=$?
 TMPD="$(mktemp -d)"
-hugo --gc --minify --buildDrafts --destination "$TMPD" --quiet >> "$OUT_LOG" 2>&1
+# `--buildFuture` is load-bearing: a draft for Friday is dated Friday 07:00, which
+# is future-dated when this runs on Thursday, and `buildFuture: false` drops it from
+# the draft build too. Measured 14DEC26: `--buildDrafts` alone rendered nothing for
+# running-bill-2026-12-18.md, so the build "passed" without ever rendering the draft.
+hugo --gc --minify --buildDrafts --buildFuture --destination "$TMPD" --quiet >> "$OUT_LOG" 2>&1
 B2=$?
 set -e
 rm -rf "$TMPD"

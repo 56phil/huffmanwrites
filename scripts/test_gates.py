@@ -11396,6 +11396,9 @@ class TestRunningBillDraft(unittest.TestCase):
         self.assertNotIn("git push", code)
         self.assertIn("--buildDrafts", code,
                       "the draft is never rendered, so a broken one passes")
+        self.assertIn("--buildFuture", code,
+                      "a draft dated Friday is future-dated on Thursday, and "
+                      "--buildDrafts alone renders nothing for it")
         self.assertIn("running-bill-draft.py --validate", code)
         # The two prose checkers are the only scripts the writer may run.
         grant = code.split("--allowedTools", 1)[1].split("\n", 1)[0]

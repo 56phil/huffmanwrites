@@ -117,12 +117,17 @@ CLAUDE.md, "Things to know before editing the Weekly Satire job").
    `check-links.py --online --titles --file`,
    `check-quote-names.py --online --file`,
    `check-report-frontmatter.py --file`, `check-hero-paths.py`.
-5. Build twice: `hugo --gc --minify`, then `hugo --buildDrafts --destination
-   <tmp>` with the draft render, which is how a `draft: true` slip is caught.
+5. Build twice: `hugo --gc --minify`, then
+   `hugo --buildDrafts --buildFuture --destination <tmp>` with the draft render,
+   which is how a `draft: true` slip is caught.
    **A future `date:` drops the page from both builds**, `--buildDrafts`
    included, because `buildFuture` is false: on 11DEC26 a draft stamped 15:00
-   rendered nothing at 14:15 and the failure looked like a missing file. Stamp
-   the draft in the past, and set the real date at publish.
+   rendered nothing at 14:15 and the failure looked like a missing file. Two
+   ways out, and the Thursday job takes the first: pass `--buildFuture` with
+   `--buildDrafts` so the future-dated draft renders (measured 14DEC26 —
+   `running-bill-2026-12-18.md` renders with the flag and not without it), or
+   stamp the draft in the past and set the real date at publish. A build that
+   reports OK while rendering nothing is the failure this step exists for.
 6. Push, verify the page serves its own title
    (`scripts/verify-published.py --article <path>`), then mirror with
    `scripts/mirror-post.sh <path>`.
