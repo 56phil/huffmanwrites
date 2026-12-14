@@ -480,6 +480,15 @@ main, .post-content, .entry-content {
     margin: 0;
 }
 
+/* A rule between the reflection and the first title: the reflection is the
+   month's argument, the list is the month's shelf, and the line says the
+   argument has finished without pretending the page has ended. */
+.reading-list-rule {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 2.25rem 0 1.75rem;
+}
+
 .reading-list-cta {
     margin: 1.5rem 0 2rem;
 }

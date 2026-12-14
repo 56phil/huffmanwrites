@@ -219,6 +219,8 @@ def render_markdown(cycle: dict, entries: list[dict], generated: str) -> str:
         "",
         cycle["reflection"],
         "",
+        "---",
+        "",
     ]
     for entry in entries:
         lines += [

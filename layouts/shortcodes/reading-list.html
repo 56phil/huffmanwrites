@@ -3,6 +3,7 @@
 {{- $cycle := .cycle }}
 <p class="reading-list-concept">{{ $cycle.concept }}</p>
 <p class="reading-list-reflection">{{ $cycle.reflection }}</p>
+<hr class="reading-list-rule">
 <ul class="reading-list">
 {{- range .entries }}
 <li class="reading-list-entry"><a href="{{ .url }}">{{ .title }}</a> &mdash; {{ .author }}<span class="reading-list-note">{{ .note }}</span></li>
