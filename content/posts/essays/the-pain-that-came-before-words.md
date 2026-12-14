@@ -15,9 +15,11 @@ hero_alt: "A classical marble bust emerging from a dark room, eyes closed and he
 hero_caption: "The wound is not visible from the outside, which is why it goes unrecognized for so long."
 ---
 
-I have lived with this, and I did not learn its name from a paper. I learned it the way most people do, from someone else who had it, and then spent years finding out that the thing had a discoverer, a physiology, and a treatment.
+I learned about this the hard way, from the inside. For years I had no idea what was happening to me: no name for it, no mechanism that explained it, nothing that made the experience make sense. All I knew was the pain, that it was debilitating, and that I could not stop it.
 
-The discoverer is William Dodson, a psychiatrist who has been in practice long enough to have been trained on drugs that most of his younger colleagues have never prescribed. He calls himself a clinician rather than a researcher, and that distinction turns out to carry the whole argument. A researcher can only study what can be counted and repeated. A clinician sits in a room with a thousand people and notices that they keep saying the same thing. Rejection sensitivity dysphoria came out of the second kind of noticing. The words were already in his training, where they described a hallmark of treatment-resistant depression; what he recognized was that his ADHD patients were describing the same thing, and he gave them the term.
+What I did not know was that it had a discoverer, a physiology, and a treatment.
+
+That man is William Dodson, a psychiatrist who has been in practice long enough to have been trained on drugs that most of his younger colleagues have never prescribed. He calls himself a clinician rather than a researcher, and that distinction turns out to carry the whole argument. A researcher can only study what can be counted and repeated. A clinician sits in a room with a thousand people and notices that they keep saying the same thing. Rejection sensitivity dysphoria came out of the second kind of noticing. The words were already in his training, where they described a hallmark of treatment-resistant depression; what he recognized was that his ADHD patients were describing the same thing, and he gave them the term.
 
 The interview is eighty-one minutes, conducted by the ADHD Chatter Podcast, and it is the most useful account of the subject I have encountered. What follows is a summary of his argument, not medical advice.
 
@@ -87,7 +89,7 @@ The child is never left alone with a problem that nobody has taught them to solv
 
 ## What I take from it
 
-I have had episodes of this that were debilitating, and the interview gave me two things I did not have before. The first is a mechanism, which is worth more than sympathy: the reaction is not a verdict on my character, it is a response to a perceived withdrawal, and it has a shape that can be predicted even when it cannot be prevented. The second is the reframing of the deficit. I have spent a long time treating my attention as something broken that ought to be repaired. Dodson's question, whether I have ever found something I could not do once I was genuinely engaged, is a better description of my life than any diagnostic criterion I have read.
+Having lived with this for years without a name for it, I took two things from the interview that I did not have before. The first is a mechanism, which is worth more than sympathy: the reaction is not a verdict on my character, it is a response to a perceived withdrawal, and it has a shape that can be predicted even when it cannot be prevented. The second is the reframing of the deficit. I have spent a long time treating my attention as something broken that ought to be repaired. Dodson's question, whether I have ever found something I could not do once I was genuinely engaged, is a better description of my life than any diagnostic criterion I have read.
 
 He is one clinician with a strong thesis, and the research on RSD outside ADHD is still unfinished. But the interview is worth the eighty-one minutes for the vocabulary alone, and for the sentence every reader with this condition needs to hear from someone who has watched a thousand cases: it ends, you survive it, and you are not the problem.
 

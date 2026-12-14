@@ -12,6 +12,17 @@
 
 ---
 
+### Content — 14DEC26 — Bill Dodson on RSD, made into a post Philip could publish
+
+- **Philip asked for a post from a video, and the subject is one he has lived through.** *The Psychiatrist Who Discovered RSD Explains How To Stop It*, ADHD Chatter Podcast, 81 minutes: Bill Dodson's account of rejection sensitivity dysphoria, from the definition through the argument against the executive-function-deficit model to the three-part message a child needs. `content/posts/essays/the-pain-that-came-before-words.md`, 2,207 words.
+- **Every figure is marked as his, because the transcript is auto-caption and no study was read at source.** The 20,000 corrective messages, the 70 per cent of ADHD third graders with no friend, the 90 to 95 per cent screening response, the IQ of 123 and the 30/30/40 medication response rates all appear as claims he cites. RSD's name is credited to his training in treatment-resistant depression rather than to invention, which is what he says and what the video title does not.
+- **Three quotations, each carrying a timestamp, because a caption is not a document.** "Today's audience does not applaud yesterday's performance" (32:50), "most people don't know what they want, but everybody knows what they regret" (36:29), "prevention, prevention, and more prevention" (67:42). Everything else is paraphrase.
+- **The disclosure is Philip's, at his instruction on 14DEC26, and it is placed where it does work.** The opening says he learned this from the inside and had no idea what was happening to him; the close says what the interview gave him.
+- **New plate 179 plus a gallery entry.** `179-rsd_16x9.webp` and `179-rsd_4x5.webp`, generated and graded onto `#131E39`; the 4:5 took three renders, two nude torsos and one without the gold seam the caption describes. The 181st gallery item crossed the 15-page boundary, so `content/gallery/page/16.md` came from `check-gallery-pages.py --fix`; without that stub every page-16 link 404s.
+- **Verified:** `check-report-frontmatter --file` publishable; 0 em-dashes; 0 sentence-final prepositions; `check-quotes` OK; `check-links --online --titles` 1 ok; `check-content-frontmatter` 404 files; `check-hero-paths` 618 paths; credo, retired, book-count and both corpus sweeps green; `hugo --gc --minify` 719 pages. Rendered in the build: hero, caption, table, home feed and gallery page 1 all correct.
+
+---
+
 ### Maintenance — December 14, 2026 — Published the weekly-satire report (automated)
 
 Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
