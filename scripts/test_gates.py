@@ -7866,6 +7866,18 @@ class TestCorpusGateWiring(unittest.TestCase):
         self.assertIn("check-quote-names.py", text)
         self.assertIn("--online", text)
 
+    def test_the_wording_gates_run_in_the_weekly_sweep(self):
+        # The credo, retired-shop and catalogue-count gates run in CI on every
+        # push, so a pushed change is covered. The weekly sweep is the only job
+        # that reads the tree as it stands on disk, and these three are the
+        # rules a content edit breaks silently: a draft that flips to published,
+        # a sentence that reverts to an older credo, a book that joins the
+        # catalogue without the three count statements moving.
+        text = (SCRIPTS / "corpus-gates.sh").read_text(encoding="utf-8")
+        for gate in ("check-credo.py", "check-retired.py", "check-book-count.py"):
+            with self.subTest(gate=gate):
+                self.assertIn(gate, text)
+
     def test_the_publish_tail_checks_the_frontmatter_a_layout_depends_on(self):
         # CI is too late for a job that pushes. A runner whose article omits
         # `lastmod` would commit, push, report every gate green, and fail the
