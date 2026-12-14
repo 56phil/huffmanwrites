@@ -1,6 +1,6 @@
 ---
 title: "Reading List"
-description: "Five books a month on one idea, chosen from the summaries on this site, with a short reflection and a downloadable PDF."
+description: "A few books on a single idea, chosen from the summaries on this site, with a short reflection and a downloadable PDF."
 date: 2026-12-14
 lastmod: 2026-12-14
 ShowToc: false
