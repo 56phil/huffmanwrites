@@ -12,6 +12,14 @@
 
 ---
 
+### Maintenance — 14DEC26 — The Monday sweep found two things, both fixed
+
+- **`check-quotes.py --online` caught the Orwell epigraph in `digest-for-october-17-2025.md`.** The block quote carried the Party slogan merged — "Who controls the past controls the future: who controls the present controls the past" — and Wikiquote, the page that line links, sets the sentence as Orwell wrote it, with "ran the Party slogan" between the clauses. The merged rendering appears nowhere on the page (tested on the fetched HTML, not from memory), so the quotation marks enclosed wording its source does not carry. The quote now prints his sentence, and a line under the attribution says the merged form is a common printing rather than his wording.
+- **The vault was nine summaries behind, and the Monday `vault-currency` gate was the only thing that could see it.** `cant-hurt-me`, `do-hard-things`, `every-day-is-a-gift`, `grit`, `option-b`, `deep-work`, `stolen-focus`, `give-and-take` and `range` were all published by hand today, so none entered `publish_article`, which is where the mirror lives. `scripts/mirror-post.sh` ran on each, one commit and push apiece in the vault (last: `a38a74b`). `check-vault-currency.py` now answers OK — 390 of 390.
+- **Verified:** `check-quotes --file --online` OK (2 attributions, both fetched); `check-emdashes --file` 2 counted, under the limit; `check-prepositions --check` ratchet green (the file's one sentence-final preposition is pre-rule); `check-vault-currency` 390 posts; vault tree clean and level with its origin; `hugo --gc --minify` 720 pages.
+
+---
+
 ### Content — 14DEC26 — Bill Dodson on RSD, made into a post Philip could publish
 
 - **Philip asked for a post from a video, and the subject is one he has lived through.** *The Psychiatrist Who Discovered RSD Explains How To Stop It*, ADHD Chatter Podcast, 81 minutes: Bill Dodson's account of rejection sensitivity dysphoria, from the definition through the argument against the executive-function-deficit model to the three-part message a child needs. `content/posts/essays/the-pain-that-came-before-words.md`, 2,207 words.
