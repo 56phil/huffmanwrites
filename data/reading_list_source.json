@@ -110,27 +110,27 @@
       "month": "2027-05",
       "concept": "Attention",
       "decided": "2026-12-14",
-      "reflection": "May is the month the light comes back, and with it everything that wants a piece of me. Attention is the only resource I have never learned to budget, and the one on which every other good thing depends. I want to spend the month on it: on what it means to be somewhere completely, on the difference between looking and seeing, on the evidence that hard thinking runs on a tank I can feel empty, on a system that keeps the day where I can reach it, and on the kindness that makes looking at myself bearable.",
+      "reflection": "May is the month the light comes back, and with it everything that wants a piece of me. Attention is the only resource I have never learned to budget, and the one on which every other good thing depends. I want to spend the month on it: on who is spending it for me, on what concentration actually is and how it is built, on the difference between looking and seeing, on the evidence that hard thinking runs on a tank I can feel empty, and on the kindness that makes looking at myself bearable.",
       "picks": [
         {
-          "slug": "power-of-now-summary",
-          "note": "Tolle opens the month with the claim everything else tests: that the present moment is the only place attention can actually land, and that most of the day is spent somewhere else. The book is repetitive and the metaphysics are not to everyone's taste, but the instruction is simple and checkable. Read him first, as the invitation."
+          "slug": "stolen-focus-summary",
+          "note": "Hari opens the month with the diagnosis, and it is deliberately not a self-help one. Attention is being degraded by forces with business models, from surveillance capitalism to device design, and a reader who treats the problem as personal discipline has accepted the framing that keeps the forces invisible. Read him first, because the rest of the month is practice, and practice is only honest once the theft is named."
+        },
+        {
+          "slug": "deep-work-summary",
+          "note": "Newport supplies the practice, which is the thing most books about attention leave out. Deep work is a trainable capacity rather than a talent, it is becoming rarer while becoming more valuable, and the four rules are concrete enough to schedule. Read him second, as the answer to what to do on a Monday when the diagnosis says the deck is stacked."
         },
         {
           "slug": "pilgrim-at-tinker-creek-summary",
-          "note": "Dillard is the practice, and the best writing on this shelf about what looking costs. A year watching one creek teaches her that attention is not a mood but a discipline with hours in it, and that seeing is a skill with a practice behind it. Read her second, as the proof that the claim survives contact with a Tuesday."
+          "note": "Dillard is the best writing on the shelf about what looking costs, and she belongs between the method and the accounting. A year spent watching one creek teaches her that attention is not a mood but a discipline with hours in it, and that seeing is a skill with a practice behind it. Read her third, as the proof that the claim survives contact with a Tuesday."
         },
         {
           "slug": "thinking-fast-and-slow-summary",
-          "note": "Kahneman supplies the accounting, because attention is not free. Deliberate thought is expensive, the budget is small, and most judgements run on cheap substitutes that feel like conclusions. Read him third, as the correction to any book that treats focus as a matter of will rather than of fuel."
-        },
-        {
-          "slug": "the-bullet-journal-method-summary",
-          "note": "Carroll is the system, and the month needs one. The bullet journal is a way of keeping the day's intentions where attention can reach them, and of reviewing rather than remembering. It is the least philosophical book here and the most likely to change a morning. Read him fourth, as the answer to what to do on Monday."
+          "note": "Kahneman supplies the accounting, because attention is not free. Deliberate thought is expensive, the budget is small, and most judgements run on cheap substitutes that feel like conclusions. Read him fourth, as the correction to any book that treats focus as a matter of will rather than of fuel."
         },
         {
           "slug": "radical-acceptance-summary",
-          "note": "Brach closes the month with the kindness that makes attention sustainable. Her argument that acceptance is not passivity but the condition for change belongs beside every other book here, because looking at yourself without mercy is a practice that ends quickly. Read her last, as the reason the month is not just a productivity programme."
+          "note": "Brach closes the month with the kindness that makes attention sustainable. Her argument that acceptance is not passivity but the condition for change sits beside every other book here, because looking at yourself without mercy is a practice that ends quickly. Read her last, as the reason the month is not just a productivity programme with better branding."
         }
       ]
     }
