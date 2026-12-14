@@ -45,7 +45,7 @@ Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
 ### Content — 14DEC26 — May reseated: Deep Work and Stolen Focus in, Tolle and Carroll out
 
 - **Philip asked for both new books on May's list, and the list was already full at five.** The month now reads: *Stolen Focus* (the diagnosis: attention is spent by design), *Deep Work* (the practice: concentration as a trainable capacity), *Pilgrim at Tinker Creek* (the seeing: attention with hours in it), *Thinking, Fast and Slow* (the accounting: effort is expensive), and *Radical Acceptance* (the mercy that keeps the practice alive).
-- **Two picks came out to keep the cap.** *The Power of Now* went because Dillard carries the presence argument with better writing and fewer metaphysics, and *The Bullet Journal Method* went because Newport carries the method, which is the slot the list needed most. The reflection was rewritten to name the theft before the practice, since Hari now opens the month.
+- **Two picks came out to keep the cap, and Philip confirmed the swap on 14DEC26.** *The Power of Now* went because Dillard carries the presence argument with better writing and fewer metaphysics, and *The Bullet Journal Method* went because Newport carries the method, which is the slot the list needed most. The cap stays at five as a standing rule rather than a per-month accommodation. The reflection was rewritten to name the theft before the practice, since Hari now opens the month.
 - **Verified:** `check-reading-list` green with four queued cycles; 27 reading-list tests green; prepositions ratchet clean on 440 files; production build clean; the page still reads `Reading List for January 2027 · Stewardship`.
 
 ---
