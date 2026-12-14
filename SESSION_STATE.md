@@ -24,6 +24,14 @@ Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
 
 ---
 
+### Content — 14DEC26 — March queued: Ambition, in a good light
+
+- **Philip set March's concept, ambition, and in a good light rather than a loud one.** The cycle is written and queued, not published: February stays next, March follows it, and January keeps the page. Five picks in the order a reader should take them: *The 7 Habits* (the moral architecture, character before tactics), *Mindset* (the engine, because ambition that cannot survive failure is a mood), *Grit* (the persistence and its critics), *Atomic Habits* (the hinge, where a standard becomes a Tuesday), and *The Obstacle Is the Way* (the oldest discipline, which February does not want and March does).
+- **The staging area became a queue.** One `next` slot could not hold two months, so the source now carries `upcoming`, a list of complete cycles in month order. `--prepared <month>` finds an entry by month, `--apply-prepared` promotes it and drops only that entry, and the runner prefers a queued cycle to the writer. `check-reading-list.py` validates every queued cycle, requires the months to run forward, and fails if the queue does not begin with the month after the current one; `TestReadingListCycle` was rewritten around it (13 tests: found by month, promotion keeps the rest, out-of-order refused, unqueued month refused).
+- **Verified:** `check-reading-list` green with the queue present; 25 tests green across the reading-list classes; production build clean; the page still reads `Reading List for January 2027 · Stewardship` with four entries. March's reflection is 95 words and every note is 70 or more.
+
+---
+
 ### Content — 14DEC26 — Can't Hurt Me summarized, and February reseated at five
 
 - **Frankl was already February's first pick.** Philip asked for "a second resilience book, Man's Search for Meaning"; it went into the prepared cycle when the month was written, so nothing was added twice. The reply says so rather than seating a duplicate slug, which the builder would have refused anyway.

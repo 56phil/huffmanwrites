@@ -79,17 +79,20 @@ def main() -> int:
         source_data = json.loads(builder.SOURCE.read_text(encoding="utf-8"))
     except (FileNotFoundError, json.JSONDecodeError):
         source_data = {}
-    nxt = source_data.get("next")
-    if nxt:
+    queue = source_data.get("upcoming") or []
+    for item in queue:
         try:
-            builder.validate_cycle(nxt)
-            builder.selected_entries(nxt)
+            builder.validate_cycle(item)
+            builder.selected_entries(item)
         except ValueError as exc:
             problems.append(f"the prepared cycle is invalid: {exc}")
-        if nxt.get("month") != month_after(cycle["month"]):
-            problems.append(
-                f"the prepared cycle is for {nxt.get('month')}, and the month "
-                f"after {cycle['month']} is {builder.next_month(cycle['month'])}")
+    months = [item.get("month") for item in queue]
+    if months != sorted(months) or len(set(months)) != len(months):
+        problems.append(f"the upcoming queue is not in month order: {months}")
+    if months and months[0] != month_after(cycle["month"]):
+        problems.append(
+            f"the queue starts at {months[0]}, and the month after "
+            f"{cycle['month']} is {month_after(cycle['month'])}")
 
     # The page renders this file, so it is the first thing that can drift.
     data = None

@@ -87,13 +87,14 @@ def pool() -> list[dict]:
     return builder().parse_entries()
 
 
-def prepared(source: Path = SOURCE) -> "dict | None":
-    """A cycle written ahead of its month, if the source carries one.
+def queued(source: Path = SOURCE) -> list[dict]:
+    """Cycles written ahead of their months, in the order they will be needed.
 
-    The month-end job decides a cycle, but a month can also be decided early:
-    `next` in the source is a complete cycle for the following month, and when
-    the job falls due for that month it applies this instead of asking the
-    writer. The page keeps rendering the current cycle until then.
+    `upcoming` is a queue rather than a slot: February can hold February's cycle
+    while March already holds March's, and the job applies whichever entry names
+    the month it is due for. Every entry is validated here, and the months must
+    run forward, so a queue left out of order fails at the gate rather than at
+    the boundary.
     """
     try:
         data = json.loads(source.read_text(encoding="utf-8"))
@@ -101,26 +102,41 @@ def prepared(source: Path = SOURCE) -> "dict | None":
         raise ValueError(f"{label(source)} is missing")
     except json.JSONDecodeError as exc:
         raise ValueError(f"{label(source)} is not valid JSON: {exc}")
-    nxt = data.get("next")
-    if not nxt:
-        return None
-    builder().validate_cycle(nxt)
-    builder().selected_entries(nxt)
-    return nxt
+    items = data.get("upcoming") or []
+    for cycle in items:
+        builder().validate_cycle(cycle)
+        builder().selected_entries(cycle)
+    months = [cycle["month"] for cycle in items]
+    if months != sorted(months) or len(set(months)) != len(months):
+        raise ValueError(f"the upcoming queue is not in month order: {months}")
+    return items
+
+
+def prepared(source: Path = SOURCE, month: str | None = None) -> "dict | None":
+    """The queued cycle for `month`, or the first one when no month is asked."""
+    items = queued(source)
+    if month is None:
+        return items[0] if items else None
+    for cycle in items:
+        if cycle["month"] == month:
+            return cycle
+    return None
 
 
 def apply_prepared(target: str, source: Path = SOURCE) -> str:
-    """Promote `next` to the current cycle, once, for the month it names."""
+    """Promote the queued cycle for `target`, and drop it from the queue."""
     data = json.loads(source.read_text(encoding="utf-8"))
-    nxt = data.get("next")
-    if not nxt:
-        raise ValueError("no prepared cycle in the source file")
-    if nxt["month"] != target:
-        raise ValueError(
-            f"the prepared cycle is for {nxt['month']}, and this run is for {target}")
-    builder().validate_cycle(nxt)
-    builder().selected_entries(nxt)
-    current = {k: nxt[k] for k in ("month", "concept", "decided", "reflection", "picks")}
+    items = data.get("upcoming") or []
+    match = next((cycle for cycle in items if cycle["month"] == target), None)
+    if match is None:
+        raise ValueError(f"no prepared cycle for {target}")
+    builder().validate_cycle(match)
+    builder().selected_entries(match)
+    current = {k: match[k] for k in
+               ("month", "concept", "decided", "reflection", "picks")}
+    rest = [cycle for cycle in items if cycle["month"] != target]
+    if rest:
+        current["upcoming"] = rest
     source.write_text(json.dumps(current, indent=2, ensure_ascii=False) + "\n",
                       encoding="utf-8")
     return current["concept"]
@@ -232,7 +248,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.prepared:
         try:
-            nxt = prepared()
+            nxt = prepared(month=args.prepared)
         except ValueError as exc:
             print(f"reading-list-cycle: {exc}", file=sys.stderr)
             return 1

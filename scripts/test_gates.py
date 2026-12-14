@@ -11062,28 +11062,40 @@ class TestReadingListCycle(unittest.TestCase):
         self.assertEqual(merged["month"], "2027-01")
         self.assertEqual(merged["decided"], date.today().isoformat())
 
-    def test_a_prepared_cycle_is_found_and_validated(self):
-        # February is written ahead of its month and must survive the same rules
-        # the writer's output does.
-        nxt = self.cycle.prepared()
-        self.assertIsNotNone(nxt)
-        self.assertEqual(len(nxt["picks"]), len(self.cycle.builder().selected_entries(nxt)))
-        self.assertTrue(3 <= len(nxt["picks"]) <= 5)
+    def base_cycle(self, month, concept, picks):
+        return {"month": month, "concept": concept, "decided": "2026-12-14",
+                "reflection": " ".join(["A month needs an argument of its own."] * 6),
+                "picks": picks}
 
-    def test_applying_a_prepared_cycle_promotes_it_and_drops_next(self):
+    def test_a_queued_cycle_is_found_by_month(self):
+        self.assertIsNotNone(self.cycle.prepared(month="2027-02"))
+        self.assertIsNotNone(self.cycle.prepared(month="2027-03"))
+
+    def test_applying_a_queued_cycle_promotes_it_and_keeps_the_rest(self):
+        picks = self.cycle.builder().load_cycle()["picks"]
+        queue = [self.base_cycle("2027-02", "Resilience", picks),
+                 self.base_cycle("2027-03", "Ambition", picks)]
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "source.json"
-            current = self.cycle.builder().load_cycle()
-            current["next"] = dict(current, month=self.cycle.next_month(current["month"]),
-                                   concept="Resilience")
-            source.write_text(json.dumps(current))
-            concept = self.cycle.apply_prepared(current["next"]["month"], source)
+            source.write_text(json.dumps(dict(self.base_cycle("2027-01", "Stewardship", picks),
+                                              upcoming=queue)))
+            concept = self.cycle.apply_prepared("2027-02", source)
             stored = json.loads(source.read_text())
         self.assertEqual(concept, "Resilience")
-        self.assertEqual(stored["month"], current["next"]["month"])
-        self.assertNotIn("next", stored)
+        self.assertEqual(stored["month"], "2027-02")
+        self.assertEqual([c["month"] for c in stored["upcoming"]], ["2027-03"])
 
-    def test_a_prepared_cycle_for_another_month_is_refused(self):
+    def test_a_queue_out_of_month_order_is_refused(self):
+        picks = self.cycle.builder().load_cycle()["picks"]
+        queue = [self.base_cycle("2027-03", "Ambition", picks),
+                 self.base_cycle("2027-02", "Resilience", picks)]
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source.json"
+            source.write_text(json.dumps({"month": "2027-01", "upcoming": queue}))
+            with self.assertRaises(ValueError):
+                self.cycle.queued(source)
+
+    def test_a_cycle_that_is_not_queued_is_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "source.json"
             source.write_text((REPO / "data" / "reading_list_source.json").read_text())

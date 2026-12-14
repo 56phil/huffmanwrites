@@ -21,32 +21,62 @@
   ],
   "month": "2027-01",
   "decided": "2026-12-14",
-  "next": {
-    "month": "2027-02",
-    "concept": "Resilience",
-    "decided": "2026-12-14",
-    "reflection": "February is the month the year starts to feel like work. The resolutions are old enough to have met resistance, and the weather in most of the country argues for staying down. I want to spend it on the thing that decides whether a plan survives contact with a bad week. Resilience is not a mood and not a motto; it is what a person does after the first failure, and whether they can do it again on Thursday. These five books are about that second attempt.",
-    "picks": [
-      {
-        "slug": "mans-search-for-meaning-summary",
-        "note": "Frankl is the foundation, because he refuses the easy version. Meaning is not found in comfort or in recovery, but in what a person decides to do with a situation that cannot be changed. He wrote from inside the worst conditions the century produced, and his claim that the last freedom is the choice of attitude is the sentence this month rests on. Read him first, before the books that make resilience sound like a skill."
-      },
-      {
-        "slug": "option-b-summary",
-        "note": "Sandberg and Grant supply the manual, the month's one book that tries to be practical. The three P's give a reader something to check their own account of a disaster against, and the Platinum Rule gives friends something to do. It is a memoir with a method attached, and the method is the useful half. Read it second, as the toolkit for the ordinary bad year."
-      },
-      {
-        "slug": "every-day-is-a-gift-summary",
-        "note": "Tammy Duckworth is the case study from inside the event, and the book this list was built around. A helicopter shot down, two legs lost, thirteen months at Walter Reed, and then a public life built on what the recovery taught her about the machinery of care. Where Sandberg describes the shape of grief, Duckworth shows the paperwork, the prosthetics and the rooms that were not built for her. Read it third, as the test of the method."
-      },
-      {
-        "slug": "cant-hurt-me-summary",
-        "note": "Goggins is the far edge, and the month needs it. A memoir of childhood abuse, three rounds of Hell Week and a body used as evidence, it argues that the limit the mind reports is not the body's limit. It is the most motivating book here and the one most likely to injure a reader who copies it. Read it fourth, for the accountability and the refusal to quit, and keep its pain tolerance at arm's length."
-      },
-      {
-        "slug": "do-hard-things-summary",
-        "note": "Magness closes the month as the corrective, because he takes the body seriously in a way Goggins does not. His argument that the push-through model mistakes a performance of strength for strength is the sentence the month needs after the far edge. The four pillars are a teaching structure rather than a trial, and the book is honest enough to be worth its place. Read it last, as the discipline that survives what the other four inspired."
-      }
-    ]
-  }
+  "upcoming": [
+    {
+      "month": "2027-02",
+      "concept": "Resilience",
+      "decided": "2026-12-14",
+      "reflection": "February is the month the year starts to feel like work. The resolutions are old enough to have met resistance, and the weather in most of the country argues for staying down. I want to spend it on the thing that decides whether a plan survives contact with a bad week. Resilience is not a mood and not a motto; it is what a person does after the first failure, and whether they can do it again on Thursday. These five books are about that second attempt.",
+      "picks": [
+        {
+          "slug": "mans-search-for-meaning-summary",
+          "note": "Frankl is the foundation, because he refuses the easy version. Meaning is not found in comfort or in recovery, but in what a person decides to do with a situation that cannot be changed. He wrote from inside the worst conditions the century produced, and his claim that the last freedom is the choice of attitude is the sentence this month rests on. Read him first, before the books that make resilience sound like a skill."
+        },
+        {
+          "slug": "option-b-summary",
+          "note": "Sandberg and Grant supply the manual, the month's one book that tries to be practical. The three P's give a reader something to check their own account of a disaster against, and the Platinum Rule gives friends something to do. It is a memoir with a method attached, and the method is the useful half. Read it second, as the toolkit for the ordinary bad year."
+        },
+        {
+          "slug": "every-day-is-a-gift-summary",
+          "note": "Tammy Duckworth is the case study from inside the event, and the book this list was built around. A helicopter shot down, two legs lost, thirteen months at Walter Reed, and then a public life built on what the recovery taught her about the machinery of care. Where Sandberg describes the shape of grief, Duckworth shows the paperwork, the prosthetics and the rooms that were not built for her. Read it third, as the test of the method."
+        },
+        {
+          "slug": "cant-hurt-me-summary",
+          "note": "Goggins is the far edge, and the month needs it. A memoir of childhood abuse, three rounds of Hell Week and a body used as evidence, it argues that the limit the mind reports is not the body's limit. It is the most motivating book here and the one most likely to injure a reader who copies it. Read it fourth, for the accountability and the refusal to quit, and keep its pain tolerance at arm's length."
+        },
+        {
+          "slug": "do-hard-things-summary",
+          "note": "Magness closes the month as the corrective, because he takes the body seriously in a way Goggins does not. His argument that the push-through model mistakes a performance of strength for strength is the sentence the month needs after the far edge. The four pillars are a teaching structure rather than a trial, and the book is honest enough to be worth its place. Read it last, as the discipline that survives what the other four inspired."
+        }
+      ]
+    },
+    {
+      "month": "2027-03",
+      "concept": "Ambition",
+      "decided": "2026-12-14",
+      "reflection": "March is the month the year gets serious. The resolutions have either become routines or been abandoned, and what remains is the question of what I am actually building. Ambition has a bad reputation because the loudest versions of it are about status. The useful version is quieter: it is the decision to make something that did not exist, to be answerable for it, and to keep answering after the first version fails. These five books are about that ambition, the kind that aims at a standard rather than an audience.",
+      "picks": [
+        {
+          "slug": "7-habits-summary",
+          "note": "Covey is the moral architecture of this month, and the reason the list starts with character rather than tactics. His argument that effectiveness runs inside out, from private victory to public, is the discipline that keeps ambition from becoming a performance. The habits are dated in places and the prose is earnest, but the claim that a life is built on principles rather than personality is the one that survives. Read him first, for the standard the other four serve."
+        },
+        {
+          "slug": "mindset-summary",
+          "note": "Dweck supplies the engine, because ambition that cannot survive failure is only a mood. Her fixed and growth mindsets explain why some people treat a setback as information and others as a verdict, and why praise for talent can make a person avoid the work that talent would require. Read her second, as the frame that makes the rest of the month learnable rather than innate."
+        },
+        {
+          "slug": "grit-summary",
+          "note": "Duckworth puts a number on the persistence the other books assume. Effort counted twice, deliberate practice compounding, and the honest caveat that grit overlaps conscientiousness and cannot carry a life alone. Read her third, as the evidence for why direction matters more than intensity, and notice that her own critics made the chapter better."
+        },
+        {
+          "slug": "atomic-habits-summary",
+          "note": "Clear is the practical hinge of the month, because ambition at the scale of a year turns into a schedule. Systems over goals, the identity behind the habit, and the two-minute rule are the machinery that converts a standard into a Tuesday. Read him fourth, as the answer to what the first three books ask a reader to do differently tomorrow morning."
+        },
+        {
+          "slug": "the-obstacle-is-the-way-summary",
+          "note": "Holiday closes the list with the oldest discipline, and after the year's most ambitious month it is the right correction. The obstacle is not what interrupts the work; it is the work. Read last, because a Roman practice is easier to hear as a method once the reader has a standard, a frame, the evidence and a system in hand."
+        }
+      ]
+    }
+  ]
 }

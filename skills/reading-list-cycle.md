@@ -79,17 +79,18 @@ checkers, built the artifacts, passed the gate, and left the tree unchanged.
 
 ## A month decided in advance
 
-`data/reading_list_source.json` may carry a `next` object: a complete cycle
-(month, concept, decided, reflection, picks) for the following month. When the
-job falls due for that month it runs `--prepared <month>`, promotes that cycle
-into the current fields and drops `next`, rather than asking the writer. The
-page keeps rendering the current cycle until the boundary, so a prepared
-February does not replace January in December.
+`data/reading_list_source.json` carries an `upcoming` queue of complete cycles
+(month, concept, decided, reflection, picks), in month order. When the job falls
+due for a month it runs `--prepared <month>`, promotes that entry into the
+current fields and drops it from the queue, rather than asking the writer. The
+page keeps rendering the current cycle until the boundary, so February and
+March can both be written in December without disturbing January.
 
-`check-reading-list.py` validates a prepared cycle like any other and fails if
-its month is not the month after the current one. `TestReadingListCycle` pins
-that a prepared cycle is found, promoted and removed, and that one naming the
-wrong month is refused.
+`check-reading-list.py` validates every queued cycle like any other, requires
+the months to run forward, and fails if the queue does not start with the month
+after the current one. `TestReadingListCycle` pins that a queued cycle is found by month, that
+promotion removes only that entry, that an out-of-order queue is refused, and
+that a month with no queued cycle is refused.
 
 ## Running it by hand
 
