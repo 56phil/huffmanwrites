@@ -20,5 +20,33 @@
     }
   ],
   "month": "2027-01",
-  "decided": "2026-12-14"
+  "decided": "2026-12-14",
+  "next": {
+    "month": "2027-02",
+    "concept": "Resilience",
+    "decided": "2026-12-14",
+    "reflection": "February is the month the year starts to feel like work. The resolutions are old enough to have met resistance, and the weather in most of the country argues for staying down. I want to spend it on the thing that decides whether a plan survives contact with a bad week. Resilience is not a mood and not a motto; it is what a person does after the first failure, and whether they can do it again on Thursday. These five books are about that second attempt.",
+    "picks": [
+      {
+        "slug": "mans-search-for-meaning-summary",
+        "note": "Frankl is the foundation, because he refuses the easy version. Meaning is not found in comfort or in recovery, but in what a person decides to do with a situation that cannot be changed. He wrote from inside the worst conditions the century produced, and his claim that the last freedom is the choice of attitude is the sentence this month rests on. Read him first, before the books that make resilience sound like a skill."
+      },
+      {
+        "slug": "option-b-summary",
+        "note": "Sandberg and Grant supply the manual, the month's one book that tries to be practical. The three P's give a reader something to check their own account of a disaster against, and the Platinum Rule gives friends something to do. It is a memoir with a method attached, and the method is the useful half. Read it second, as the toolkit for the ordinary bad year."
+      },
+      {
+        "slug": "every-day-is-a-gift-summary",
+        "note": "Tammy Duckworth is the case study from inside the event, and the book this list was built around. A helicopter shot down, two legs lost, thirteen months at Walter Reed, and then a public life built on what the recovery taught her about the machinery of care. Where Sandberg describes the shape of grief, Duckworth shows the paperwork, the prosthetics and the rooms that were not built for her. Read it third, as the test of the method."
+      },
+      {
+        "slug": "do-hard-things-summary",
+        "note": "Magness takes the body seriously, which the other four mostly do not. His argument that the push-through model mistakes a performance of strength for strength is the corrective this month needs, because resilience talk drifts easily into the glorification of grinding. The four pillars are a teaching structure rather than a trial, and the book is honest enough to be worth its place."
+      },
+      {
+        "slug": "the-obstacle-is-the-way-summary",
+        "note": "Holiday closes the list with the oldest version of the argument. The obstacle is not what interrupts the work; it is the work. Read last, because after Frankl's testimony and Duckworth's recovery, a Roman discipline is easier to hear as a practice than as a slogan, and the month ends with something a reader can do tomorrow morning."
+      }
+    ]
+  }
 }

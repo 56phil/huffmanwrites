@@ -77,6 +77,20 @@ Both were then re-run end to end with `READING_LIST_CYCLE_TODAY=2026-12-31
 READING_LIST_CYCLE_DRY=1`, which produced a validated cycle, passed both prose
 checkers, built the artifacts, passed the gate, and left the tree unchanged.
 
+## A month decided in advance
+
+`data/reading_list_source.json` may carry a `next` object: a complete cycle
+(month, concept, decided, reflection, picks) for the following month. When the
+job falls due for that month it runs `--prepared <month>`, promotes that cycle
+into the current fields and drops `next`, rather than asking the writer. The
+page keeps rendering the current cycle until the boundary, so a prepared
+February does not replace January in December.
+
+`check-reading-list.py` validates a prepared cycle like any other and fails if
+its month is not the month after the current one. `TestReadingListCycle` pins
+that a prepared cycle is found, promoted and removed, and that one naming the
+wrong month is refused.
+
 ## Running it by hand
 
 ```bash

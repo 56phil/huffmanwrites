@@ -87,6 +87,45 @@ def pool() -> list[dict]:
     return builder().parse_entries()
 
 
+def prepared(source: Path = SOURCE) -> "dict | None":
+    """A cycle written ahead of its month, if the source carries one.
+
+    The month-end job decides a cycle, but a month can also be decided early:
+    `next` in the source is a complete cycle for the following month, and when
+    the job falls due for that month it applies this instead of asking the
+    writer. The page keeps rendering the current cycle until then.
+    """
+    try:
+        data = json.loads(source.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise ValueError(f"{label(source)} is missing")
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{label(source)} is not valid JSON: {exc}")
+    nxt = data.get("next")
+    if not nxt:
+        return None
+    builder().validate_cycle(nxt)
+    builder().selected_entries(nxt)
+    return nxt
+
+
+def apply_prepared(target: str, source: Path = SOURCE) -> str:
+    """Promote `next` to the current cycle, once, for the month it names."""
+    data = json.loads(source.read_text(encoding="utf-8"))
+    nxt = data.get("next")
+    if not nxt:
+        raise ValueError("no prepared cycle in the source file")
+    if nxt["month"] != target:
+        raise ValueError(
+            f"the prepared cycle is for {nxt['month']}, and this run is for {target}")
+    builder().validate_cycle(nxt)
+    builder().selected_entries(nxt)
+    current = {k: nxt[k] for k in ("month", "concept", "decided", "reflection", "picks")}
+    source.write_text(json.dumps(current, indent=2, ensure_ascii=False) + "\n",
+                      encoding="utf-8")
+    return current["concept"]
+
+
 def prompt(target: str, output: str) -> str:
     books = pool()
     listing = "\n".join(
@@ -167,6 +206,10 @@ def main(argv: list[str] | None = None) -> int:
                         help="the file the brief tells the writer to produce")
     group.add_argument("--apply", nargs=2, metavar=("CANDIDATE", "MONTH"),
                        help="validate a candidate and write the source file")
+    group.add_argument("--prepared", metavar="MONTH",
+                       help="exit 0 when a prepared cycle exists for MONTH")
+    group.add_argument("--apply-prepared", metavar="MONTH",
+                       help="promote the prepared cycle for MONTH")
     group.add_argument("--emit-prose", metavar="FILE",
                        help="write the cycle's prose to FILE for the prose "
                             "checkers")
@@ -185,6 +228,28 @@ def main(argv: list[str] | None = None) -> int:
         if not args.output:
             parser.error("--prompt needs --output, the path the writer writes")
         print(prompt(args.prompt, args.output))
+        return 0
+
+    if args.prepared:
+        try:
+            nxt = prepared()
+        except ValueError as exc:
+            print(f"reading-list-cycle: {exc}", file=sys.stderr)
+            return 1
+        if nxt and nxt["month"] == args.prepared:
+            print(f"prepared {args.prepared} is {nxt['concept']}")
+            return 0
+        print(f"no prepared cycle for {args.prepared}")
+        return 3
+
+    if args.apply_prepared:
+        try:
+            concept = apply_prepared(args.apply_prepared)
+        except ValueError as exc:
+            print(f"reading-list-cycle: refused: {exc}", file=sys.stderr)
+            return 1
+        print(f"reading-list-cycle: applied the prepared cycle; "
+              f"{args.apply_prepared} is {concept}")
         return 0
 
     if args.emit_prose:

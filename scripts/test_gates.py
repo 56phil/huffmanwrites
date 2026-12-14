@@ -11062,6 +11062,34 @@ class TestReadingListCycle(unittest.TestCase):
         self.assertEqual(merged["month"], "2027-01")
         self.assertEqual(merged["decided"], date.today().isoformat())
 
+    def test_a_prepared_cycle_is_found_and_validated(self):
+        # February is written ahead of its month and must survive the same rules
+        # the writer's output does.
+        nxt = self.cycle.prepared()
+        self.assertIsNotNone(nxt)
+        self.assertEqual(len(nxt["picks"]), len(self.cycle.builder().selected_entries(nxt)))
+        self.assertTrue(3 <= len(nxt["picks"]) <= 5)
+
+    def test_applying_a_prepared_cycle_promotes_it_and_drops_next(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source.json"
+            current = self.cycle.builder().load_cycle()
+            current["next"] = dict(current, month=self.cycle.next_month(current["month"]),
+                                   concept="Resilience")
+            source.write_text(json.dumps(current))
+            concept = self.cycle.apply_prepared(current["next"]["month"], source)
+            stored = json.loads(source.read_text())
+        self.assertEqual(concept, "Resilience")
+        self.assertEqual(stored["month"], current["next"]["month"])
+        self.assertNotIn("next", stored)
+
+    def test_a_prepared_cycle_for_another_month_is_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = Path(tmp) / "source.json"
+            source.write_text((REPO / "data" / "reading_list_source.json").read_text())
+            with self.assertRaises(ValueError):
+                self.cycle.apply_prepared("2027-05", source)
+
     def test_the_brief_names_the_month_and_the_whole_pool(self):
         text = self.cycle.prompt("2027-01", "/tmp/c.json")
         self.assertIn("2027-01", text)

@@ -46,6 +46,11 @@ FIELDS = ("slug", "title", "author", "url", "note")
 MIN_PDF_BYTES = 8000
 
 
+def month_after(month: str) -> str:
+    year, mon = (int(part) for part in month.split("-"))
+    return f"{year + 1:04d}-01" if mon == 12 else f"{year:04d}-{mon + 1:02d}"
+
+
 def load_builder():
     spec = importlib.util.spec_from_file_location("build_reading_list", BUILDER)
     module = importlib.util.module_from_spec(spec)
@@ -66,6 +71,25 @@ def main() -> int:
         print("reading-list: fix data/reading_list_source.json, then rerun "
               "`python3 scripts/build-reading-list.py`")
         return 1
+
+    # A cycle written ahead of its month must still be a cycle, and it must be
+    # the month after this one: a prepared March left in place through February
+    # would be published by the job at the wrong boundary.
+    try:
+        source_data = json.loads(builder.SOURCE.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        source_data = {}
+    nxt = source_data.get("next")
+    if nxt:
+        try:
+            builder.validate_cycle(nxt)
+            builder.selected_entries(nxt)
+        except ValueError as exc:
+            problems.append(f"the prepared cycle is invalid: {exc}")
+        if nxt.get("month") != month_after(cycle["month"]):
+            problems.append(
+                f"the prepared cycle is for {nxt.get('month')}, and the month "
+                f"after {cycle['month']} is {builder.next_month(cycle['month'])}")
 
     # The page renders this file, so it is the first thing that can drift.
     data = None

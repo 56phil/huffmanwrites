@@ -24,6 +24,15 @@ Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
 
 ---
 
+### Content — 14DEC26 — February's list prepared: Resilience
+
+- **Philip named February's concept, resilience, and asked for Tammy Duckworth's memoir on it.** The cycle is written and stored, not published: `data/reading_list_source.json` carries a complete `next` block for 2027-02 while the current cycle stays January 2027 · Stewardship. The page still renders January, and the month-end job on 31JAN27 will promote the prepared cycle at the boundary instead of asking the writer.
+- **Five picks, each a different register.** Frankl (the foundation: meaning chosen inside what cannot be changed), *Option B* (the manual: the three P's and the Platinum Rule), *Every Day Is a Gift* (the testimony: a recovery with the paperwork and the prosthetics included), *Do Hard Things* (the body: the push-through model as a performance of strength), and *The Obstacle Is the Way* (the discipline: the oldest version of the argument). *Grit* was left off on purpose: its claim is about achievement, and two Duckworths on one list would read as a coincidence of surnames rather than an idea.
+- **`next` is a mechanism, not a convention.** `reading-list-cycle.py --prepared <month>` validates the block with the builder's own rules; `--apply-prepared` promotes it into the current fields and drops `next`; the runner tries that before touching the model. `check-reading-list.py` fails when a prepared cycle is invalid or is not for the month after the current one, and `TestReadingListCycle` pins the promotion, the removal, and the wrong-month refusal.
+- **Verified:** page still reads `Reading List for January 2027 · Stewardship` with four entries; `check-reading-list` green; 24 tests green across the reading-list classes; production build clean. February's reflection is 89 words, and every note is at least 60.
+
+---
+
 ### Content — 14DEC26 — Three resilience summaries added: Grit, Option B, Do Hard Things
 
 - **Chosen for popularity and for three different rooms of the same subject.** *Grit* (Duckworth, 2016) is the achievement-psychology case; *Option B* (Sandberg and Grant, 2017) is grief and recovery; *Do Hard Things* (Magness, 2022) is performance and the body. None was already on the shelf, and each argues something the other two do not, which is what makes them worth reading as a set rather than three books about "resilience".

@@ -86,47 +86,72 @@ fi
 TARGET="$(printf '%s\n' "$DUE_OUT" | awk '{print $2}')"
 log "deciding the $TARGET cycle"
 
-# --- The model is the dependency every AI job here has.
-. "$REPO/scripts/ollama-probe.sh"
-ollama_require "$JOB" "$OUT_LOG" || exit 1
-
-CANDIDATE="$(mktemp -t reading-list-cycle)"
-mv "$CANDIDATE" "$CANDIDATE.json"
-CANDIDATE="$CANDIDATE.json"
-
-PROMPT="$(python3 scripts/reading-list-cycle.py --prompt "$TARGET" --output "$CANDIDATE")"
-
-ATTEMPTS="${READING_LIST_CYCLE_ATTEMPTS:-2}"
-TRY=1
+# --- A month can be decided early. `next` in data/reading_list_source.json is a
+# --- complete cycle for the following month; when the job falls due for that
+# --- month it publishes that instead of asking the writer. The page keeps
+# --- rendering the current cycle until then, which is why a prepared February
+# --- does not replace January today.
 APPLIED=0
-while [ "$TRY" -le "$ATTEMPTS" ]; do
-  rm -f "$CANDIDATE"
+set +e
+PREP_OUT="$(python3 scripts/reading-list-cycle.py --prepared "$TARGET" 2>>"$ERR_LOG")"
+PREP_RC=$?
+set -e
+log "prepared cycle check (exit $PREP_RC): $PREP_OUT"
+if [ "$PREP_RC" -eq 0 ]; then
   set +e
-  claude -p "$PROMPT" \
-    -n "reading-list-cycle-$TARGET" \
-    --permission-mode acceptEdits \
-    --allowedTools "Read,Write,Glob,Grep" \
-    >> "$OUT_LOG" 2>> "$ERR_LOG"
-  RC=$?
+  APPLY_OUT="$(python3 scripts/reading-list-cycle.py --apply-prepared "$TARGET" 2>&1)"
+  APPLY_RC=$?
   set -e
-  log "writer attempt $TRY of $ATTEMPTS finished (exit $RC)"
-  if [ "$RC" -eq 0 ] && [ -f "$CANDIDATE" ]; then
-    set +e
-    APPLY_OUT="$(python3 scripts/reading-list-cycle.py --apply "$CANDIDATE" "$TARGET" 2>&1)"
-    APPLY_RC=$?
-    set -e
-    log "validation (exit $APPLY_RC): $APPLY_OUT"
-    if [ "$APPLY_RC" -eq 0 ]; then APPLIED=1; break; fi
+  log "applying the prepared cycle (exit $APPLY_RC): $APPLY_OUT"
+  if [ "$APPLY_RC" -eq 0 ]; then
+    APPLIED=1
+  else
+    log "the prepared cycle failed validation; falling back to the writer"
   fi
-  try_sleep="${READING_LIST_CYCLE_RETRY_SLEEP:-30}"
-  [ "$TRY" -lt "$ATTEMPTS" ] && log "attempt $TRY produced nothing usable; retrying in ${try_sleep}s" && sleep "$try_sleep"
-  TRY=$((TRY + 1))
-done
+fi
 
 if [ "$APPLIED" -ne 1 ]; then
-  log "no cycle could be validated for $TARGET; the list is unchanged"
-  "$ALERT" "$JOB" 1 "no valid cycle for $TARGET after $ATTEMPTS attempts; the reading list is unchanged. See $OUT_LOG" || true
-  exit 1
+  # --- The model is the dependency every AI job here has.
+  . "$REPO/scripts/ollama-probe.sh"
+  ollama_require "$JOB" "$OUT_LOG" || exit 1
+
+  CANDIDATE="$(mktemp -t reading-list-cycle)"
+  mv "$CANDIDATE" "$CANDIDATE.json"
+  CANDIDATE="$CANDIDATE.json"
+
+  PROMPT="$(python3 scripts/reading-list-cycle.py --prompt "$TARGET" --output "$CANDIDATE")"
+
+  ATTEMPTS="${READING_LIST_CYCLE_ATTEMPTS:-2}"
+  TRY=1
+  while [ "$TRY" -le "$ATTEMPTS" ]; do
+    rm -f "$CANDIDATE"
+    set +e
+    claude -p "$PROMPT" \
+      -n "reading-list-cycle-$TARGET" \
+      --permission-mode acceptEdits \
+      --allowedTools "Read,Write,Glob,Grep" \
+      >> "$OUT_LOG" 2>> "$ERR_LOG"
+    RC=$?
+    set -e
+    log "writer attempt $TRY of $ATTEMPTS finished (exit $RC)"
+    if [ "$RC" -eq 0 ] && [ -f "$CANDIDATE" ]; then
+      set +e
+      APPLY_OUT="$(python3 scripts/reading-list-cycle.py --apply "$CANDIDATE" "$TARGET" 2>&1)"
+      APPLY_RC=$?
+      set -e
+      log "validation (exit $APPLY_RC): $APPLY_OUT"
+      if [ "$APPLY_RC" -eq 0 ]; then APPLIED=1; break; fi
+    fi
+    try_sleep="${READING_LIST_CYCLE_RETRY_SLEEP:-30}"
+    [ "$TRY" -lt "$ATTEMPTS" ] && log "attempt $TRY produced nothing usable; retrying in ${try_sleep}s" && sleep "$try_sleep"
+    TRY=$((TRY + 1))
+  done
+
+  if [ "$APPLIED" -ne 1 ]; then
+    log "no cycle could be validated for $TARGET; the list is unchanged"
+    "$ALERT" "$JOB" 1 "no valid cycle for $TARGET after $ATTEMPTS attempts; the reading list is unchanged. See $OUT_LOG" || true
+    exit 1
+  fi
 fi
 
 CONCEPT="$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["concept"])' data/reading_list_source.json)"
