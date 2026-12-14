@@ -17,7 +17,7 @@ featuredOnHome: true
 draft: false
 ---
 
-On 28FEB22, three days after the invasion of Ukraine, Elvira Nabiullina did the one thing a central banker can do in a currency crisis. She raised the key rate from 9.5 percent to 20 percent at an emergency meeting, and the government ordered exporters to sell 80 percent of their foreign-currency earnings. ([Bank of Russia](https://www.cbr.ru/eng/press/pr/?file=28022022_094500key_eng.htm); [Bank of Russia](https://www.cbr.ru/eng/press/event/?id=12730))
+On 28FEB22, days after the invasion of Ukraine, Elvira Nabiullina did the one thing a central banker can do in a currency crisis. She raised the key rate from 9.5 percent to 20 percent at an emergency meeting, and the government ordered exporters to sell 80 percent of their foreign-currency earnings. ([Bank of Russia](https://www.cbr.ru/eng/press/pr/?file=28022022_094500key_eng.htm); [Bank of Russia](https://www.cbr.ru/eng/press/event/?id=12730))
 
 It was a technocratic act in the purest sense: no ideology, no audience, just the arithmetic of a bank run and a frozen reserve. And it is the clearest window into the fourth cohort of the handover. The Family got the immunity. The oligarchs got the lesson. The siloviki got the state. The technocrats got the books.
 
@@ -45,7 +45,7 @@ The bargain had a boundary, and it was drawn in 2003.
 
 Mikhail Khodorkovsky was arrested on 25OCT03, and Yukos was broken up. ([BBC](http://news.bbc.co.uk/1/hi/business/3213185.stm)) The economic bloc did not protect him. It could not. The lesson was not that the economy was unimportant; it was that the economy was subordinate. The technocrats could set tax rates and interest rates. They could not set the limits of political power.
 
-The control case is Andrei Illarionov, Putin's chief economic adviser from 2000 to 2005. He was the liberal economist inside the tent, and he left it on 27DEC05, saying Russia was "no longer a democratic country" and "no longer a free country." ([BBC](http://news.bbc.co.uk/1/hi/world/europe/4562718.stm)) He went to Washington and became a critic. The others stayed, and staying meant accepting the boundary he would not.
+The control case is Andrei Illarionov, Putin's chief economic adviser from 2000 to 2005. He was the liberal economist inside the tent, and he left it on 27DEC05, saying the political system had changed and that "the country has stopped being free and democratic." ([BBC](http://news.bbc.co.uk/1/hi/world/europe/4562718.stm)) He went to Washington and became a critic. The others stayed, and staying meant accepting the boundary he would not.
 
 ## The stress tests
 
@@ -99,7 +99,7 @@ The technocrats were the competence layer of the handover. They made a rentier s
 
 But they were never the power. They were allowed to weigh the money. They were never allowed to weigh the war.
 
-Carnegie's Alexandra Prokopenko described the culture precisely: "efficiency and loyalty are the two main criteria for success," and the security services "might have its own opinion on an economic issue." ([Carnegie](https://carnegieendowment.org/russia-eurasia/politika/2022/10/moral-career-why-are-russias-technocrats-silent-on-the-war)) By 2025 she was blunter: the elite had become "executors of the president's will," and "flatterers and sycophants." ([Carnegie](https://carnegieendowment.org/russia-eurasia/politika/2025/12/russia-elites-transformation))
+Carnegie's Alexandra Prokopenko described the culture precisely: "Efficiency and loyalty are the two main criteria for success," and the security services "might have its own opinion on an economic issue." ([Carnegie](https://carnegieendowment.org/russia-eurasia/politika/2022/10/moral-career-why-are-russias-technocrats-silent-on-the-war)) By 2025 she was blunter: the elite had become "executors of the president's will, and flatterers and lackeys." ([Carnegie](https://carnegieendowment.org/russia-eurasia/politika/2025/12/russia-elites-transformation))
 
 That is the ledger's final column. The Family survived by disappearing. The oligarchs survived by obeying. The siloviki survived by taking the state. The technocrats survived by being indispensable and knowing their place.
 
