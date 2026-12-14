@@ -24,6 +24,14 @@ Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
 
 ---
 
+### Content — 14DEC26 — May queued: Attention
+
+- **Philip set May's concept, attention.** Five picks, none reused from February through April: *The Power of Now* (the invitation: the present moment is the only place attention lands), *Pilgrim at Tinker Creek* (the practice: a year of looking, which is a discipline with hours in it), *Thinking, Fast and Slow* (the accounting: deliberate thought is expensive and the budget is small), *The Bullet Journal Method* (the system: keeping the day where attention can reach it), and *Radical Acceptance* (the kindness that makes looking at yourself sustainable).
+- **A test that was true only while the queue was short went red, and was fixed where it broke.** `test_a_cycle_that_is_not_queued_is_refused` hardcoded 2027-05 as a month with no queued cycle; adding May to the queue made the test's premise false. It now derives a month outside the queue and pins a fixed far-off date, which is the same class of failure as the fixture rot CLAUDE.md records: a test asserting something about the repository's current contents instead of about the rule.
+- **Verified:** `check-reading-list` green with four queued cycles; 25 reading-list tests green; production build clean; the page still reads `Reading List for January 2027 · Stewardship` with four entries. May's reflection is 98 words; its notes run 49 to 60, above the 25-word floor.
+
+---
+
 ### Content — 14DEC26 — April queued: Growth
 
 - **Philip set April's concept, growth.** Five picks in reading order, none of them reused from February or March: *Tiny Experiments* (the method: a pact with an end date instead of a decade-long forecast), *Bird by Bird* (the craft: a book or a skill is built paragraph by paragraph, and the permission to write badly first), *Daring Greatly* (the prerequisite: being seen before you are ready), *The Gap and the Gain* (the instrument: measure backward or the year reads as distance remaining), and *Braiding Sweetgrass* (the widening: growth met with reciprocity rather than extraction).

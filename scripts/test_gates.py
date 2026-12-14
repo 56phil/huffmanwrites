@@ -11096,11 +11096,17 @@ class TestReadingListCycle(unittest.TestCase):
                 self.cycle.queued(source)
 
     def test_a_cycle_that_is_not_queued_is_refused(self):
+        # A month past the queue rather than a fixed date: the queue grows every
+        # time a month is decided, and a hardcoded month goes stale the next time
+        # one is added.
+        queued = {c["month"] for c in self.cycle.queued()}
+        target = "2030-01"
+        self.assertNotIn(target, queued)
         with tempfile.TemporaryDirectory() as tmp:
             source = Path(tmp) / "source.json"
             source.write_text((REPO / "data" / "reading_list_source.json").read_text())
             with self.assertRaises(ValueError):
-                self.cycle.apply_prepared("2027-05", source)
+                self.cycle.apply_prepared(target, source)
 
     def test_the_brief_names_the_month_and_the_whole_pool(self):
         text = self.cycle.prompt("2027-01", "/tmp/c.json")
