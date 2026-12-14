@@ -104,6 +104,11 @@ disableHugoGeneratorInject = true
     url = '/posts/'
     weight = 20
   [[menu.main]]
+    identifier = 'reading-list'
+    name = 'Reading List'
+    url = '/reading-list/'
+    weight = 22
+  [[menu.main]]
     identifier = 'gallery'
     name = 'Gallery'
     url = '/gallery/'
