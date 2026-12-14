@@ -10950,5 +10950,92 @@ class TestReadingList(unittest.TestCase):
         self.assertNotEqual(before, after)
 
 
+# --------------------------------------------------------------------------
+# The month-end cycle decision.
+# --------------------------------------------------------------------------
+class TestReadingListCycle(unittest.TestCase):
+    """The job that decides next month's concept, and the date it decides on.
+
+    The guard is the part worth pinning: launchd offers four days a month, and a
+    run on the 29th of a 30-day month must do nothing, while a missed last day
+    must still be caught in the first three days of the next month — once.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.cycle = load("reading-list-cycle")
+
+    def candidate(self, **overrides):
+        body = {
+            "concept": "Attention",
+            "reflection": " ".join(["Attention is the first act of love."] * 6),
+            "picks": [
+                {"slug": "meditations-summary", "note": "A discipline of returning."},
+                {"slug": "pilgrim-at-tinker-creek-summary",
+                 "note": "A year spent looking closely."},
+                {"slug": "braiding-sweetgrass-summary",
+                 "note": "Reciprocity with the living world."},
+            ],
+        }
+        body.update(overrides)
+        return body
+
+    def validate(self, body):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "candidate.json"
+            path.write_text(json.dumps(body))
+            return self.cycle.validate(path, "2027-01")
+
+    def test_the_last_day_of_the_month_is_due_for_the_next(self):
+        ok, target, _ = self.cycle.due(date(2026, 12, 31), "2026-12")
+        self.assertTrue(ok)
+        self.assertEqual(target, "2027-01")
+        ok, target, _ = self.cycle.due(date(2027, 2, 28), "2027-02")
+        self.assertTrue(ok)
+        self.assertEqual(target, "2027-03")
+
+    def test_a_mid_month_day_is_not_due(self):
+        ok, _, why = self.cycle.due(date(2026, 12, 30), "2026-12")
+        self.assertFalse(ok)
+        self.assertIn("not the end", why)
+
+    def test_a_missed_last_day_is_caught_up_early_next_month(self):
+        ok, target, _ = self.cycle.due(date(2027, 1, 2), "2026-12")
+        self.assertTrue(ok)
+        self.assertEqual(target, "2027-01")
+
+    def test_the_catch_up_expires_and_never_replaces_a_current_cycle(self):
+        ok, _, _ = self.cycle.due(date(2027, 1, 4), "2026-12")
+        self.assertFalse(ok)
+        ok, _, _ = self.cycle.due(date(2027, 1, 2), "2027-01")
+        self.assertFalse(ok, "a cycle that is already current must not be redone")
+
+    def test_january_rolls_over_to_a_new_year(self):
+        self.assertEqual(self.cycle.next_month("2026-12"), "2027-01")
+        self.assertEqual(self.cycle.next_month("2027-01"), "2027-02")
+
+    def test_a_quotation_mark_in_the_prose_is_refused(self):
+        body = self.candidate(reflection='Seneca said "enough" and meant it. ' * 4)
+        with self.assertRaises(ValueError):
+            self.validate(body)
+
+    def test_a_url_in_a_note_is_refused(self):
+        body = self.candidate()
+        body["picks"][0]["note"] = "See https://example.com for the argument."
+        with self.assertRaises(ValueError):
+            self.validate(body)
+
+    def test_validation_returns_the_month_and_the_decision_date(self):
+        merged = self.validate(self.candidate())
+        self.assertEqual(merged["month"], "2027-01")
+        self.assertEqual(merged["decided"], date.today().isoformat())
+
+    def test_the_brief_names_the_month_and_the_whole_pool(self):
+        text = self.cycle.prompt("2027-01", "/tmp/c.json")
+        self.assertIn("2027-01", text)
+        for entry in self.cycle.pool():
+            self.assertIn(entry["slug"], text)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2 if "-v" in sys.argv else 1, argv=[a for a in sys.argv if a != "-v"])

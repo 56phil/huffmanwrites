@@ -115,15 +115,8 @@ def label(path: Path) -> str:
         return str(path)
 
 
-def load_cycle(source: Path = SOURCE) -> dict:
-    """The month's decision, validated. Raises ValueError with the reason."""
-    try:
-        cycle = json.loads(source.read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        raise ValueError(f"{label(source)} is missing")
-    except json.JSONDecodeError as exc:
-        raise ValueError(f"{label(source)} is not valid JSON: {exc}")
-
+def validate_cycle(cycle: dict) -> dict:
+    """The rules a month's decision must meet. Raises ValueError with the reason."""
     month = str(cycle.get("month", ""))
     if not re.fullmatch(r"\d{4}-\d{2}", month):
         raise ValueError(f"month must be YYYY-MM, got {month!r}")
@@ -154,6 +147,17 @@ def load_cycle(source: Path = SOURCE) -> dict:
         if not str(pick.get("note", "")).strip():
             raise ValueError(f"{slug} has no note saying why it is here")
     return cycle
+
+
+def load_cycle(source: Path = SOURCE) -> dict:
+    """The month's decision, read and validated."""
+    try:
+        cycle = json.loads(source.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        raise ValueError(f"{label(source)} is missing")
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"{label(source)} is not valid JSON: {exc}")
+    return validate_cycle(cycle)
 
 
 def selected_entries(cycle: dict, pool: list[dict] | None = None) -> list[dict]:

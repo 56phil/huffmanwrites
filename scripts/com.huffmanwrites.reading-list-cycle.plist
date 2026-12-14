@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.huffmanwrites.reading-list-cycle</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/prh/Developer/huffmanwrites/scripts/reading-list-cycle-runner.sh</string>
+  </array>
+  <!-- Decides next month's reading-list concept at the end of this one, which is
+       the rule the page states: December's concept is chosen in November.
+
+       WHY FOUR DICTS AND NOT ONE. launchd has no "last day of the month", so the
+       job is offered the four days a month can end on and the runner exits 0 on
+       the three that are not the last. An array as the value of a key is not
+       supported (repair-plan fired in November on Month = [1,4,7,10]); an array
+       of dictionaries is, which is what this is.
+
+       23:50, because the swap should land as the month turns rather than three
+       hours early. If the Mac is asleep the run happens on wake, and the runner's
+       catch-up accepts the first three days of the following month for as long as
+       the source file has not been rotated. -->
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict>
+      <key>Day</key>
+      <integer>28</integer>
+      <key>Hour</key>
+      <integer>23</integer>
+      <key>Minute</key>
+      <integer>50</integer>
+    </dict>
+    <dict>
+      <key>Day</key>
+      <integer>29</integer>
+      <key>Hour</key>
+      <integer>23</integer>
+      <key>Minute</key>
+      <integer>50</integer>
+    </dict>
+    <dict>
+      <key>Day</key>
+      <integer>30</integer>
+      <key>Hour</key>
+      <integer>23</integer>
+      <key>Minute</key>
+      <integer>50</integer>
+    </dict>
+    <dict>
+      <key>Day</key>
+      <integer>31</integer>
+      <key>Hour</key>
+      <integer>23</integer>
+      <key>Minute</key>
+      <integer>50</integer>
+    </dict>
+  </array>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>WorkingDirectory</key>
+  <string>/Users/prh/Developer/huffmanwrites</string>
+  <key>StandardOutPath</key>
+  <string>/Users/prh/Library/Logs/reading-list-cycle.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/prh/Library/Logs/reading-list-cycle.err.log</string>
+</dict>
+</plist>

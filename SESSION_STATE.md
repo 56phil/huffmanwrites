@@ -24,6 +24,17 @@ Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
 
 ---
 
+### Ops — 14DEC26 — The month-end concept decision is now a job
+
+- **`com.huffmanwrites.reading-list-cycle` runs on the last day of each month at 23:50 and publishes the next month's list.** launchd has no "last day", so the plist offers days 28–31 as four dictionaries and `scripts/reading-list-cycle.py --check` exits 3 on the three that are not the end. A missed fire is caught on the first three days of the following month, but only while the source file has not been rotated, so a current cycle is never replaced by a second decision.
+- **The model drafts, the runner decides.** `--prompt` gives the writer the whole pool and tells it to read the summaries it picks; the writer returns one JSON file. The runner validates it against the builder's own rules (`validate_cycle`, extracted from `load_cycle` so the two cannot drift) plus two the source file needs of its own — no quotation marks, no URLs — retries once, and on failure alerts and changes nothing.
+- **The prose is checked where it actually lives.** The reflection and notes are published prose inside `data/`, which no corpus gate scans, so the runner emits them with `--emit-prose` and runs `check-emdashes.py --file` and `check-prepositions.py --file` on that text. A failure reverts the cycle.
+- **Three defects were found by smoking it, not by reading it.** (1) Without `ANTHROPIC_API_KEY` the writer died on an expired OAuth session; the runner now binds `OLLAMA_API_KEY` from the keychain with `~/.secrets` as fallback, as the other AI jobs do. (2) `xelatex` is in `/Library/TeX/texbin`, which launchd does not inherit, so the PDF build failed under the fixed PATH; that directory is now prepended. (3) The dry-run branch regenerated the artifacts after reverting, which rewrote the PDF's bytes and left the tree dirty — it now restores the four committed files and rebuilds nothing, because they are consistent at HEAD.
+- **A success is a notice.** The shared alert channel is used with a detail line opening `FINDING (not a failure)` and the job exits 0, the same contract as `nord-stream-watch`; a failure alerts normally.
+- **Verified:** the dry run through the real model produced a validated cycle (`2027-01 is Conscience`), passed both prose checkers, built a 26 KB PDF, passed `check-reading-list`, passed a production build, and left `git status` with only the intended script changes. `TestReadingListCycle` pins the date guard (last day, mid-month, catch-up, catch-up expiry, December rollover), the quotation-mark and URL refusals, and that validation stamps the month and the decision date. Plist installed and `launchctl print` shows it loaded.
+
+---
+
 ### Content — 14DEC26 — Reading list rotated to a monthly concept: December is Gratitude
 
 - **The list is no longer the whole shelf.** It is a rotating five: one concept a month, at most five summarized books chosen for it, a short reflection on the concept and a one-line reason for each pick. December's concept is gratitude, decided at the end of November, which is the process now written down: `data/reading_list_source.json` carries `month`, `concept`, `decided`, the reflection and the picks with their notes, and the rotation is two edits plus `python3 scripts/build-reading-list.py`.
