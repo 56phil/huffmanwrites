@@ -342,7 +342,13 @@ def epigraphs(path: Path) -> "list[dict]":
         # which is the opposite of intent. Test the colon only outside links.
         text_only = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", attribution)
         text_only = re.sub(r"https?://\S+", "", text_only)
-        if ":" in text_only or " / " in text_only:
+        # A colon inside an italicised work title is part of the citation, not
+        # prose: "*Grit: The Power of Passion and Perseverance* (2016)" is a
+        # perfectly good attribution that this test used to reject, so its
+        # quotation was never checked. Blank the titles before testing, the same
+        # way links are blanked for the same reason.
+        prose_check = re.sub(r"\*[^*]+\*", "", text_only)
+        if ":" in prose_check or " / " in prose_check:
             continue
         # An all-caps segment is a heading fragment ("THE CANDLE AND THE MIRROR").
         if attribution.replace("*", "").strip().isupper():

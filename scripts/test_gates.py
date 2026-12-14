@@ -144,6 +144,24 @@ class TestQuoteRules(unittest.TestCase):
         self.assertIsNone(cq.author_of("this is a long sentence of prose"))
         self.assertIsNone(cq.author_of(""))
 
+    def test_a_work_title_with_a_colon_is_still_an_attribution(self):
+        # The colon rule rejects prose, and it used to reject "*Grit: The Power
+        # of Passion and Perseverance* (2016)" with it, so the closing quotation
+        # of that summary was never checked. Titles are citation apparatus.
+        import tempfile
+        body = (
+            '> *"Our potential is one thing. What we do with it is quite '
+            'another."*\n'
+            '> — Angela Duckworth, *Grit: The Power of Passion and '
+            'Perseverance* (2016), ch. 1, [excerpt](https://example.com)\n'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "g.md"
+            path.write_text(body)
+            found = cq.epigraphs(path)
+        self.assertEqual(len(found), 1, found)
+        self.assertEqual(found[0]["author"], "Angela Duckworth")
+
     def test_is_translated_knows_classical_authors(self):
         # Membership in this list is what triggers the translator requirement.
         # If the list is emptied or broken, the rule silently stops applying —

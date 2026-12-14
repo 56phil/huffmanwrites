@@ -24,6 +24,16 @@ Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
 
 ---
 
+### Content — 14DEC26 — Three resilience summaries added: Grit, Option B, Do Hard Things
+
+- **Chosen for popularity and for three different rooms of the same subject.** *Grit* (Duckworth, 2016) is the achievement-psychology case; *Option B* (Sandberg and Grant, 2017) is grief and recovery; *Do Hard Things* (Magness, 2022) is performance and the body. None was already on the shelf, and each argues something the other two do not, which is what makes them worth reading as a set rather than three books about "resilience".
+- **Every quotation is checked, including the clause that makes it a quotation.** Each closing quotation verified online through `check-quotes.py --online --file` (one attribution per file). Body quotations gained inline source links, and one was cut: *Option B* carried a sentence attributed to the book which appears on neither authorised excerpt, so it became a paraphrase. *Grit* quoted Duckworth's warning as "mid-level goals" when she writes "mid-level and low-level goals"; the exact wording is restored.
+- **The gate was blind to a book with a colon in its title.** `check-quotes.py` rejects prose by looking for a colon, and it did not exempt italicised work titles, so "— Angela Duckworth, *Grit: The Power of Passion and Perseverance* (2016)…" was never recognised as an attribution and its quotation was never verified. The test now blanks `*…*` spans before the colon check, the same way it already blanks links; `TestQuoteRules.test_a_work_title_with_a_colon_is_still_an_attribution` pins the fix, and the Grit quotation now verifies online.
+- **Sourcing, stated plainly.** None of the three was read in full by the writer that drafted it. Facts come from publisher pages, author sites, authorised excerpts, interviews and independent reviews, all fetched and linked; where a figure could not be traced to a primary source it is reported as reported rather than verified (*Do Hard Things*, the 96 percent dissociation figure and the Junction Boys survivor count). The Grit and Option B quotes were verified word for word against the pages they cite.
+- **Verified:** `check-content-frontmatter` 397 files, `check-quotes` 101 attributions, `--anchors-corpus` 384 posts, credo 486, `check-links --online --titles --file` on each piece (Grit: 3 ok, 3 blocked by Simon and Schuster and NPR refusing automated clients, both read in full through the reader; Option B 5 ok; Do Hard Things 7 ok), production build, and all three pages render with the closing attribution. The summaries hub lists them and the reading-list pool grows to 48 entries, with January's picks unchanged.
+
+---
+
 ### Content — 14DEC26 — Each pick on the reading list now argues its place
 
 - **The note under each book is a paragraph, not a sentence.** The brief now asks for 55 to 90 words making the case for that book's place on this month's list: why the concept needs it, what it adds that the others do not, and where it sits in the reading order. A description of the book is not the ask.
