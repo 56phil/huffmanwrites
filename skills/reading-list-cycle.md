@@ -22,7 +22,7 @@ stays green, and only `check-reading-list.py` prints a reminder in a weekly log.
 2. **The concept is drafted by the model.** `--prompt <month> --output <file>`
    prints a brief naming the pool of summarized books and requiring the writer
    to read the summaries it picks. The writer writes one JSON file.
-3. **The runner validates it** against the builder's own rules (1–5 distinct
+3. **The runner validates it** against the builder's own rules (3–5 distinct
    picks, real slugs, a note each, a real month, a reflection of 25+ words) plus
    two the source file needs of its own: no quotation marks and no URLs in the
    prose. A failed attempt is retried once, then the run alerts and changes

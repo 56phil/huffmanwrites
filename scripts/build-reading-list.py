@@ -50,6 +50,7 @@ SHA = REPO / "static" / "downloads" / "reading-list.sha256"
 
 SITE = "https://www.huffmanwrites.org"
 OWN_NAMES = {"Huffman", "Philip Huffman"}
+MIN_PICKS = 3
 MAX_PICKS = 5
 
 
@@ -133,9 +134,10 @@ def validate_cycle(cycle: dict) -> dict:
         raise ValueError("reflection is too short to be a reflection")
 
     picks = cycle.get("picks") or []
-    if not 1 <= len(picks) <= MAX_PICKS:
+    if not MIN_PICKS <= len(picks) <= MAX_PICKS:
         raise ValueError(
-            f"{len(picks)} picks, and the list holds between 1 and {MAX_PICKS}")
+            f"{len(picks)} picks, and the list holds between {MIN_PICKS} and "
+            f"{MAX_PICKS}")
     seen = set()
     for pick in picks:
         slug = str(pick.get("slug", "")).strip()

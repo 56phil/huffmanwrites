@@ -7813,7 +7813,7 @@ class TestGateCoverage(unittest.TestCase):
         ("check-credo.py", (), 400, "files"),
         ("check-retired.py", (), 300, "files"),
         ("check-book-count.py", (), 3, "claims"),
-        ("check-reading-list.py", (), 5, "picks"),
+        ("check-reading-list.py", (), 3, "picks"),
     )
 
     def coverage_of(self, script, args):
@@ -10917,6 +10917,12 @@ class TestReadingList(unittest.TestCase):
     def test_six_picks_are_refused(self):
         picks = self.cycle()["picks"]
         self.refused(self.cycle(picks=picks + [picks[0]]))
+
+    def test_two_picks_are_refused(self):
+        # The brief asks for three to five, and a floor of one would let the
+        # coverage test pass on a parser that had collapsed to a single entry.
+        picks = self.cycle()["picks"]
+        self.refused(self.cycle(picks=picks[:2]))
 
     def test_a_pick_with_no_note_is_refused(self):
         picks = self.cycle()["picks"]
