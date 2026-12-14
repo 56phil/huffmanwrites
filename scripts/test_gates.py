@@ -11026,6 +11026,14 @@ class TestReadingListCycle(unittest.TestCase):
         self.assertTrue(ok)
         self.assertEqual(target, "2027-03")
 
+    def test_a_cycle_written_ahead_is_not_regenerated(self):
+        # January was written in December at Philip's request. On 31DEC26 the
+        # job must not treat that as a month to generate: it would archive a
+        # cycle nobody has read and publish a second January.
+        ok, _, why = self.cycle.due(date(2026, 12, 31), "2027-01")
+        self.assertFalse(ok)
+        self.assertIn("already 2027-01", why)
+
     def test_a_mid_month_day_is_not_due(self):
         ok, _, why = self.cycle.due(date(2026, 12, 30), "2026-12")
         self.assertFalse(ok)

@@ -42,6 +42,15 @@ Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
 
 ---
 
+### Ops — 14DEC26 — The rotation begins at the January boundary, and the date guard learned not to regenerate a cycle written early
+
+- **Philip raised the timing problem: the page names January while it is still December.** Two options were on the table, and the first is the one taken: January stays as written and the rotation begins at the January boundary, with February promoted on 31JAN27. The alternative — retitling the current cycle as December and rotating into January on 01JAN27 — would shift all five staged cycles back a month and leave May empty, so the concepts and picks bought in December would be re-labelled for no gain.
+- **Taking the first option exposed a real bug on 31DEC26.** `due()` looked only at the date, so on the last day of December it would have targeted 2027-01, found no queued cycle for that month, and let the writer generate a second January — archiving a cycle nobody had read and replacing it. The guard now answers "not due" whenever the source cycle is already ahead of the clock, and `test_a_cycle_written_ahead_is_not_regenerated` pins it.
+- **June is deliberately not written.** Philip will choose it later; May is the last queued month, so the 30APR27 run will fall through to the writer unless a cycle is queued in the meantime.
+- **Verified:** `--check --today 2026-12-31` answers not due (exit 3) and `--today 2027-01-31` answers due for 2027-02; 17 cycle tests green; prepositions ratchet clean; production build clean.
+
+---
+
 ### Content — 14DEC26 — May reseated: Deep Work and Stolen Focus in, Tolle and Carroll out
 
 - **Philip asked for both new books on May's list, and the list was already full at five.** The month now reads: *Stolen Focus* (the diagnosis: attention is spent by design), *Deep Work* (the practice: concentration as a trainable capacity), *Pilgrim at Tinker Creek* (the seeing: attention with hours in it), *Thinking, Fast and Slow* (the accounting: effort is expensive), and *Radical Acceptance* (the mercy that keeps the practice alive).

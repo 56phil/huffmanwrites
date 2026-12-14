@@ -77,6 +77,13 @@ def due(today: date, source_month: str) -> tuple[bool, str, str]:
     is already current must not be replaced by a second decision.
     """
     current = month_of(today)
+    # A cycle can be written ahead of its month (January was set in December at
+    # Philip's request). When the source is already ahead, the last day of the
+    # old month must not regenerate the month that is already published: that
+    # would archive a cycle nobody has read yet and replace it with a second
+    # January.
+    if source_month > current:
+        return False, "", f"the cycle is already {source_month}"
     if today == last_day(current):
         return True, next_month(current), "last day of the month"
     if source_month != current and today.day <= CATCHUP_DAYS:
