@@ -1,28 +1,24 @@
 {
-  "month": "2026-12",
-  "concept": "Gratitude",
-  "decided": "2026-11-30",
-  "reflection": "Gratitude is easy to announce and hard to practise, because it asks for attention before it asks for words. These five books come at it from five directions: reciprocity with a living world, attention paid to a creek, endurance that survives loss, a way of measuring a year that makes the gains visible, and a discipline kept by a man who had every reason to stop keeping it. None of them treats thanks as a mood. Each treats it as work you can do again tomorrow.",
+  "concept": "Stewardship",
+  "reflection": "January is the month I make promises, and most of them are about myself. This year I want the promises to be about something I hold in trust. Stewardship is the older word for that, and it is harder than it sounds, because it begins with knowing what I actually have: a plot of ground, a neighborhood, a shared climate that no one owns outright. These books argue in different registers that care is a practice rather than a sentiment, and that a culture which treats land as inventory will treat people the same way. I am reading them to learn what a monthly ledger of attention would record.",
   "picks": [
     {
-      "slug": "braiding-sweetgrass-summary",
-      "note": "Kimmerer's claim that the living world is made of relatives rather than resources is where gratitude stops being a feeling and becomes a debt that can be paid."
+      "slug": "unsettling-of-america-summary",
+      "note": "Berry separates husbandry from extraction: the exploiter asks what land can give, the steward asks what it needs."
     },
     {
-      "slug": "pilgrim-at-tinker-creek-summary",
-      "note": "Dillard looks at one creek for a year until the looking itself becomes the thanks."
+      "slug": "sand-county-almanac-summary",
+      "note": "Leopold's land ethic makes the community of soil, water, plants and animals the unit of moral concern rather than property."
     },
     {
-      "slug": "mans-search-for-meaning-summary",
-      "note": "Frankl's last freedom, the choice of attitude, is gratitude in its hardest form: the kind that survives what cannot be fixed."
+      "slug": "silent-spring-summary",
+      "note": "Carson shows that poisons do not stay where they are put, and that a public kept ignorant cannot consent to what is done to it."
     },
     {
-      "slug": "the-gap-and-the-gain-summary",
-      "note": "The one instrument on this shelf. Measure backward from where you started, and the same year reads as gain."
-    },
-    {
-      "slug": "meditations-summary",
-      "note": "A private journal of self-correction by a man with every reason to be pleased with himself, and mostly a record of what he still owed."
+      "slug": "sixth-extinction-summary",
+      "note": "Kolbert supplies the ledger: what the sixth extinction is costing, and how a species capable of foresight keeps choosing otherwise."
     }
-  ]
+  ],
+  "month": "2027-01",
+  "decided": "2026-12-14"
 }

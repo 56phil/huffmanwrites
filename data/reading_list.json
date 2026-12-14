@@ -1,58 +1,49 @@
 {
   "cycle": {
-    "month": "2026-12",
-    "concept": "Gratitude",
-    "decided": "2026-11-30",
-    "reflection": "Gratitude is easy to announce and hard to practise, because it asks for attention before it asks for words. These five books come at it from five directions: reciprocity with a living world, attention paid to a creek, endurance that survives loss, a way of measuring a year that makes the gains visible, and a discipline kept by a man who had every reason to stop keeping it. None of them treats thanks as a mood. Each treats it as work you can do again tomorrow."
+    "month": "2027-01",
+    "concept": "Stewardship",
+    "decided": "2026-12-14",
+    "reflection": "January is the month I make promises, and most of them are about myself. This year I want the promises to be about something I hold in trust. Stewardship is the older word for that, and it is harder than it sounds, because it begins with knowing what I actually have: a plot of ground, a neighborhood, a shared climate that no one owns outright. These books argue in different registers that care is a practice rather than a sentiment, and that a culture which treats land as inventory will treat people the same way. I am reading them to learn what a monthly ledger of attention would record."
   },
   "generated": "December 14, 2026",
-  "count": 5,
-  "fingerprint": "cafa33630906c63e889eba307808de569564cf48174bfe6889a8b554632e13dd",
+  "count": 4,
+  "fingerprint": "2b6301266183debe140dd5ffa412146e1074089334ea00bc2cab27b652e77a44",
   "entries": [
     {
-      "slug": "braiding-sweetgrass-summary",
-      "title": "Braiding Sweetgrass: Indigenous Wisdom, Scientific Knowledge, and the Teachings of Plants",
-      "author": "Robin Wall Kimmerer",
-      "url": "/posts/summaries/braiding-sweetgrass-summary/",
-      "sort": "Kimmerer, Robin Wall",
+      "slug": "unsettling-of-america-summary",
+      "title": "The Unsettling of America: Culture and Agriculture",
+      "author": "Wendell Berry",
+      "url": "/posts/summaries/unsettling-of-america-summary/",
+      "sort": "Berry, Wendell",
+      "letter": "B",
+      "note": "Berry separates husbandry from extraction: the exploiter asks what land can give, the steward asks what it needs."
+    },
+    {
+      "slug": "sand-county-almanac-summary",
+      "title": "A Sand County Almanac",
+      "author": "Aldo Leopold",
+      "url": "/posts/summaries/sand-county-almanac-summary/",
+      "sort": "Leopold, Aldo",
+      "letter": "L",
+      "note": "Leopold's land ethic makes the community of soil, water, plants and animals the unit of moral concern rather than property."
+    },
+    {
+      "slug": "silent-spring-summary",
+      "title": "Silent Spring",
+      "author": "Rachel Carson",
+      "url": "/posts/summaries/silent-spring-summary/",
+      "sort": "Carson, Rachel",
+      "letter": "C",
+      "note": "Carson shows that poisons do not stay where they are put, and that a public kept ignorant cannot consent to what is done to it."
+    },
+    {
+      "slug": "sixth-extinction-summary",
+      "title": "The Sixth Extinction: An Unnatural History",
+      "author": "Elizabeth Kolbert",
+      "url": "/posts/summaries/sixth-extinction-summary/",
+      "sort": "Kolbert, Elizabeth",
       "letter": "K",
-      "note": "Kimmerer's claim that the living world is made of relatives rather than resources is where gratitude stops being a feeling and becomes a debt that can be paid."
-    },
-    {
-      "slug": "pilgrim-at-tinker-creek-summary",
-      "title": "Pilgrim at Tinker Creek",
-      "author": "Annie Dillard",
-      "url": "/posts/summaries/pilgrim-at-tinker-creek-summary/",
-      "sort": "Dillard, Annie",
-      "letter": "D",
-      "note": "Dillard looks at one creek for a year until the looking itself becomes the thanks."
-    },
-    {
-      "slug": "mans-search-for-meaning-summary",
-      "title": "Man's Search for Meaning",
-      "author": "Viktor Frankl",
-      "url": "/posts/summaries/mans-search-for-meaning-summary/",
-      "sort": "Frankl, Viktor",
-      "letter": "F",
-      "note": "Frankl's last freedom, the choice of attitude, is gratitude in its hardest form: the kind that survives what cannot be fixed."
-    },
-    {
-      "slug": "the-gap-and-the-gain-summary",
-      "title": "The Gap and the Gain",
-      "author": "Sullivan & Hardy",
-      "url": "/posts/summaries/the-gap-and-the-gain-summary/",
-      "sort": "Sullivan, Dan",
-      "letter": "S",
-      "note": "The one instrument on this shelf. Measure backward from where you started, and the same year reads as gain."
-    },
-    {
-      "slug": "meditations-summary",
-      "title": "Meditations",
-      "author": "Marcus Aurelius",
-      "url": "/posts/summaries/meditations-summary/",
-      "sort": "Aurelius, Marcus",
-      "letter": "A",
-      "note": "A private journal of self-correction by a man with every reason to be pleased with himself, and mostly a record of what he still owed."
+      "note": "Kolbert supplies the ledger: what the sixth extinction is costing, and how a species capable of foresight keeps choosing otherwise."
     }
   ]
 }
