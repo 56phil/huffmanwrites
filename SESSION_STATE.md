@@ -12,6 +12,19 @@
 
 ---
 
+### Content — 15DEC26 — The Machine in the Likeness of a Man's Mind: Herbert's warning for the race to AGI
+
+- **Published `content/posts/essays/the-machine-in-the-likeness-of-a-mans-mind.md`**, "The Machine in the Likeness of a Man's Mind: Herbert's Warning and the Race to Build AGI," 2,154 words whole-file. The request was Philip's, in his own doubt: a piece on the race to AGI that cites the Butlerian Jihad as a warning, ending on "I wonder if we've planted the seeds of our own destruction."
+- **The spine is the first-chapter exchange, quoted from the publisher's excerpt:** the gom jabbar test ("It kills only animals"), the Reverend Mother's "Once, men turned their thinking over to machines in the hope that this would set them free. But that only permitted other men with machines to enslave them," and her correction of the Orange Catholic Bible to "a machine to counterfeit a human mind." The Jihad is backstory: the glossary's "crusade against computers, thinking machines, and conscious robots," two generations of chaos, then a ban whose cost Herbert states plainly, "The Great Revolt took away a crutch … It forced human minds to develop."
+- **The race is documented in the builders' own documents, each fetched.** OpenAI's 24FEB23 charter essay (the goal, "an unsafe race," and the three asks that are still asks: independent review before training, a compute-rate agreement, government insight above a scale); Anthropic's 19SEP23 RSP with ASL levels and its own "race to the top"; the FLI letter of 22MAR23 at 31,810 signatures ("out-of-control race," decisions "must not be delegated to unelected tech leaders"); the September 2025 superintelligence statement at 80,423 signatures on its page.
+- **The precedent is the NPT:** fission used in 1945, treaty opened 1968 and in force 1970, 191 states, a review conference due 27APR–22MAY26 — twenty-three years, and it governs states rather than laboratories, which is the part that may not transfer.
+- **The seeds, as the piece names them:** judgment without the title, the race as alibi, the institution that arrives late. The close keeps the personal ledger honest: this site's prose is drafted in part by a model, and the distinction the essay leans on (the tool exposes structure, it does not originate judgment) is the one from "On AI as a Writing Assistant."
+- **New plate 186** (`186-likeness_16x9.webp` / `_4x5.webp`), generated and graded onto `#131E39` (shadow mean (2.9,3.7,5.5) → (17.7,27.9,52.8)); gallery entry 188, 16 pages, every stub present.
+- **Verified:** 0 sentence-final prepositions; `check-quotes --online --file` 1 attribution verified against the PRH excerpt; `check-emdashes --file` 1 counted (the blockquote's attribution dash, under the limit of 3); `check-links --online --titles --file` 6 ok, 0 redirecting, 0 dead, 1 blocked (Fandom 403s automated clients, read through the browser render); hero paths 632; content frontmatter 411 files; anchors corpus 398 posts; render integrity 881 pages; credo and retired 501 files; `hugo --gc --minify` 726 pages.
+- **A build defect caught before pushing:** the first build silently omitted the page, because its date was 05:00 CST and the build ran at 04:55 — `buildFuture: false` drops it and reports nothing. Dated to 04:30 and rebuilt; the page then rendered with its hero eager and its `<title>` correct.
+
+---
+
 ### Content — 14DEC26 — The Trailer Park with Nukes: a plain-language piece on the 1999 handover
 
 - **Published `content/posts/essays/the-trailer-park-with-nukes.md`**, "The Trailer Park with Nukes: How Russia Got Here," 2,007 words whole-file. The request was a simple explainer of the period: what a handover was, what hardening means, and why the gap between Russia's pretension and its material base has lasted.
