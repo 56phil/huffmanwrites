@@ -3,7 +3,7 @@ title: "Weekly Satire: The Recollection, December 7, 2026"
 description: "The chief executive of NVIDIA spent a week on Capitol Hill explaining what he could not recall."
 date: 2026-12-07T07:00:00-06:00
 author: Philip Huffman
-lastmod: 2026-12-07T07:00:00-06:00
+lastmod: 2026-12-15T11:52:14-06:00
 featuredOnHome: true
 hero_desktop: "img/articles/114-weekly-satire_16x9.webp"
 hero_mobile: "img/articles/114-weekly-satire_4x5.webp"
@@ -38,7 +38,7 @@ The Senate panel voted to authorize a subpoena for the Commerce Secretary if he 
 - Breuninger, K. (2026, December 3). ["Jensen Huang hearing takeaways: Nvidia CEO grilled by Senate"](https://www.cnbc.com/2026/12/03/jensen-huang-senate-testimony-takeaways.html). CNBC.
 - House Foreign Affairs Committee. (2026, December 1). ["Top Five Takeaways From Jensen Huang's Transcribed Interview With The House Foreign Affairs Committee"](https://foreignaffairs.house.gov/news/press-releases/top-five-takeaways-from-jensen-huang-s-transcribed-interview-with-the-house-foreign-affairs-committee). Republican Foreign Affairs Committee.
 - House Foreign Affairs Committee. (2026, December 4). ["Chairmen Mast and Moolenaar Release Complete Transcript of Jensen Huang Transcribed Interview"](https://foreignaffairs.house.gov/news/press-releases/chairmen-mast-and-moolenaar-release-complete-transcript-of-jensen-huang-transcribed-interview). Republican Foreign Affairs Committee.
-- Huang, J. (2026, December 3). ["Statement of Jensen Huang, US Senate Banking Committee"](https://www.banking.senate.gov/imo/media/doc/huang%5Ftestimony%5F12-3-26.pdf). U.S. Senate Committee on Banking, Housing, and Urban Affairs.
+- Huang, J. (2026, December 3). ["Statement of Jensen Huang, US Senate Banking Committee"](https://web.archive.org/web/20261206102022/https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf). U.S. Senate Committee on Banking, Housing, and Urban Affairs.
 - Javaid, M., & Bond, S. (2026, December 1). ["Lawmakers describe 'willful blindness' by Nvidia's Huang about national security"](https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings). NPR.
 - Ruwitch, J. (2026, December 3). ["Nvidia CEO Jensen Huang testifies before the Senate Banking Committee"](https://www.npr.org/2026/12/03/nx-s1-6063526/nvidia-ceo-jensen-huang-testifies-before-the-senate-banking-committee). NPR.
 - Ruwitch, J. (2026, December 4). ["Nvidia's Huang said 'I do not recall' 138 times when questioned by the House"](https://www.npr.org/2026/12/04/nx-s1-6066030/jensen-huang-nvidia-house-testimony). NPR.
