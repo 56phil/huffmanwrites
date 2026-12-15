@@ -12,6 +12,16 @@
 
 ---
 
+### Ops — 15DEC26 — The 19DEC26 letter's reflection is reviewed and holds
+
+- **Philip read `pending/2026-12-19-reflection.md` and approved it:** "I read the reflection. It's good." That file is the letter's centre and is gitignored, so this line is its only durable record.
+- **What was checked before the approval stood,** since the file was written by hand rather than by Thursday's job: `digest-reflection.py --validate --date 2026-12-19` reports it holds the shape; `check-emdashes --file` 1 counted (the epigraph's attribution dash); `check-prepositions --file` 0.
+- **The epigraph was verified at its own source, not at the citation's word.** "when thy judgment, before either thy affections, or external objects have wrought upon it, is yet most free and impartial" is verbatim in George Long's 1862 rendering at Gutenberg 2680, Book X §15 (`XV. In the morning as soon as thou art awaked, when thy judgment…`), which is the chapter and section the citation names.
+- **The rest of the chain is ready, measured rather than assumed:** `digest-assembly.py --prompt --today 2026-12-18` resolves the reflection path, the seven-day item window, the six series roundups and the next free plate (187), and writes nothing; `digest-reflection-runner.sh` leaves an existing reflection alone (exit 0, "a reflection already exists for that Saturday"), so Thursday's 14:00 fire cannot overwrite what was approved.
+- **Left for Friday:** the 15:30 assembly, whose item window ends the 18th and so still includes the posts of the 16th–18th; the letter, its campaign at 21:00, and the 05:53 release.
+
+---
+
 ### Content — 15DEC26 — The Huang statement is cited at the copy that still serves it
 
 - **Amended `content/posts/essays/weekly-satire-2026-12-07.md`** ("The Recollection", 1,035 words whole-file): the Huang source line now points at the Wayback copy of his Senate Banking statement, `https://web.archive.org/web/20261206102022/https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf`, and `lastmod` moved to 2026-12-15.
