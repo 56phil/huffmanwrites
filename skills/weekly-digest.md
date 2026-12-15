@@ -18,14 +18,17 @@ edits it before it sends, so nothing here commits or pushes on your behalf.
   the reflection supplied, the week's items assembled, the reports roundup
   summarized and linked, the Practice placed, and the draft left in `pending/`.
   Saturday owns only the release and the send. **A Friday that ends without a
-  draft in `pending/` is the failure this bullet exists to name**, because
-  nothing else notices it: no job writes the letter, and `digest-release` at
-  05:53 releases whichever page happens to exist. (The slot is not new: the
-  retired `digest-prep` job held Friday 16:00 for the 2026-10-24 issue. What
-  changed on 2026-11-05 is that the window is the process, run by hand or by an
-  agent, rather than a one-shot script.) **Since 14DEC26 the reflection is
-  drafted on Thursday afternoon** by `com.huffmanwrites.digest-reflection`,
-  into `pending/<Saturday>-reflection.md`; Friday's assembly builds the letter
+  draft in `pending/` is the failure this bullet exists to name**, and since
+  15DEC26 the draft has an owner: `com.huffmanwrites.digest-assembly` runs
+  Friday 15:30, builds the letter around the reflection, and leaves it in
+  `pending/` for review. `digest-draft-watch` at 18:00 names a letter that never
+  appeared, and `digest-release` at 05:53 releases whichever page exists. (The
+  slot is not new: the retired `digest-prep` job held Friday 16:00 for the
+  2026-10-24 issue. What changed on 2026-11-05 is that the window is the
+  process, run by hand or by an agent, rather than a one-shot script.) **Since
+  14DEC26 the reflection is drafted on Thursday afternoon** by
+  `com.huffmanwrites.digest-reflection`, into
+  `pending/<Saturday>-reflection.md`; Friday's assembly builds the letter
   around it, and Philip's review is unchanged.
 - Written each **Saturday** to reach readers at **06:00 CT**. The embargo lifts at
   **05:53 CT**, the page is dated `<Saturday>T05:53:00-05:00>`, and because Hugo builds
@@ -96,6 +99,33 @@ reflection — the letter's centre — into `pending/<Saturday>-reflection.md`. 
 - **Run it by hand:**
   `DIGEST_REFLECTION_TODAY=2026-12-17 scripts/digest-reflection-runner.sh`. Log:
   `~/Library/Logs/digest-reflection.out.log`.
+
+## The Friday assembly job
+
+`com.huffmanwrites.digest-assembly` fires **Friday 15:30 CT** and assembles the
+letter in `pending/<Saturday>.md`, around the reflection Thursday drafted.
+Philip, 15DEC26: schedule Friday's assembly for 15:30.
+
+- **What it writes.** The letter, as one draft: the reflection file's epigraph
+  and prose copied verbatim, the week's items drawn from the posts this site
+  published in the seven days before (the prompt lists them; the writer reads
+  them rather than recalling them), the reports roundup with each series' newest
+  installment fetched before it is linked, The Practice, the sign-off, the
+  sources, and its own hero plate. It does not publish, commit or send.
+- **It refuses to assemble without a reflection.** Exit 4 and an alert, because
+  a letter built without its centre is the 2026-10-10 failure over again. It also
+  leaves an existing letter alone (exit 5).
+- **Gates before the review:** shape (`digest-assembly.py --validate`: the
+  frontmatter fields, the 05:53 stamp, the four required sections, a hero that
+  names a real file, the attribution, a word floor), both prose rules,
+  `check-quotes --online`, `check-links --online --titles`, and the hero-path
+  check. A red gate leaves the draft in `pending/` and alerts.
+- **Run it by hand:**
+  `DIGEST_ASSEMBLY_TODAY=2026-12-18 scripts/digest-assembly-runner.sh`. Log:
+  `~/Library/Logs/digest-assembly.out.log`.
+- **Smoke:** `DIGEST_ASSEMBLY_SMOKE=1` replies `SMOKE-OK` instead of writing;
+  `DIGEST_ASSEMBLY_TODAY` pins the clock; `…_LOG_DIR` and `…_ALERT` keep a
+  rehearsal out of the real log.
 
 ## The release job
 

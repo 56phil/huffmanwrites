@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.huffmanwrites.digest-assembly</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/prh/Developer/huffmanwrites/scripts/digest-assembly-runner.sh</string>
+  </array>
+  <!-- Assembles the Stoic Saturday letter on Friday at 15:30 CT, around the
+       reflection Thursday drafted at 14:00. Philip, 15DEC26: schedule Friday's
+       assembly for 15:30. The draft lands in pending/, which is gitignored;
+       nothing is published, committed or sent. The 15:30 slot leaves review
+       time before the 18:00 draft watch and the 21:00 campaign sweep, and
+       digest-release still owns the page at 05:53 and the send at 06:00.
+
+       Friday is Weekday 5 in launchd (Sunday is 0). One dict: once a week. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Weekday</key>
+    <integer>5</integer>
+    <key>Hour</key>
+    <integer>15</integer>
+    <key>Minute</key>
+    <integer>30</integer>
+  </dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>WorkingDirectory</key>
+  <string>/Users/prh/Developer/huffmanwrites</string>
+  <key>StandardOutPath</key>
+  <string>/Users/prh/Library/Logs/digest-assembly.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/prh/Library/Logs/digest-assembly.err.log</string>
+</dict>
+</plist>

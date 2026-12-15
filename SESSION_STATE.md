@@ -12,6 +12,18 @@
 
 ---
 
+### Ops — 15DEC26 — Friday's letter assembly now has a clock: 15:30
+
+- **Philip, 15DEC26: "Schedule Friday's assembly for 15:30."** The letter's centre has been drafted on Thursday since 14DEC26, and the assembly itself was still a hand task with nothing on the clock — a Friday that ended without a draft was named by the 18:00 watch and by nothing else. The assembly now has an owner and an hour.
+- **`com.huffmanwrites.digest-assembly`, Friday 15:30 CT.** `scripts/digest-assembly-runner.sh` asks `scripts/digest-assembly.py --check` (Friday is due for tomorrow's Saturday; a Saturday fire still serves a missed one), then hands the writer a brief built at run time: the reflection file to copy verbatim, the posts this site published in the seven days before the letter (read from frontmatter `date:`, not mtimes, summaries and digests excluded), each series' newest installment with its URL, and the next free plate number read off `static/img/articles`. The draft lands at `pending/<Saturday>.md`, which is gitignored.
+- **It refuses to assemble without a reflection** (exit 4 and an alert), because a letter with no centre is the 2026-10-10 failure shipped again, and it leaves an existing letter alone (exit 5). Nothing in the runner commits, pushes, or creates a campaign; `digest-release` still owns 05:53 and the 06:00 send.
+- **Gates before a person reads it:** the shape (`--validate`: frontmatter fields, the 05:53 stamp on the letter's own Saturday, the reflection heading, the weekly reports, the Practice, the sign-off, the attribution, a hero that names a real file, a 900-word floor, no placeholders), both prose rules, `check-quotes --online`, `check-links --online --titles`, and the hero-path check.
+- **The smoke run earned its keep the way the running-bill one did not.** Its first version exited 0 on the smoke branch whether or not the writer answered, which is the same shape as the running-bill smoke that passed while the writer was failing to authenticate. The writer's output is now captured through a temp file and `grep -q "SMOKE-OK"` decides the smoke; the second run answered SMOKE-OK in four seconds and the assertion is pinned in `TestDigestAssembly`.
+- **Verified:** 856 gate tests green (15 new for the job); `check-plists` 27 schedules parse, are complete, and match what is installed (the never-run WARN cleared by the smoke, which wrote the log); the agent prints under `launchctl`; the plist installed and bootstrapped.
+- **Files:** `scripts/digest-assembly.py`, `scripts/digest-assembly-runner.sh`, `scripts/com.huffmanwrites.digest-assembly.plist`, `scripts/test_gates.py`, `skills/weekly-digest.md` (a section for the job and the cadence bullet corrected), `CLAUDE.md` (table row, and "two scheduled jobs" is now three).
+
+---
+
 ### Maintenance — December 15, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.

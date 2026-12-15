@@ -11530,6 +11530,170 @@ class TestDigestReflection(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------
+class TestDigestAssembly(unittest.TestCase):
+    """Friday's assembly of the Stoic Saturday letter.
+
+    Philip, 15DEC26: schedule Friday's assembly for 15:30. Thursday drafts the
+    reflection and this job builds the letter around it — the week's items, the
+    reports roundup, the Practice, the plate — and leaves it in `pending/` for
+    review. Nothing here publishes, commits or sends.
+
+    The shape rules are the ones a reviewer would otherwise check first, and the
+    runner's gates are the ones that make a draft safe to read: the quotation
+    verified online, and every cited link fetched with its own title compared.
+    """
+
+    SCRIPT = SCRIPTS / "digest-assembly.py"
+    ATTRIBUTION = ("*PRH | [huffmanwrites.org](https://www.huffmanwrites.org) | "
+                   "© Philip Huffman*")
+
+    def letter(self, *, stamp="2026-12-19T05:53:00-06:00", draft="false",
+               hero="img/articles/169-correction_16x9.webp",
+               reflection=True, signoff=True) -> str:
+        body = ('"Nothing is so much to be shunned as a lie." — Marcus Aurelius, '
+                '[*Meditations* 8.16](https://example.org/x) (trans. George Long, 1862)\n\n')
+        if reflection:
+            body += "**The reflection**\n\n"
+        body += "word " * 900 + "\n\n**The weekly reports**\n\nA sentence.\n\n"
+        body += "**The Practice**\n\nDo the thing.\n\n"
+        if signoff:
+            body += "See you next Saturday. — Phil\n\n"
+        body += "## Sources\n\n- A source.\n\n" + self.ATTRIBUTION + "\n"
+        return (
+            "---\n"
+            'title: "Stoic Saturday: The Test"\n'
+            'description: "One or two sentences."\n'
+            f"date: {stamp}\n"
+            "lastmod: 2026-12-19T05:00:00-06:00\n"
+            "author: Philip Huffman\n"
+            'sendfox_subject: "Stoic Saturday: The Test"\n'
+            "tags:\n  - weekly-digest\n  - stoicism\n"
+            f'hero_desktop: "{hero}"\n'
+            'hero_mobile: "img/articles/169-correction_4x5.webp"\n'
+            'hero_alt: "A plate."\n'
+            'hero_caption: "A line."\n'
+            f"draft: {draft}\n"
+            "featuredOnHome: true\n"
+            "---\n\n" + body
+        )
+
+    def run_script(self, *args):
+        return subprocess.run([sys.executable, str(self.SCRIPT), *args],
+                              capture_output=True, text=True)
+
+    def validate(self, text, date="2026-12-19"):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "letter.md"
+            path.write_text(text, encoding="utf-8")
+            return self.run_script("--validate", str(path), "--date", date)
+
+    def test_friday_is_due_for_saturdays_letter(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "2026-12-19-reflection.md").write_text("x", encoding="utf-8")
+            r = self.run_script("--check", "--today", "2026-12-18", "--pending", tmp)
+            self.assertEqual(r.returncode, 0, r.stdout)
+            self.assertIn("2026-12-19", r.stdout)
+
+    def test_a_tuesday_is_not_due(self):
+        r = self.run_script("--check", "--today", "2026-12-15", "--pending", "/tmp")
+        self.assertEqual(r.returncode, 3, r.stdout)
+
+    def test_a_saturday_still_assembles_a_missed_fire(self):
+        # launchd runs a missed StartCalendarInterval on wake; a Saturday fire
+        # must serve the letter that is still due rather than skip the week.
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "2026-12-19-reflection.md").write_text("x", encoding="utf-8")
+            r = self.run_script("--check", "--today", "2026-12-19", "--pending", tmp)
+            self.assertEqual(r.returncode, 0, r.stdout)
+
+    def test_an_existing_letter_is_left_alone(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "2026-12-19.md").write_text("x", encoding="utf-8")
+            Path(tmp, "2026-12-19-reflection.md").write_text("x", encoding="utf-8")
+            r = self.run_script("--check", "--today", "2026-12-18", "--pending", tmp)
+            self.assertEqual(r.returncode, 5, r.stdout)
+
+    def test_a_missing_reflection_is_a_failure_not_a_due_letter(self):
+        # The letter is built around its centre; assembling without one would
+        # publish a letter with no reflection, the failure of 2026-10-10.
+        with tempfile.TemporaryDirectory() as tmp:
+            r = self.run_script("--check", "--today", "2026-12-18", "--pending", tmp)
+            self.assertEqual(r.returncode, 4, r.stdout)
+
+    def test_a_shape_that_holds_validates(self):
+        r = self.validate(self.letter())
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_a_date_that_is_not_the_letters_saturday_fails(self):
+        r = self.validate(self.letter(stamp="2026-12-20T05:53:00-06:00"))
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("Saturday", r.stderr)
+
+    def test_a_stamp_that_is_not_the_release_hour_fails(self):
+        r = self.validate(self.letter(stamp="2026-12-19T06:00:00-06:00"))
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("05:53", r.stderr)
+
+    def test_a_letter_without_the_reflection_heading_fails(self):
+        r = self.validate(self.letter(reflection=False))
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("The reflection", r.stderr)
+
+    def test_a_letter_without_its_signoff_fails(self):
+        r = self.validate(self.letter(signoff=False))
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("sign-off", r.stderr)
+
+    def test_a_hero_that_names_no_file_fails(self):
+        r = self.validate(self.letter(hero="img/articles/999-nothing_16x9.webp"))
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("hero_desktop", r.stderr)
+
+    def test_a_draft_flag_fails(self):
+        # A draft flag is the one rule whose violation publishes nothing and
+        # reports OK everywhere else in the pipeline.
+        r = self.validate(self.letter(draft="true"))
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("draft", r.stderr)
+
+    def test_the_prompt_names_the_reflection_the_week_and_the_plate(self):
+        r = self.run_script("--prompt", "--date", "2026-12-19")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("skills/weekly-digest.md", r.stdout)
+        self.assertIn("2026-12-19-reflection.md", r.stdout)
+        self.assertIn("2026-12-19.md", r.stdout)
+        self.assertIn("content/posts/sitrep/", r.stdout)
+        self.assertIn("Global SITREP", r.stdout)
+        self.assertIn("hero-image.py", r.stdout)
+        self.assertIn("DO NOT publish", r.stdout)
+
+    def test_the_runner_gates_online_and_never_publishes(self):
+        code = "\n".join(
+            ln for ln in (SCRIPTS / "digest-assembly-runner.sh")
+            .read_text(encoding="utf-8").splitlines()
+            if not ln.lstrip().startswith("#"))
+        self.assertIn("ollama_require", code)
+        self.assertLess(code.find("ollama_require"), code.find("claude -p"))
+        self.assertIn("check-quotes.py --file", code)
+        self.assertIn("check-links.py --file", code)
+        self.assertIn("--titles", code)
+        self.assertIn("digest-assembly.py --validate", code)
+        self.assertIn('grep -q "SMOKE-OK"', code)
+        self.assertNotIn("git commit", code)
+        self.assertNotIn("git push", code)
+        self.assertNotIn("digest-campaign", code)
+
+    def test_the_schedule_is_friday_afternoon(self):
+        import plistlib
+        d = plistlib.loads(
+            (SCRIPTS / "com.huffmanwrites.digest-assembly.plist").read_bytes())
+        self.assertEqual(d["Label"], "com.huffmanwrites.digest-assembly")
+        self.assertEqual(d["StartCalendarInterval"],
+                         {"Weekday": 5, "Hour": 15, "Minute": 30})
+        self.assertIn("digest-assembly-runner.sh", " ".join(d["ProgramArguments"]))
+
+
+# --------------------------------------------------------------------------
 # The downloadable reading list.
 # --------------------------------------------------------------------------
 class TestReadingList(unittest.TestCase):
