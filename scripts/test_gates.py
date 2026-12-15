@@ -9148,7 +9148,7 @@ class TestSaganRelease(unittest.TestCase):
         home = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, home, True)
         env = {k: v for k, v in os.environ.items() if k != "PATH"}
-        env.update(HOME=str(home), **clock)
+        env.update(HOME=str(home), SAGAN_RELEASE_ALERT="/usr/bin/true", **clock)
         done = subprocess.run(["/bin/bash", str(self.RUNNER)], env=env,
                               capture_output=True, text=True, timeout=120)
         log = home / "Library" / "Logs" / "sagan-release.out.log"
@@ -9231,7 +9231,7 @@ class TestVeteransRelease(unittest.TestCase):
         home = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, home, True)
         env = {k: v for k, v in os.environ.items() if k != "PATH"}
-        env.update(HOME=str(home), **clock)
+        env.update(HOME=str(home), VETERANS_RELEASE_ALERT="/usr/bin/true", **clock)
         done = subprocess.run(["/bin/bash", str(self.RUNNER)], env=env,
                               capture_output=True, text=True, timeout=120)
         log = home / "Library" / "Logs" / "veterans-release.out.log"
@@ -11007,8 +11007,20 @@ class TestGroundStopConclusionRelease(unittest.TestCase):
     def run_runner_files(self, env_extra):
         home = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, home, True)
+        # The alert target is stubbed, not just $HOME. A temporary HOME isolated
+        # the durable log and left the desktop banner live: the suite raised
+        # "ground-stop-conclusion (exit 3) — the source pack is missing" on
+        # 15DEC26, months after this job was uninstalled. The stub records the
+        # alert so the tests can assert it was raised.
+        stub = home / "alert-stub.sh"
+        stub.write_text(
+            '#!/bin/bash\n'
+            f'printf "%s | %s | %s\\n" "$1" "$2" "$3" >> "{home / "alerts.log"}"\n',
+            encoding="utf-8")
+        stub.chmod(0o755)
         env = {k: v for k, v in os.environ.items() if k != "PATH"}
-        env.update(HOME=str(home), **env_extra)
+        env.update(HOME=str(home), GROUND_STOP_CONCLUSION_ALERT=str(stub),
+                   **env_extra)
         done = subprocess.run(["/bin/bash", str(self.RUNNER)], env=env,
                               capture_output=True, text=True, timeout=120)
         return done.returncode, home
@@ -11032,6 +11044,23 @@ class TestGroundStopConclusionRelease(unittest.TestCase):
             "GROUND_STOP_CONCLUSION_PACK": "/nonexistent/pack.md"})
         self.assertEqual(rc, 3)
         self.assertIn("missing /nonexistent/pack.md", log)
+
+    def test_a_missing_pack_raises_the_alert_through_the_stub(self):
+        rc, home = self.run_runner_files({
+            "GROUND_STOP_CONCLUSION_TODAY": "2026-12-01",
+            "GROUND_STOP_CONCLUSION_PACK": "/nonexistent/pack.md"})
+        self.assertEqual(rc, 3)
+        recorded = (home / "alerts.log").read_text(encoding="utf-8")
+        self.assertIn("ground-stop-conclusion | 3", recorded)
+        self.assertIn("the source pack is missing", recorded)
+
+    def test_the_runner_never_reaches_the_real_alert_from_a_test(self):
+        # The path is injectable and the harness injects it; a hardcoded call is
+        # what put a failed-job banner on the desktop while the job was gone.
+        code = self.RUNNER.read_text(encoding="utf-8")
+        self.assertIn('ALERT="${GROUND_STOP_CONCLUSION_ALERT:-', code)
+        self.assertIn('alert() { "$ALERT"', code)
+        self.assertNotIn('alert() { "$REPO/scripts/alert-failure.sh"', code)
 
     def test_a_pack_without_a_citation_list_stops_the_run(self):
         tmp = Path(tempfile.mkdtemp())
@@ -11691,6 +11720,36 @@ class TestDigestAssembly(unittest.TestCase):
         self.assertEqual(d["StartCalendarInterval"],
                          {"Weekday": 5, "Hour": 15, "Minute": 30})
         self.assertIn("digest-assembly-runner.sh", " ".join(d["ProgramArguments"]))
+
+
+class TestRunnerAlertsAreInjectable(unittest.TestCase):
+    """A runner the test suite executes must not reach the desktop banner.
+
+    Measured 15DEC26: the suite raised "ground-stop-conclusion (exit 3) — the
+    source pack is missing" while the job had been uninstalled for two weeks.
+    The tests had always isolated $HOME, which caught the durable log and missed
+    the notification, because the alert path was hardcoded. The rule: a runner
+    that a test executes either does not alert at all, or names its alert target
+    through an environment override the harness can point at a stub.
+    """
+
+    def test_every_runner_the_suite_executes_can_be_redirected(self):
+        text = (SCRIPTS / "test_gates.py").read_text(encoding="utf-8")
+        prefix = "RUNNER = SCRIPTS / "
+        names = sorted({ln.strip().split('"')[1] for ln in text.splitlines()
+                        if ln.strip().startswith(prefix) and ln.count('"') >= 2})
+        names = [n for n in names if n.endswith(".sh")]
+        self.assertTrue(names, "no RUNNER constants found")
+        for name in names:
+            code = (SCRIPTS / name).read_text(encoding="utf-8")
+            if "alert-failure.sh" not in code:
+                continue
+            self.assertRegex(
+                code, r'ALERT="\$\{[A-Z0-9_]+:-',
+                f"{name} alerts but its target is not injectable")
+            self.assertNotRegex(
+                code, r'alert\(\) \{ "\$REPO/scripts/alert-failure\.sh"',
+                f"{name} hardcodes the real alert in its alert()")
 
 
 # --------------------------------------------------------------------------

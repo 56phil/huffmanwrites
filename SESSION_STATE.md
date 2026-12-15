@@ -12,6 +12,15 @@
 
 ---
 
+### Ops — 15DEC26 — The ground-stop banner was the test suite, not the job
+
+- **The banner read `FAILED ground-stop-conclusion (exit 3) — the source pack is missing; nothing to write from`, at 06:23:18, and Philip saw it "again".** The job has not existed since 01DEC26: `launchctl print` answers "could not find service", `~/Library/LaunchAgents` holds no plist for it, and its log was last written 01DEC26 10:10. The durable record settled it further: `huffmanwrites-alerts.log` had **no** entry for it, and that file is written before the notification.
+- **The caller was `scripts/test_gates.py`.** The 06:23:18 banner lands inside a full-suite run. The tests had always run the runner with a temporary `HOME`, which isolates the durable log and **not** the banner, because `alert()` in `ground-stop-conclusion-release-runner.sh` hardcoded `$REPO/scripts/alert-failure.sh`. Every suite run that exercises the pack guards posted the same notification to the desktop. This is the install-secret failure in another costume: a test reaching a live side effect.
+- **Fixed at the runner and pinned in the harness.** `ALERT="${GROUND_STOP_CONCLUSION_ALERT:-…}"` and `alert()` uses it; the test helper writes a stub that records `job | code | detail` into the temp home and passes it, so the alert path itself is now asserted (`test_a_missing_pack_raises_the_alert_through_the_stub`). A new class, `TestRunnerAlertsAreInjectable`, scans the `RUNNER` constants the suite executes and fails one whose alert cannot be redirected — it immediately found `sagan-release-runner.sh` and `veterans-release-runner.sh`, which also hardcoded the call; both gained `<JOB>_ALERT` overrides and their helpers a stub.
+- **Verified:** 859 tests green; the real `huffmanwrites-alerts.log` **mtime and size unchanged across a full suite run**, which is the measurement this entry exists for; `bash -n` on the three runners; `check-plists` 27 schedules matching what is installed. The rule is recorded in CLAUDE.md beside the fixture-rot bullet.
+
+---
+
 ### Ops — 15DEC26 — Friday's letter assembly now has a clock: 15:30
 
 - **Philip, 15DEC26: "Schedule Friday's assembly for 15:30."** The letter's centre has been drafted on Thursday since 14DEC26, and the assembly itself was still a hand task with nothing on the clock — a Friday that ended without a draft was named by the 18:00 watch and by nothing else. The assembly now has an owner and an hour.

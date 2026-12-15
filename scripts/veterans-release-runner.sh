@@ -37,6 +37,9 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/us
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 JOB="veterans-release"
+# Injectable so the test suite can point it at a stub: a temporary HOME caught
+# the durable log and missed the desktop banner (15DEC26, ground-stop).
+ALERT="${VETERANS_RELEASE_ALERT:-$REPO/scripts/alert-failure.sh}"
 OUT_LOG="$HOME/Library/Logs/veterans-release.out.log"
 ERR_LOG="$HOME/Library/Logs/veterans-release.err.log"
 ARTICLE="content/posts/essays/the-eleventh-hour.md"
@@ -64,7 +67,7 @@ fi
 
 if [ ! -f "$ARTICLE" ]; then
   log "missing $ARTICLE, aborting"
-  "$REPO/scripts/alert-failure.sh" "$JOB" 1 "missing $ARTICLE; see $OUT_LOG" || true
+  "$ALERT" "$JOB" 1 "missing $ARTICLE; see $OUT_LOG" || true
   exit 1
 fi
 
@@ -73,12 +76,12 @@ fi
 # as one opaque dispatch failure.
 if ! command -v gh >/dev/null 2>&1; then
   log "gh not found on PATH, aborting"
-  "$REPO/scripts/alert-failure.sh" "$JOB" 1 "gh not found on PATH; see $OUT_LOG" || true
+  "$ALERT" "$JOB" 1 "gh not found on PATH; see $OUT_LOG" || true
   exit 1
 fi
 if ! gh auth status >/dev/null 2>&1; then
   log "gh is not authenticated, aborting"
-  "$REPO/scripts/alert-failure.sh" "$JOB" 1 "gh not authenticated; see $ERR_LOG" || true
+  "$ALERT" "$JOB" 1 "gh not authenticated; see $ERR_LOG" || true
   exit 1
 fi
 
@@ -96,7 +99,7 @@ if [ "$already_live" -eq 0 ]; then
   RC=$?
   if [ "$RC" -ne 0 ]; then
     log "dispatch failed (republish-pages exit $RC), not verifying"
-    "$REPO/scripts/alert-failure.sh" "$JOB" "$RC" "dispatch failed, exit $RC; see $OUT_LOG" || true
+    "$ALERT" "$JOB" "$RC" "dispatch failed, exit $RC; see $OUT_LOG" || true
     exit "$RC"
   fi
   log "dispatched a Pages build for $SHA; verifying the page"
@@ -105,7 +108,7 @@ if [ "$already_live" -eq 0 ]; then
   RC=$?
   if [ "$RC" -ne 0 ]; then
     log "--- veterans-release done (exit $RC) — the page did not answer"
-    "$REPO/scripts/alert-failure.sh" "$JOB" "$RC" "see $OUT_LOG" || true
+    "$ALERT" "$JOB" "$RC" "see $OUT_LOG" || true
     exit "$RC"
   fi
 fi
@@ -117,5 +120,5 @@ MIRROR_RC=$?
 log "mirror-post exit $MIRROR_RC"
 
 log "--- veterans-release done (exit 0)"
-"$REPO/scripts/alert-failure.sh" "$JOB" 0 "see $OUT_LOG" || true
+"$ALERT" "$JOB" 0 "see $OUT_LOG" || true
 exit 0

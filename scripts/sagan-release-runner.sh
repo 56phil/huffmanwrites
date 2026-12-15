@@ -31,6 +31,9 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/us
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 JOB="sagan-release"
+# Injectable so the test suite can point it at a stub: a temporary HOME caught
+# the durable log and missed the desktop banner (15DEC26, ground-stop).
+ALERT="${SAGAN_RELEASE_ALERT:-$REPO/scripts/alert-failure.sh}"
 OUT_LOG="$HOME/Library/Logs/sagan-release.out.log"
 ERR_LOG="$HOME/Library/Logs/sagan-release.err.log"
 ARTICLE="content/posts/essays/the-candle-and-the-dark.md"
@@ -55,7 +58,7 @@ fi
 
 if [ ! -f "$ARTICLE" ]; then
   log "missing $ARTICLE, aborting"
-  "$REPO/scripts/alert-failure.sh" "$JOB" 1 "missing $ARTICLE; see $OUT_LOG" || true
+  "$ALERT" "$JOB" 1 "missing $ARTICLE; see $OUT_LOG" || true
   exit 1
 fi
 
@@ -64,12 +67,12 @@ fi
 # as one opaque dispatch failure.
 if ! command -v gh >/dev/null 2>&1; then
   log "gh not found on PATH, aborting"
-  "$REPO/scripts/alert-failure.sh" "$JOB" 1 "gh not found on PATH; see $OUT_LOG" || true
+  "$ALERT" "$JOB" 1 "gh not found on PATH; see $OUT_LOG" || true
   exit 1
 fi
 if ! gh auth status >/dev/null 2>&1; then
   log "gh is not authenticated, aborting"
-  "$REPO/scripts/alert-failure.sh" "$JOB" 1 "gh not authenticated; see $ERR_LOG" || true
+  "$ALERT" "$JOB" 1 "gh not authenticated; see $ERR_LOG" || true
   exit 1
 fi
 
@@ -85,7 +88,7 @@ bash "$REPO/scripts/republish-pages.sh" "$SHA" >> "$OUT_LOG" 2>> "$ERR_LOG"
 RC=$?
 if [ "$RC" -ne 0 ]; then
   log "dispatch failed (republish-pages exit $RC), not verifying"
-  "$REPO/scripts/alert-failure.sh" "$JOB" "$RC" "dispatch failed, exit $RC; see $OUT_LOG" || true
+  "$ALERT" "$JOB" "$RC" "dispatch failed, exit $RC; see $OUT_LOG" || true
   exit "$RC"
 fi
 log "dispatched a Pages build for $SHA; verifying the page"
@@ -94,5 +97,5 @@ python3 "$REPO/scripts/verify-published.py" --article "$ARTICLE" >> "$OUT_LOG" 2
 RC=$?
 
 log "--- sagan-release done (exit $RC)"
-"$REPO/scripts/alert-failure.sh" "$JOB" "$RC" "see $OUT_LOG" || true
+"$ALERT" "$JOB" "$RC" "see $OUT_LOG" || true
 exit "$RC"

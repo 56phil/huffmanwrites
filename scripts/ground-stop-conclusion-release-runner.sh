@@ -37,9 +37,17 @@ SKILL="$REPO/skills/ground-stop-conclusion.md"
 PACK="${GROUND_STOP_CONCLUSION_PACK:-$REPO/future-pieces/faa-ground-stop-source-notes.md}"
 LOG_DIR="$HOME/Library/Logs"
 
+# The alert target is injectable because the tests run this script with a
+# temporary HOME and must not reach the real banner. They always did run it with
+# a temporary HOME; the alert was nonetheless posted to the desktop, because
+# this path was hardcoded and $HOME was the only part isolated. The suite fired
+# a "ground-stop-conclusion (exit 3) — the source pack is missing" banner on
+# 15DEC26 while the job was uninstalled, which is how it was found.
+ALERT="${GROUND_STOP_CONCLUSION_ALERT:-$REPO/scripts/alert-failure.sh}"
+
 stamp() { date '+%Y-%m-%d %H:%M:%S %Z'; }
 log()   { echo "$(stamp): $*" >> "$OUT_LOG"; }
-alert() { "$REPO/scripts/alert-failure.sh" "$JOB" "$1" "$2" || true; }
+alert() { "$ALERT" "$JOB" "$1" "$2" || true; }
 
 # Provider routing: Claude Code appends /v1/messages to ANTHROPIC_BASE_URL, so
 # the base URL must NOT carry a /v1 suffix. Model id must match `ollama list`.
