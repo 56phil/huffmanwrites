@@ -3,7 +3,7 @@ title: "The Machine in the Likeness of a Man's Mind: Herbert's Warning and the R
 description: "Frank Herbert wrote the Butlerian Jihad as backstory: a crusade against thinking machines, and a warning that the danger was never the machine. The race to AGI runs on the same bargain, and the seed of our destruction is planted every time we hand over judgment and keep the title."
 date: 2026-12-15T04:30:00-06:00
 author: Philip Huffman
-lastmod: 2026-12-15T04:30:00-06:00
+lastmod: 2026-12-15T06:05:00-06:00
 featuredOnHome: true
 hero_desktop: "img/articles/186-likeness_16x9.webp"
 hero_mobile: "img/articles/186-likeness_4x5.webp"
@@ -68,7 +68,7 @@ Herbert's catastrophe did not begin with a machine deciding to take over. It beg
 
 ## My own ledger
 
-I use these tools. This site's prose is drafted in part by a model, its gates are scripts, and its daily report is assembled by an agent at six in the morning while I am asleep. I have written before that the tool exposes structure and does not originate judgment, and I believe it. The distinction is also easy to state and hard to hold at four in the morning when the draft is late and the checker passes.
+I use these tools. This site's prose is drafted in part by a model, its gates are scripts, and its daily report is assembled by an agent at six in the morning as I enjoy my first dose of caffeine. I have written before that the tool exposes structure and does not originate judgment, and I believe it. The distinction is also easy to state and hard to hold at four in the morning when the draft is late and the checker passes.
 
 Every time I accept a sentence I did not verify, I plant a seed. Not because the sentence is wrong, and not because the model is hostile, but because the habit is the mechanism. Ten thousand small delegations do not feel like a surrender. They feel like a workflow.
 
