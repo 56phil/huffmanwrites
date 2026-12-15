@@ -4,8 +4,9 @@ description: "A summary and review of Frank Herbert's Dune — the 1965 novel th
 date: 2026-10-12T00:00:00Z
 author: Philip Huffman
 sort_key: "Herbert, Frank"
-lastmod: 2026-10-12T00:00:00Z
+lastmod: 2026-12-15T00:00:00Z
 tags:
+  - ai
   - classics
   - ecology
   - fiction
@@ -33,6 +34,13 @@ tags:
 ## Herbert's Real Dunes
 
 The novel's ecological spine is not invented. In 1957 Herbert traveled to Florence, Oregon, to report on the U.S. Department of Agriculture's efforts to stabilize the coastal dunes, a project that consumed him and never became the article he intended. The dunes became Arrakis. By the time he wrote *Dune*, he had spent years reading dry-land ecology, and he dedicated the book to the people who do that work: "to the dry-land ecologists, wherever they may be, in whatever time they work, this effort at prediction is dedicated in humility and admiration" ([JSTOR Daily](https://daily.jstor.org/the-ecological-prescience-of-dune/)). In a 1980 essay he explained what he had been afraid of, and the fear was political as much as ecological: "I had already written several pieces about ecological matters, but my superhero concept filled me with a concern that ecology might be the next banner for demagogues and would-be heroes" ([JSTOR Daily](https://daily.jstor.org/the-ecological-prescience-of-dune/), quoting Herbert's "Dune Genesis," 1980). That sentence is the whole book. Herbert's subject is not the desert for its own sake; it is the way land, resource, and belief become the raw material of a movement that eats the people it claims to serve.
+
+---
+## The Butlerian Jihad and the Race to Build AGI
+
+The universe of *Dune* contains no thinking machines, and the absence has a history. The Butlerian Jihad, a crusade against computers and conscious robots, ended with a commandment raised in its place: "Thou shalt not make a machine in the likeness of a man's mind," a wording the Reverend Mother corrects in the same chapter to "a machine to counterfeit a human mind" ([Chapter One](https://sites.prh.com/dune/read-an-excerpt), Penguin Random House excerpt). What the war produced was not a paradise but a reversal. Banned from machines, Herbert's civilization trained its people instead: Mentats to compute, Bene Gesserit to analyze, Guild navigators to fold space. The result was a feudal order organized around the prohibition.
+
+Herbert's warning is not about a machine that wants something. "Once, men turned their thinking over to machines in the hope that this would set them free. But that only permitted other men with machines to enslave them." ([Chapter One](https://sites.prh.com/dune/read-an-excerpt)) The danger he names is a civilization that stops deciding, and it is the frame for the race to build artificial general intelligence. [The Machine in the Likeness of a Man's Mind](/posts/essays/the-machine-in-the-likeness-of-a-mans-mind/) reads the builders' own published words against that commandment: the labs that call the work a race, the open letters asking for a pause that did not happen, and the safety work run inside the competition. The seeds of our own destruction, the essay argues, are not in a data center; they are planted in the reasonable decision to stop thinking because something else can do it faster.
 
 ---
 ## A Respectful Disagreement
