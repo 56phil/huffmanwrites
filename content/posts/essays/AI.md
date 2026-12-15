@@ -3,7 +3,7 @@ title: "The History of Artificial Intelligence and AI Agents and Their Impact on
 description: "A comprehensive history of AI from its conceptual precursors through the emergence of agentic systems, examining how each epoch reshaped human expectations, labor markets, governance, and culture."
 date: 2026-05-21T00:00:00Z
 author: Philip Huffman
-lastmod: 2026-08-07T00:00:00Z
+lastmod: 2026-12-15T06:15:00-06:00
 draft: false
 featuredOnHome: true
 tags:
@@ -233,6 +233,8 @@ Third, the governance challenge will intensify. The current regulatory framework
 Fourth, the societal adaptation to AI will continue to be uneven. Those with access to education, capital, and technical skills will benefit disproportionately, while those whose jobs are most directly automated will be left behind. Bridging this gap will require policy innovation at scale.
 
 The history of AI is a history of overpromise and under-delivery, followed by breakthroughs that exceeded even the most optimistic expectations. It is a story of human ingenuity, ambition, and the persistent desire to extend the reach of human intelligence through technology. As AI agents become more capable, autonomous, and integrated into the fabric of daily life, the fundamental question that Alan Turing posed in 1950 remains as relevant today as it was then: what does it mean for a machine to exhibit intelligent behavior, and what obligations do we have as the creators of systems that may one day surpass us?
+
+The question has a literary ancestor older than the timelines. Frank Herbert wrote *Dune* in 1965 about a civilization that had already fought a crusade against thinking machines, banned them, and organized its institutions around a prohibition that stood as the scar of a catastrophe. [The Machine in the Likeness of a Man's Mind](/posts/essays/the-machine-in-the-likeness-of-a-mans-mind/) reads the present race against that warning, and against the older essays on this site about [the probability of AI ending humanity](/posts/essays/the-probability-of-ai-ending-humanity/) and [the probability that it takes over the world](/posts/essays/the-probability-of-ai-taking-over-the-world/). The argument there is that Herbert's danger was never the machine. It was the men who owned it, and the people who stopped deciding.
 
 ---
 
