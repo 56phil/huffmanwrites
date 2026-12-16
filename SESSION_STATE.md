@@ -12,6 +12,18 @@
 
 ---
 
+### Content — 16DEC26 — The 11DEC26 Running Bill's citations are repaired and the column is inside its band
+
+- **Five of the piece's eleven inline citations pointed at `#sources` entries that were never in the list.** `([BBC News, 16 October 2026](#sources))`, Al Jazeera 20OCT26, CRS LSB11398 (23FEB26), Executive Order 14389 (25FEB26) and BBC 05NOV26 all landed the reader on a seven-entry bibliography that named none of them. Every gate passed, because no gate follows a `#sources` fragment to its target — `check-quotes` audits epigraphs, `check-links` audits URLs, and a fragment anchor is neither.
+- **The four missing entries were added from URLs the corpus already cites, never constructed:** `open-letter-to-donald-trump.md` (BBC 16OCT26, Al Jazeera 20OCT26, LSB11398, EO 14389, BBC 05NOV26), `twelve-emergencies.md` (LSB11398, EO 14389) and `sitrep-2026-11-05.md` (BBC 05NOV26). All twelve links now probe with `check-links.py --file --online --titles`: 12 ok, 0 dead.
+- **One anchor had drifted from its page and was moved to the live title.** CBS's `government-shutdown-senate-house` page was re-headlined after the signing; its own record reads `datePublished 2026-12-11T12:32:00-0500`, `dateModified 2026-12-12T14:21:21-0500`, and the title the sweep fetches is "Government shutdown averted as Trump signs short-term funding bill". The citation keeps 11DEC26, which is the page's own publication date.
+- **The list was restyled to the column's documented shape,** `Author. (2026, Month D). [Title](url).`, which `skills/running-bill.md:85` and the writer's brief require. The 11DEC list predated that rule.
+- **Length is now inside 700–1600 whole-file words: 1,590** (prose 1,350, Sources 238), down from 1,668. The bibliography's "The source for…" annotations were dropped and about 82 words of redundant prose were cut — the signpost paragraph after the two definitions, the 71-vote margin restated after 85-14, and a few doubled clauses. No claim, quotation, or citation was removed. `lastmod` is now 16DEC26.
+- **The validator's only remaining complaint is `frontmatter does not say draft: true`,** which is the drafting rule and correct for a published piece. Em-dashes 0, prepositions 0, `check-report-frontmatter --file` OK, `check-quotes --online` OK (0 attributions), production build OK.
+- **A second instance of the same anchor drift was found and left alone:** `sitrep-2026-10-16.md` links `c58jz174w89ro` as "Zelensky rallies EU support…" while the page the sweep fetches is titled "Zelensky says Ukraine has right to defend itself after Trump calls latest strikes a 'disgrace'". Reported by the Monday sweep, non-fatal, and not touched in this pass.
+
+---
+
 ### Maintenance — December 16, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
