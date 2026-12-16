@@ -11362,6 +11362,24 @@ class TestPythonPin(unittest.TestCase):
             f"suite on the pinned interpreter — the two must agree or a test "
             f"can pass here and fail the deploy.")
 
+    def test_the_picker_finds_an_interpreter_at_the_pinned_version(self):
+        r = subprocess.run(["bash", str(SCRIPTS / "pinned-python.sh")],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+        path = r.stdout.strip()
+        self.assertTrue(os.access(path, os.X_OK), path)
+        v = subprocess.run(
+            [path, "-c", "import platform; print(platform.python_version())"],
+            capture_output=True, text=True).stdout.strip()
+        self.assertEqual(v, self.pinned(), f"{path} is {v}, not the pinned version")
+
+    def test_the_picker_says_no_when_nothing_matches_the_pin(self):
+        r = subprocess.run(["bash", str(SCRIPTS / "pinned-python.sh"), "0.0.0"],
+                           capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("no interpreter matching 0.0.0", r.stderr)
+        self.assertEqual(r.stdout.strip(), "")
+
 
 # --------------------------------------------------------------------------
 class TestPrePushHook(unittest.TestCase):
@@ -11400,15 +11418,32 @@ class TestPrePushHook(unittest.TestCase):
         self.assertIn("SKIP_GATE_TESTS=1", r.stderr)
 
     def test_the_interactive_branch_ends_in_the_suite_itself(self):
-        # The suite takes about a minute, so the assertion is on the shape
-        # of the branch rather than on a run: the last thing it does is exec the
+        # The suite takes about a minute, so the assertion is on the shape of
+        # the branch rather than on a run: the last thing it does is exec the
         # suite, which makes the suite's exit code the hook's, which is what
         # aborts the push.
         text = self.HOOK.read_text(encoding="utf-8")
         self.assertIn("[ ! -t 1 ]", text)
-        self.assertIn("exec python3 scripts/test_gates.py", text)
+        self.assertIn('exec "$PY" scripts/test_gates.py', text)
         self.assertLess(text.index("[ ! -t 1 ]"),
-                        text.index("exec python3 scripts/test_gates.py"))
+                        text.index('exec "$PY" scripts/test_gates.py'))
+
+    def test_the_hook_takes_its_interpreter_from_the_pin_not_from_path(self):
+        # Measured 16DEC26: a git client launched from the Finder has
+        # /usr/bin:/bin on PATH, where macOS's stub python3 is 3.9.6, and the
+        # suite then reported two failures and blocked the push. The hook must
+        # ask the picker, which reads the workflow's pin.
+        text = self.HOOK.read_text(encoding="utf-8")
+        self.assertIn("scripts/pinned-python.sh", text)
+        self.assertNotIn("exec python3 scripts/test_gates.py", text)
+
+    def test_the_hook_restores_the_tool_directories(self):
+        # The same Finder launch has no Homebrew tool at all, and a test that
+        # needs pdftotext SKIPS rather than fails — a silent coverage loss in
+        # the one run whose whole job is to catch a red suite. Measured: 881
+        # tests with 1 skipped under that PATH, none under a shell's.
+        text = self.HOOK.read_text(encoding="utf-8")
+        self.assertIn('export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"', text)
 
     def test_the_hook_is_tracked_and_executable(self):
         # A hook that lives only in .git exists on one machine and dies with the
