@@ -12,6 +12,15 @@
 
 ---
 
+### Content — 16DEC26 — The 16OCT26 SITREP's BBC anchor follows its page
+
+- **The anchor named a headline the page no longer serves.** `sitrep-2026-10-16.md` linked `bbc.co.uk/news/articles/c58jz174w89ro` as "Zelensky rallies EU support as Trump says Ukraine leader 'more difficult to deal with than Putin'". The page was re-headlined the day it published (`datePublished 2026-10-16T08:47Z`, `dateModified 15:59Z`) and its own `<title>` and `og:title` now read "Zelensky says Ukraine has right to defend itself after Trump calls latest strikes a 'disgrace'"; the Monday sweep has reported the pair as a TITLE MISMATCH since.
+- **Changed:** the anchor text only, to the page's own title, and `lastmod` to 16DEC26. The citation date stays October 16, 2026, which is the page's publication date, and the claim-to-source annotation is untouched.
+- **Verified:** `check-links.py --file --online --titles` now reports **0 title mismatches** for the file (34 of 36 links ok; the two not fetched are a BLS 415 and one CourtListener timeout, which are claims about the checker); `check-report-frontmatter --anchors-corpus` OK over 401 posts; em-dashes 0; prepositions 0; `hugo --gc --minify` OK.
+- **This is the same drift corrected in the 11DEC26 Running Bill the same morning,** found through the same check: a re-headlined page leaves a correct citation looking like a wrong one, and only `--titles` can see it.
+
+---
+
 ### Content — 16DEC26 — The 11DEC26 Running Bill's citations are repaired and the column is inside its band
 
 - **Five of the piece's eleven inline citations pointed at `#sources` entries that were never in the list.** `([BBC News, 16 October 2026](#sources))`, Al Jazeera 20OCT26, CRS LSB11398 (23FEB26), Executive Order 14389 (25FEB26) and BBC 05NOV26 all landed the reader on a seven-entry bibliography that named none of them. Every gate passed, because no gate follows a `#sources` fragment to its target — `check-quotes` audits epigraphs, `check-links` audits URLs, and a fragment anchor is neither.
