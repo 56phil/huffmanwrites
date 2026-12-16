@@ -189,6 +189,46 @@ The clock is injectable (`--now`) and the content root is injectable
 the real corpus on the real date goes red the week the column publishes, inside
 its own run. `TestNoTestAssertsAboutToday` enforces the shape.
 
+### Re-verifying the draft before it publishes
+
+**The column is written on Thursday and read on Friday, and that gap is where
+citations rot.** The draft runner checks the draft's *shape*; nothing looked at
+whether its sources still said what the draft claimed. Measured: the 11DEC26
+column's citations were repaired after it published, and a SITREP's BBC anchor
+had to be followed to a re-headlined page. So the 07:30 fire now also runs
+`scripts/check-draft-freshness.py` on whichever version of the file it finds:
+
+- **links** — `check-links.py --online --titles --file`, whose title comparison
+  is the one check that can see a link resolving to the *wrong* article. That
+  comparison is deliberately non-fatal in the gate itself; here its lines are
+  counted as findings.
+- **markers** — every inline `([Publisher, 12 December 2026](#sources))` must
+  name a source the `## Sources` list carries, on the date claimed. The marker
+  is the only thing tying a sentence to the page it came from.
+- **figures** — every date-bound dollar figure is re-derived: the debt from
+  Treasury's record for that day (and the check names the record when the day
+  named is not a business day), the refund from `data/running-bill.yml`.
+
+**What it does not check, and prints that it did not:** quotations.
+`check-quotes.py` audits em-dash epigraphs, and this column carries none —
+measured on the 18DEC26 draft it reports "scanned 1 files, 0 attributions"
+while the piece holds four quotations. A verdict that said "quotations OK"
+would be reporting a check it never performed, so the run names the gap and
+the writer's own reading remains the control.
+
+Exit: 0 fresh, 1 findings, 3 the sources were not read (a `--no-fetch` run is
+never reported fresh), 4 no `## Sources` to verify against. A blocked host is a
+note, never a finding: "we could not look" is not "it is wrong".
+
+Run it by hand before publishing:
+
+```
+python3 scripts/check-draft-freshness.py --file content/posts/essays/running-bill-2026-12-18.md
+```
+
+It reads any post with a `## Sources` block, so it is not confined to this
+series; only the figure frames are the column's own.
+
 ## Fixed plate
 
 `178-running-bill_16x9.webp` and `178-running-bill_4x5.webp`, pinned per

@@ -82,6 +82,7 @@ ilw = load("is-last-weekday")
 nsw = load("nord-stream-watch")
 ew = load("essay-watch")
 ma = load("mirror-article")
+cdf = load("check-draft-freshness")
 
 EM = "\u2014"
 
@@ -11278,6 +11279,35 @@ class TestRunningBillWatch(unittest.TestCase):
         r = self.run_watch(section="/nonexistent-running-bill-root")
         self.assertEqual(r.returncode, 3)
 
+    def test_a_stale_draft_says_so_in_the_banner(self):
+        # The 07:30 fire is the moment the column is read for publication, so
+        # the re-verification belongs here rather than in a job of its own: the
+        # draft is written on Thursday and nothing else looks at it before it
+        # is published.
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "running-bill-2026-12-18.md").write_text(
+                "---\ntitle: x\ndraft: true\n---\n"
+                "A claim.([Politico, 12 December 2026](#sources))\n\n"
+                "## Sources\n\n- CNBC. (2026, December 12). [t](https://example.com/a).\n",
+                encoding="utf-8")
+            r = self.run_watch(section=tmp, extra=("--no-fetch",))
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("DRAFT", r.stdout)
+            self.assertIn("STALE", r.stdout)
+
+    def test_a_published_column_that_stops_matching_its_sources_alerts(self):
+        # The other half: the column can publish and a citation rot the same
+        # morning. The Friday fire then reports a live page, not a draft.
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "running-bill-2026-12-18.md").write_text(
+                "---\ntitle: x\ndraft: false\n---\n"
+                "A claim.([Politico, 12 December 2026](#sources))\n\n"
+                "## Sources\n\n- CNBC. (2026, December 12). [t](https://example.com/a).\n",
+                encoding="utf-8")
+            r = self.run_watch(section=tmp, extra=("--no-fetch",))
+            self.assertEqual(r.returncode, 1, r.stdout)
+            self.assertIn("STALE", r.stdout)
+
     def test_the_schedule_is_one_moment_a_week(self):
         import plistlib
         p = SCRIPTS / "com.huffmanwrites.running-bill-watch.plist"
@@ -11295,6 +11325,135 @@ class TestRunningBillWatch(unittest.TestCase):
             self.assertTrue(
                 (REPO / "static" / "img" / "articles"
                  / f"178-running-bill_{suffix}.webp").exists())
+
+
+# --------------------------------------------------------------------------
+class TestDraftFreshness(unittest.TestCase):
+    """A draft re-verified against the pages it cites, before it publishes.
+
+    The draft is written on Thursday and read on Friday, and nothing looked at
+    it in between: the draft runner checks shape, and the Friday watch asked
+    only whether the file was published. The 11DEC26 column's citations were
+    repaired after it published, which is the defect this closes.
+
+    These pin the RULES, including two false accusations the first version made
+    against correct citations — a month-only date ("July 2026", the DWT filing)
+    read as day twenty, and a classical citation carrying a translator's year
+    instead of a publication date.
+    """
+
+    COLUMN = """---
+title: "The Running Bill: The Deferral, December 18, 2026"
+date: 2026-12-18T07:00:00-06:00
+draft: true
+---
+
+**The bill.** Public debt on January 21, 2025: $36.218 trillion. On December 9: $40.789 trillion.
+
+The Senate passed it.([CNBC, 12 December 2026](#sources))
+
+## Sources
+
+- CNBC. (2026, December 12). [Trump signs funding bill](https://example.com/a). The source.
+- Davis Wright Tremaine LLP. (2026, July). [IEEPA Duty Update](https://example.com/b). The source.
+- Plato. *Republic* I.338c. (trans. Paul Shorey, 1969). [Perseus](https://example.com/c). The source.
+"""
+
+    class Ledger:
+        """Stands in for running-bill-figures so no test reaches Treasury."""
+
+        def __init__(self, value=40.789e12, base=36.218e12, record="same"):
+            self.value, self.base, self.record = value, base, record
+
+        def fetch_debt(self, iso):
+            if iso == "2025-01-21":
+                return (iso, self.base)
+            return (self.record if self.record != "same" else iso, self.value)
+
+        def refund_total(self):
+            return ("July 31, 2026", 86.3, "example")
+
+    def parts(self, text=None):
+        text = text or self.COLUMN
+        return text, cdf.body_of(text), cdf.sources_block(cdf.body_of(text))
+
+    def test_every_marker_is_matched_to_its_source_and_date(self):
+        text, body, sources = self.parts()
+        self.assertEqual(cdf.check_markers(body, sources), ([], []))
+
+    def test_a_marker_naming_no_source_in_the_list_is_a_finding(self):
+        text, body, sources = self.parts()
+        body = body.replace("([CNBC, 12 December 2026](#sources))",
+                            "([Politico, 12 December 2026](#sources))")
+        findings, _ = cdf.check_markers(body, sources)
+        self.assertEqual(len(findings), 1)
+        self.assertIn("Politico", findings[0])
+
+    def test_a_marker_dated_away_from_its_source_line_is_a_finding(self):
+        text, body, sources = self.parts()
+        body = body.replace("([CNBC, 12 December 2026](#sources))",
+                            "([CNBC, 12 November 2026](#sources))")
+        findings, _ = cdf.check_markers(body, sources)
+        self.assertEqual(len(findings), 1)
+        self.assertIn("dated away", findings[0])
+
+    def test_a_month_only_citation_is_not_read_as_a_day(self):
+        # The first version matched "July 2026" as day 20 (two digits of the
+        # year) and accused a correct citation. A gate that fails a correct
+        # citation is worse than one that shows a human the sentence.
+        text, body, sources = self.parts()
+        body = body.replace("([CNBC, 12 December 2026](#sources))",
+                            "([Davis Wright Tremaine, July 2026](#sources))")
+        findings, _ = cdf.check_markers(body, sources)
+        self.assertEqual(findings, [])
+
+    def test_a_citation_with_no_publication_date_matches_on_its_source(self):
+        text, body, sources = self.parts()
+        body = body.replace("([CNBC, 12 December 2026](#sources))",
+                            "([Plato, *Republic* I.338c](#sources))")
+        findings, notes = cdf.check_markers(body, sources)
+        self.assertEqual(findings, [])
+        self.assertTrue(any("no month" in n for n in notes))
+
+    def test_a_figure_that_moved_names_both_numbers(self):
+        text, body, _ = self.parts()
+        findings = cdf.check_figures(text, body, figures=self.Ledger(value=40.801e12))
+        self.assertEqual(len(findings), 1)
+        self.assertIn("40.789", findings[0])
+        self.assertIn("40.801", findings[0])
+
+    def test_a_figure_dated_to_a_day_treasury_did_not_publish_names_the_record(self):
+        text, body, _ = self.parts()
+        findings = cdf.check_figures(text, body,
+                                     figures=self.Ledger(record="2026-12-10"))
+        self.assertTrue(any("2026-12-10" in f for f in findings),
+                        findings)
+
+    def test_a_figure_that_re_derives_is_not_a_finding(self):
+        text, body, _ = self.parts()
+        self.assertEqual(cdf.check_figures(text, body, figures=self.Ledger()), [])
+
+    def test_the_coverage_counts_what_was_looked_at(self):
+        text, body, _ = self.parts()
+        self.assertEqual(len(cdf.dated_figures(text, body, 2026)), 2)
+
+    def test_an_offline_run_is_never_reported_fresh(self):
+        # A run that fetched nothing has confirmed nothing. Reporting FRESH
+        # there is the lie by omission every `coverage:` line exists to stop.
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "running-bill-2026-12-18.md"
+            p.write_text(self.COLUMN, encoding="utf-8")
+            result = cdf.review(p, fetch=False)
+        code, line = cdf.verdict(result)
+        self.assertEqual(code, 3)
+        self.assertIn("UNVERIFIED", line)
+
+    def test_a_column_with_no_sources_is_not_judged(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "draft.md"
+            p.write_text("---\ntitle: x\n---\nbody\n", encoding="utf-8")
+            with self.assertRaises(cdf.Unusable):
+                cdf.review(p, fetch=False)
 
 
 # --------------------------------------------------------------------------

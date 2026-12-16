@@ -7,9 +7,19 @@ published, and nothing else on this machine can see that absence. This job is
 the counterpart of `sitrep-watchdog.py` for a weekly, hand-written series.
 
 Exit codes: 0 the installment exists, or the check is not due yet; 1 missing or
-still a draft; 3 the content root could not be read. Non-zero routes to
-`scripts/alert-failure.sh` through `running-bill-watch-runner.sh`, and the state
-file keeps one banner per date.
+still a draft, or published and no longer matching its sources; 3 the content
+root could not be read. Non-zero routes to `scripts/alert-failure.sh` through
+`running-bill-watch-runner.sh`, and the state file keeps one banner per date.
+
+WHAT THE FRIDAY FIRE ALSO DOES NOW. When the installment exists, it is
+re-verified against the pages it cites before the reader is asked to publish it
+(`check-draft-freshness.py`): every URL still answers and still serves the page
+the anchor names, every inline `([Publisher, date](#sources))` names a source
+the list carries, and every date-bound figure re-derives from Treasury or from
+`data/running-bill.yml`. A draft is written on Thursday and read on Friday, and
+that gap is where citations rot — the 11DEC26 column's were repaired after it
+published. Quotations are named as NOT checked, because `check-quotes.py` audits
+em-dash epigraphs and this column carries none.
 
 The check is about **the most recent Friday**, not about today. The plist fires
 Fridays, but launchd runs a missed `StartCalendarInterval` on wake, and a
@@ -26,6 +36,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import sys
@@ -34,6 +45,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 REPO = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
 SECTION = REPO / "content" / "posts" / "essays"
 SERIES = "running-bill"
 STATE_FILE = Path.home() / "Library" / "Logs" / "running-bill-watch-state.json"
@@ -101,12 +113,40 @@ def most_recent_friday(now: datetime) -> "date":
     return (now - timedelta(days=(now.weekday() - FRIDAY) % 7)).date()
 
 
+def reverify(target: Path, fetch: bool) -> "tuple[list[str], str]":
+    """Re-check the installment against the pages it cites. (findings, verdict).
+
+    A file this cannot judge — one with no `## Sources` — is not a finding: the
+    fixtures in the suite are three lines of frontmatter, and a watcher that
+    called its own test data a stale citation would cry wolf.
+    """
+    spec = importlib.util.spec_from_file_location(
+        "check_draft_freshness", SCRIPT_DIR / "check-draft-freshness.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    try:
+        result = module.review(target, fetch=fetch)
+    except module.Unusable as exc:
+        return [], f"not re-verified ({exc})"
+    print(result["coverage"])
+    for note in result["notes"]:
+        print(f"note: {note}")
+    print(result["inert"])
+    for finding in result["findings"]:
+        print(f"  - {finding}")
+    _, verdict = module.verdict(result)
+    return list(result["findings"]), verdict
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Alert when a Friday has no Running Bill.")
     ap.add_argument("--now", help="ISO timestamp to treat as the current time (CT assumed)")
     ap.add_argument("--section", help="content root holding running-bill-YYYY-MM-DD.md")
     ap.add_argument("--deadline", default="06:00", help="do not check before this CT time")
     ap.add_argument("--no-state", action="store_true", help="always report, never record")
+    ap.add_argument("--no-fetch", action="store_true",
+                    help="skip the network when re-verifying (tests, and an "
+                         "offline run); the job itself always fetches")
     args = ap.parse_args(argv)
 
     now = ct_now(args.now)
@@ -137,16 +177,24 @@ def main(argv: list[str] | None = None) -> int:
             mark_alerted(date_key, "missing")
         return 1
 
-    if is_draft(target):
-        if not args.no_state and already_alerted(date_key, "draft"):
-            print(f"already alerted for {date_key}; {target.name} is still a draft")
-            return 0
-        print(f"DRAFT: {target.name} exists but is not published")
+    draft = is_draft(target)
+    if draft and not args.no_state and already_alerted(date_key, "draft"):
+        print(f"already alerted for {date_key}; {target.name} is still a draft")
+        return 0
+
+    findings, verdict = reverify(target, fetch=not args.no_fetch)
+
+    if draft:
+        print(f"DRAFT: {target.name} is not published — {verdict}")
         if not args.no_state:
             mark_alerted(date_key, "draft")
         return 1
 
-    print(f"OK: {target.name} is published")
+    if findings:
+        print(f"STALE: {target.name} is published and no longer matches its sources")
+        return 1
+
+    print(f"OK: {target.name} is published — {verdict}")
     return 0
 
 
