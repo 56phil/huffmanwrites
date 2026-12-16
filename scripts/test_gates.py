@@ -11328,6 +11328,42 @@ class TestRunningBillWatch(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------
+class TestPythonPin(unittest.TestCase):
+    """CI runs the suite on the interpreter this machine runs it on.
+
+    The suite is the gate for every push, and it ran in two places on two
+    interpreters: 3.15.x here, whatever `ubuntu-latest` shipped there. A test
+    that used newer syntax passed locally and failed the deploy — the same shape
+    as the Hugo version drift the repo already pins, and the same remedy: one
+    version, written in both places, with a comparison that turns red when they
+    part.
+
+    The message names both numbers and both files, because the reader's next
+    step differs by which side moved.
+    """
+
+    WORKFLOW = REPO / ".github" / "workflows" / "hugo.yml"
+
+    def pinned(self) -> str:
+        text = self.WORKFLOW.read_text(encoding="utf-8")
+        m = re.search(r"python-version:\s*'([0-9][0-9.]*)'", text)
+        self.assertIsNotNone(
+            m, "the workflow no longer pins python-version; the suite would run "
+               "on whatever ubuntu-latest ships")
+        return m.group(1)
+
+    def test_ci_pins_the_interpreter_this_suite_runs_on(self):
+        import platform
+        local = platform.python_version()
+        self.assertEqual(
+            self.pinned(), local,
+            f"CI pins Python {self.pinned()} and this machine runs {local}. "
+            f"Update `python-version` in .github/workflows/hugo.yml, or run the "
+            f"suite on the pinned interpreter — the two must agree or a test "
+            f"can pass here and fail the deploy.")
+
+
+# --------------------------------------------------------------------------
 class TestPrePushHook(unittest.TestCase):
     """The pre-push hook runs the gate suite on a hand push, and nowhere else.
 

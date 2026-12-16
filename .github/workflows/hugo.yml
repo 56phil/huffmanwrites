@@ -97,6 +97,18 @@ jobs:
         run: |
           [[ -f package-lock.json || -f npm-shrinkwrap.json ]] && npm ci || true
 
+      # The gate suite runs in two places — this runner and the machine the
+      # report jobs run on — and until this step existed they ran it on
+      # different interpreters: 3.15.x locally, whatever ubuntu-latest ships
+      # here. A test using newer syntax passed on the Mac and failed the deploy.
+      # Pinned to the local major.minor.patch, and `TestPythonPin` compares this
+      # line with `platform.python_version()`, so either side moving turns the
+      # suite red with the edit to make. Change both together, like HUGO_VERSION.
+      - name: Use the same Python the suite is tested on locally
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.15.3'
+
       # Fail the build before deploy if the gallery pagination contract is
       # broken. The layout derives its page count from data/gallery.yml while
       # the page stubs are hand-written, so adding a gallery item past a page
