@@ -439,7 +439,16 @@ from those results." >> "$OUT_LOG" 2>> "$ERR_LOG"; then
   git push >> "$OUT_LOG" 2>> "$ERR_LOG" || push_rc=$?
   if [ "$push_rc" -ne 0 ]; then
     echo "$(stamp): push FAILED (exit $push_rc)" >> "$OUT_LOG"
-    "$REPO/scripts/alert-failure.sh" "$JOB" "$push_rc" "push failed; see $OUT_LOG" || true
+    # A hand-run publish is an INTERACTIVE push, so `scripts/hooks/pre-push` runs
+    # the gate suite and can refuse it before anything reaches origin. That is a
+    # different failure from a push that did not land, and it leaves a "Publish:"
+    # commit made and unpushed: a reader told only "push failed" would go looking
+    # at the remote. The hook writes to stderr, so the cause is in the err log.
+    local detail="push failed; see $OUT_LOG"
+    if grep -q 'pre-push: running the gate suite' "$ERR_LOG" 2>/dev/null; then
+      detail="the pre-push hook refused this push: the gate suite failed. The Publish: commit is made and unpushed — fix the suite, then push by hand. See $ERR_LOG"
+    fi
+    "$REPO/scripts/alert-failure.sh" "$JOB" "$push_rc" "$detail" || true
     exit "$push_rc"
   fi
 
