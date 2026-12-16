@@ -114,6 +114,7 @@ CLAUDE.md, "Things to know before editing the Weekly Satire job").
 4. Run the gates:
    `check-emdashes.py --file`, `check-prepositions.py --file`,
    `check-quotes.py --file`,
+   `check-column-quotes.py --file` (the column's prose quotations),
    `check-links.py --online --titles --file`,
    `check-quote-names.py --online --file`,
    `check-report-frontmatter.py --file`, `check-hero-paths.py`.
@@ -158,9 +159,11 @@ for the review a day later. It is the writing that moved; publishing stays by ha
 - **Gates before the review:** the shape (`--validate`: series plate, the date in
   the title, the attribution line, `## Sources` with a date inside the seven-day
   window, 700–1600 words, no placeholders), `check-emdashes`, `check-prepositions`,
-  `check-hero-paths`, and both builds including `--buildDrafts`, which is the one
-  that renders a `draft: true` file. A failure leaves the draft in place for
-  repair and alerts; it never deletes work.
+  `check-column-quotes` (online), `check-hero-paths`, and both builds including
+  `--buildDrafts`, which is the one that renders a `draft: true` file. A failure
+  leaves the draft in place for repair and alerts; it never deletes work. The
+  quotation gate fails the run only on exit 1: exit 3 means no page carrying a
+  quotation could be read, which is a fact about the checker.
 - **Smoke without spending a draft:** `RUNNING_BILL_DRAFT_SMOKE=1` replaces the
   brief with a one-line reply, and `RUNNING_BILL_DRAFT_TODAY=YYYY-MM-DD` pins the
   clock (`RUNNING_BILL_DRAFT_LOG_DIR`, `…_ALERT` keep a rehearsal out of the real
@@ -209,12 +212,21 @@ had to be followed to a re-headlined page. So the 07:30 fire now also runs
   Treasury's record for that day (and the check names the record when the day
   named is not a business day), the refund from `data/running-bill.yml`.
 
-**What it does not check, and prints that it did not:** quotations.
-`check-quotes.py` audits em-dash epigraphs, and this column carries none —
-measured on the 18DEC26 draft it reports "scanned 1 files, 0 attributions"
-while the piece holds four quotations. A verdict that said "quotations OK"
-would be reporting a check it never performed, so the run names the gap and
-the writer's own reading remains the control.
+- **quotations** — every quoted span must appear on the page its marker cites.
+  The rule lives in `check-column-quotes.py`, which the freshness run calls; the
+  column is the one shape in this corpus whose citations are machine-readable,
+  so a quotation resolves to exactly the pages its line claims: the marker
+  nearest it on that line, then the `## Sources` entry that marker names, dated
+  as the marker dates it. A span split by `...` is checked in segments of three
+  words or more; a quotation with no marker on its line is a note, never a
+  finding, because some correct prose cites in the sentence before.
+
+**Two walls, named rather than accused:** Congress.gov's CRS products answer
+`403`, and the Federal Register answers `200` with a "Request Access" interstitial
+— measured 16DEC26, when the gate read that page as the order and called a
+correctly cited quotation missing. A page that cannot be read is reported as
+unverifiable and counted in the coverage line. It is a claim about the checker,
+never about the source.
 
 Exit: 0 fresh, 1 findings, 3 the sources were not read (a `--no-fetch` run is
 never reported fresh), 4 no `## Sources` to verify against. A blocked host is a

@@ -104,7 +104,7 @@ set +e
 claude -p "$PROMPT" \
   -n "running-bill-draft-$TARGET" \
   --permission-mode acceptEdits \
-  --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*)" \
+  --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*),Bash(python3 scripts/check-column-quotes.py*)" \
   >> "$OUT_LOG" 2>> "$ERR_LOG"
 WRC=$?
 set -e
@@ -131,6 +131,13 @@ python3 scripts/check-prepositions.py --file "$ARTICLE" >> "$OUT_LOG" 2>&1
 PRC=$?
 python3 scripts/check-hero-paths.py >> "$OUT_LOG" 2>&1
 HRC=$?
+# Online, and only exit 1 is a failure here. Exit 3 means no page carrying a
+# quotation could be read (a bot wall answers 403, and the CRS product answers
+# 200 with a "Just a moment" interstitial), which is a fact about the checker and
+# not about the draft: it is logged and the run continues. Exit 4 means the file
+# has no ## Sources block, which the shape gate has already failed.
+python3 scripts/check-column-quotes.py --file "$ARTICLE" >> "$OUT_LOG" 2>&1
+QRC=$?
 hugo --gc --minify --quiet >> "$OUT_LOG" 2>&1
 B1=$?
 TMPD="$(mktemp -d)"
@@ -142,12 +149,12 @@ hugo --gc --minify --buildDrafts --buildFuture --destination "$TMPD" --quiet >> 
 B2=$?
 set -e
 rm -rf "$TMPD"
-log "gates: draft-shape $VRC, em-dashes $DRC, prepositions $PRC, hero-paths $HRC, builds $B1/$B2"
+log "gates: draft-shape $VRC, em-dashes $DRC, prepositions $PRC, quotations $QRC, hero-paths $HRC, builds $B1/$B2"
 
 if [ "$VRC" -ne 0 ] || [ "$DRC" -ne 0 ] || [ "$PRC" -ne 0 ] \
-   || [ "$HRC" -ne 0 ] || [ "$B1" -ne 0 ] || [ "$B2" -ne 0 ]; then
+   || [ "$QRC" -eq 1 ] || [ "$HRC" -ne 0 ] || [ "$B1" -ne 0 ] || [ "$B2" -ne 0 ]; then
   log "a gate failed; the draft is left in place for repair, not published"
-  "$ALERT" "$JOB" 1 "the $TARGET draft failed a gate (shape $VRC, dashes $DRC, preps $PRC, heroes $HRC, builds $B1/$B2); it is uncommitted and unpublished. See $OUT_LOG" || true
+  "$ALERT" "$JOB" 1 "the $TARGET draft failed a gate (shape $VRC, dashes $DRC, preps $PRC, quotations $QRC, heroes $HRC, builds $B1/$B2); it is uncommitted and unpublished. See $OUT_LOG" || true
   exit 1
 fi
 

@@ -3,7 +3,7 @@ title: "The Running Bill: The Hostage, December 11, 2026"
 description: "Coward and fool, defined and then checked against the week: an order to abandon Ukraine if Congress balked, a tax the Court struck down, and a war he says he would wage again. The policies are the proof."
 date: 2026-12-11T14:15:00-06:00
 author: Philip Huffman
-lastmod: 2026-12-16T06:45:00-06:00
+lastmod: 2026-12-16T12:20:00-06:00
 draft: false
 featuredOnHome: true
 hero_desktop: "img/articles/178-running-bill_16x9.webp"
@@ -56,7 +56,7 @@ Take the tax next, because it is the purest specimen. He declared emergencies an
 
 That is not a legal theory that lost. It is a legal theory that was told it was wrong, in writing, by six justices, and kept the paperwork because the paperwork was the point. A fool is a man who is told he is wrong and keeps the paperwork anyway.
 
-And take the war, which is the largest line in the account and the one he keeps re-signing. His party lost both chambers of Congress, and his own vice president said why on the record: "The reason we lost is the war. The president himself said so last night."([BBC News, 5 November 2026](#sources)) Confronted with the result, he agreed the midterms were "largely" about the war and said he would "do it again."
+And take the war, which is the largest line in the account and the one he keeps re-signing. His party lost both chambers of Congress, and his own vice president said why on the record: "The reason we lost is the war ... The president himself said so last night."([BBC News, 5 November 2026](#sources)) Confronted with the result, he agreed the midterms were "largely" about the war and said he would "do it again."
 
 The tax, the threat and the war are the same act performed at three scales: name a problem, choose the target you can reach, declare the result a victory, and repeat. The pattern is not bad luck. It is a method, and the method has a body count.
 

@@ -83,6 +83,7 @@ nsw = load("nord-stream-watch")
 ew = load("essay-watch")
 ma = load("mirror-article")
 cdf = load("check-draft-freshness")
+ccq = load("check-column-quotes")
 
 EM = "\u2014"
 
@@ -11585,6 +11586,203 @@ The Senate passed it.([CNBC, 12 December 2026](#sources))
             p.write_text("---\ntitle: x\n---\nbody\n", encoding="utf-8")
             with self.assertRaises(cdf.Unusable):
                 cdf.review(p, fetch=False)
+
+
+# --------------------------------------------------------------------------
+class TestColumnQuotes(unittest.TestCase):
+    """A column's quotations, verified against the pages its markers cite.
+
+    No gate read them. `check-quotes.py` audits em-dash epigraphs and reported
+    "0 attributions" on the 18DEC26 draft while the piece held four quotations;
+    `check-quote-names.py` checks only name details, because a general fragment
+    sweep was measured at 70 of 169 fragments missing on a CORRECT report. The
+    column is the one shape whose citations are machine-readable, so the rule can
+    be exact here: marker → source line → URL.
+
+    Every test injects the fetch. A test that reached CNBC would change its
+    answer the day the page is edited, and the RULES are what is being pinned.
+
+    Four of these pin false accusations the first version made against the
+    PUBLISHED 11DEC26 column — inner quotation marks, a two-word span, a marker
+    naming the order rather than the agency, and the Federal Register's 200-page
+    bot wall. The one true one is pinned beside them: that column quoted two
+    sentences as if continuous where the source separates them with attribution.
+    """
+
+    SOURCES = """## Sources
+
+- CNBC. (2026, December 12). [Trump signs "funding bill" to avoid shutdown](https://example.com/cnbc). The source.
+- BBC News. (2026, December 8). [Pentagon prepares to pull troops](https://example.com/bbc). The source.
+- Executive Office of the President. (2026, February 25). [Ending Certain Tariff Actions](https://example.com/fr). Executive Order 14389.
+"""
+
+    QUOTE = ('"If Republicans refuse to allow us to take this vote," Schumer said, '
+             '"our new majority will move quickly after Jan. 3."'
+             '([CNBC, 12 December 2026](#sources))')
+    CNBC = ('"If Republicans refuse to allow us to take this vote, our new majority '
+            'will move quickly after Jan. 3 and use every tool at our disposal," '
+            'Schumer said.')
+
+    def column(self, body: str) -> str:
+        return ('---\ntitle: "The Running Bill"\ndate: 2026-12-18T07:00:00-06:00\n'
+                'draft: true\n---\n\n' + body + "\n\n" + self.SOURCES)
+
+    def audit(self, body: str, pages: "dict[str, tuple[str, str]]"):
+        def fetch(url):
+            return pages.get(url, ("000", ""))
+        return ccq.audit_text(self.column(body), fetch=fetch)
+
+    # -- wording ----------------------------------------------------------
+    def test_a_quotation_on_the_page_is_not_a_finding(self):
+        result = self.audit(self.QUOTE, {"https://example.com/cnbc": ("200", self.CNBC)})
+        self.assertEqual(result["findings"], [])
+        # Two spans: the attribution splits one spoken sentence in two.
+        self.assertEqual(result["spans"], 2)
+        self.assertEqual(result["read_back"], 2)
+
+    def test_a_quotation_absent_from_the_page_is_a_finding_naming_what_it_serves(self):
+        result = self.audit(self.QUOTE, {"https://example.com/cnbc": ("200", "A page about gardening.")})
+        self.assertEqual(len(result["findings"]), 2)
+        self.assertIn("MISSING", result["findings"][0])
+        self.assertIn("example.com/cnbc", result["findings"][0])
+        self.assertIn("gardening", result["findings"][0])
+
+    def test_inner_quotation_marks_do_not_decide_a_verdict(self):
+        # The published column quotes the sentence without the BBC's inner marks.
+        # The words are all there; a literal substring test cannot see it.
+        body = ('The directive says the measures would be "necessary in a shutdown '
+                'due to insufficient funding."([BBC News, 8 December 2026](#sources))')
+        page = ('The drafted directive states the measures would be necessary in a '
+                'shutdown due to "insufficient funding" and are needed to meet the '
+                'highest US defence priorities.')
+        result = self.audit(body, {"https://example.com/bbc": ("200", page)})
+        self.assertEqual(result["findings"], [])
+
+    def test_a_two_word_span_is_checked_not_skipped(self):
+        body = 'He called the strikes "a disgrace."([BBC News, 8 December 2026](#sources))'
+        page = "The president called the strikes a 'disgrace' in a post."
+        result = self.audit(body, {"https://example.com/bbc": ("200", page)})
+        self.assertEqual(result["findings"], [])
+        self.assertEqual(result["read_back"], 1)
+
+    def test_a_span_split_by_an_ellipsis_is_checked_in_segments(self):
+        body = ('"The reason we lost is the war ... The president himself said so '
+                'last night."([BBC News, 8 December 2026](#sources))')
+        page = ('"The reason we lost is the war," he wrote. "The president himself '
+                'said so last night."')
+        result = self.audit(body, {"https://example.com/bbc": ("200", page)})
+        self.assertEqual(result["findings"], [])
+
+    def test_an_elided_span_whose_second_half_is_absent_is_a_finding(self):
+        body = ('"The reason we lost is the war ... The president himself said so '
+                'last night."([BBC News, 8 December 2026](#sources))')
+        result = self.audit(body, {"https://example.com/bbc": ("200", '"The reason we lost is the war," he wrote.')})
+        self.assertEqual(len(result["findings"]), 1)
+        self.assertIn("president himself", result["findings"][0])
+
+    def test_a_span_that_merges_two_separated_sentences_is_a_finding(self):
+        # The one true accusation against the published 11DEC26 column, which now
+        # carries an ellipsis. The words appear, but not as one passage.
+        body = ('"The reason we lost is the war. The president himself said so last '
+                'night."([BBC News, 8 December 2026](#sources))')
+        page = ('"The reason we lost is the war," he wrote. "The president himself '
+                'said so last night."')
+        result = self.audit(body, {"https://example.com/bbc": ("200", page)})
+        self.assertEqual(len(result["findings"]), 1)
+        self.assertIn("MISSING", result["findings"][0])
+
+    # -- attribution ------------------------------------------------------
+    def test_a_marker_naming_the_document_resolves_to_its_source_line(self):
+        body = ('His order says the emergencies "remain in effect."'
+                '([Executive Order 14389, 25 February 2026](#sources))')
+        page = ('The national emergencies declared in 2025 remain in effect and '
+                'shall not be affected by this order.')
+        result = self.audit(body, {"https://example.com/fr": ("200", page)})
+        self.assertEqual(result["findings"], [])
+        self.assertEqual(result["read_back"], 1)
+
+    def test_a_marker_naming_no_source_is_a_finding(self):
+        body = 'It passed "by a wide margin."([Politico, 12 December 2026](#sources))'
+        result = self.audit(body, {})
+        self.assertEqual(len(result["findings"]), 1)
+        self.assertIn("Politico", result["findings"][0])
+
+    def test_a_marker_dated_away_from_its_source_line_does_not_resolve(self):
+        body = 'He said it "by a wide margin."([CNBC, 12 November 2026](#sources))'
+        result = self.audit(body, {})
+        self.assertEqual(len(result["findings"]), 1)
+        self.assertIn("names no source", result["findings"][0])
+
+    def test_a_quotation_with_no_marker_is_a_note_not_a_finding(self):
+        # A gate that fails a correct citation is worse than one that shows a
+        # human the sentence: some correct prose cites in the sentence before.
+        result = self.audit('He said "the war was a mistake" in the chamber.', {})
+        self.assertEqual(result["findings"], [])
+        self.assertTrue(any("no inline marker" in n for n in result["notes"]))
+        self.assertIn("1 with no marker", result["coverage"])
+
+    # -- what is not a quotation ------------------------------------------
+    def test_a_link_anchor_is_not_a_quotation(self):
+        result = self.audit('See ["The Fight for the Senate Is a True Toss Up"]'
+                            '(https://example.com/x).', {})
+        self.assertEqual(result["spans"], 0)
+
+    def test_a_quotation_in_the_sources_block_is_not_a_quotation(self):
+        result = self.audit('Plain prose.([CNBC, 12 December 2026](#sources))', {})
+        self.assertEqual(result["spans"], 0)
+
+    # -- what cannot be read ----------------------------------------------
+    def test_a_bot_wall_is_unverifiable_never_missing(self):
+        # The Federal Register answers 200 with this and reads as an article.
+        self.assertFalse(ccq.readable("200", "Federal Register :: Request Access "
+                                             "Request Access Due to aggressive "
+                                             "automated scraping"))
+        self.assertFalse(ccq.readable("403", "anything at all"))
+        self.assertFalse(ccq.readable("200", "Just a moment... Enable JavaScript"))
+        self.assertTrue(ccq.readable("200", "The bill passed the Senate on Friday."))
+        result = self.audit(self.QUOTE, {"https://example.com/cnbc": (
+            "200", "Just a moment... Enable JavaScript and cookies to continue")})
+        self.assertEqual(result["findings"], [])
+        self.assertTrue(any("wall" in n for n in result["notes"]))
+
+    def test_nothing_readable_is_never_reported_clean(self):
+        result = self.audit(self.QUOTE, {})
+        self.assertEqual(result["findings"], [])
+        code, line = ccq.verdict(result)
+        self.assertEqual(code, 3)
+        self.assertIn("UNVERIFIED", line)
+
+    def test_the_coverage_counts_what_was_looked_at(self):
+        # A gate that inspects nothing reports OK, so the count is the check.
+        result = self.audit(self.QUOTE, {"https://example.com/cnbc": ("200", self.CNBC)})
+        self.assertIn("2 quotation(s)", result["coverage"])
+        self.assertIn("2 read back", result["coverage"])
+
+    # -- one definition, one runner ---------------------------------------
+    def test_the_quotation_gate_reads_the_column_shape_from_one_file(self):
+        # The marker grammar and the Sources parser are check-draft-freshness.py's.
+        # A second copy is how the two versions drift, silently.
+        self.assertEqual(Path(ccq.cdf().__file__).name, "check-draft-freshness.py")
+
+    def test_the_freshness_review_counts_the_quotations(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            p = Path(tmp) / "running-bill-2026-12-18.md"
+            p.write_text(self.column(self.QUOTE), encoding="utf-8")
+            result = cdf.review(p, fetch=False)
+        self.assertIn("quotations", result)
+        self.assertEqual(result["quote_counts"]["spans"], 0)
+        self.assertTrue(any("quotations" in n for n in result["notes"]))
+        self.assertIn("quotation(s)", result["coverage"])
+
+    def test_the_draft_runner_fails_only_on_a_quotation_finding(self):
+        runner = (SCRIPTS / "running-bill-draft-runner.sh").read_text(encoding="utf-8")
+        self.assertIn('check-column-quotes.py --file "$ARTICLE"', runner)
+        self.assertIn('"$QRC" -eq 1', runner)
+        # Exit 3 (a wall) and exit 4 (no ## Sources, which the shape gate owns)
+        # must not abort a draft a person is waiting to read.
+        self.assertNotIn('"$QRC" -ne 0', runner)
+        # Read-only, so the writer may fix its own quotations before finishing.
+        self.assertIn("Bash(python3 scripts/check-column-quotes.py*)", runner)
 
 
 # --------------------------------------------------------------------------

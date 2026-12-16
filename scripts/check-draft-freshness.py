@@ -23,14 +23,16 @@ WHAT IT CHECKS
            that the ## Sources block actually carries, on the date claimed.
   figures  every date-bound dollar figure is re-derived: debt from Treasury's
            own record for that day, the refund from data/running-bill.yml.
+  quotes   every quotation appears on the page its inline marker cites. The rule
+           lives in `check-column-quotes.py`, which this calls; the column is the
+           corpus's one shape whose citations are machine-readable, so a
+           quotation can be resolved to exactly the pages its line claims.
 
-WHAT IT DOES NOT CHECK, AND PRINTS THAT IT DID NOT
-  quotations. `check-quotes.py` audits em-dash epigraphs, and this column
-  carries none: measured on the 18DEC26 draft it reports "scanned 1 files,
-  0 attributions" while the piece holds four quotations. That is the blind
-  spot the corpus already records for report footnotes, so a run that said
-  "quotations OK" would be reporting a check it never performed. The verdict
-  names the gap instead.
+WHAT IT STILL DOES NOT CHECK
+  a quotation whose line carries no inline marker. That is reported as a note
+  and counted, never as a finding: some correct prose cites in the sentence
+  before, and a gate that fails a correct citation is worse than one that shows
+  a human the sentence.
 
 Exit: 0 fresh, 1 findings, 3 the links could not be read at all, 4 not a shape
 this can judge (no ## Sources).
@@ -50,6 +52,7 @@ SCRIPTS = Path(__file__).resolve().parent
 REPO = SCRIPTS.parent
 DATA = REPO / "data" / "running-bill.yml"
 FIGURES = SCRIPTS / "running-bill-figures.py"
+QUOTES = SCRIPTS / "check-column-quotes.py"
 
 MONTH = (r"(January|February|March|April|May|June|July|August|September|"
          r"October|November|December)")
@@ -241,6 +244,37 @@ def check_links(path: Path) -> "tuple[list[str], list[str], str, bool]":
     return findings, notes, summary or "links: unknown", True
 
 
+def check_quotations(path: Path) -> "tuple[list[str], list[str], dict]":
+    """(findings, notes, counts). Delegated, so the rule has one home.
+
+    `check-column-quotes.py` owns the shape: it resolves each quotation through
+    the inline marker on its line to the source line's URLs and looks for the
+    words on the page. A copy of that logic here would be the copy nobody ran.
+    """
+    proc = subprocess.run(
+        [sys.executable, str(QUOTES), "--file", str(path)],
+        capture_output=True, text=True)
+    out = proc.stdout + proc.stderr
+    findings: "list[str]" = []
+    notes: "list[str]" = []
+    for line in proc.stdout.splitlines():
+        s = line.strip()
+        if s.startswith("note: "):
+            notes.append(s[len("note: "):])
+        elif s.startswith("line ") and ("MISSING from" in s
+                                        or "names no source" in s):
+            findings.append(s)
+    counts = {"spans": 0, "read": 0, "unverifiable": 0}
+    m = re.search(r"coverage: (\d+) quotation\(s\); (\d+) read back; "
+                  r"(\d+) unverifiable", out)
+    if m:
+        counts = {"spans": int(m.group(1)), "read": int(m.group(2)),
+                  "unverifiable": int(m.group(3))}
+    if proc.returncode == 4:
+        notes.append("no ## Sources block, so the quotations were not checked")
+    return findings, notes, counts
+
+
 def review(path: Path, fetch: bool = True) -> "dict[str, object]":
     if not path.is_file():
         raise Unusable(f"no file at {path}")
@@ -257,26 +291,33 @@ def review(path: Path, fetch: bool = True) -> "dict[str, object]":
     findings += marker_findings
     notes += marker_notes
 
+    quote_counts = {"spans": 0, "read": 0, "unverifiable": 0}
     if fetch:
         link_findings, link_notes, link_summary, link_ok = check_links(path)
         findings += link_findings
         notes += link_notes
         findings += check_figures(text, body)
         figures = len(dated_figures(text, body, column_year(text)))
+        quote_findings, quote_notes, quote_counts = check_quotations(path)
+        findings += quote_findings
+        notes += quote_notes
     else:
         # Offline is not "fresh". A run that neither fetched a page nor asked
         # Treasury has confirmed nothing, and the verdict says so rather than
         # borrowing the confidence of the online run.
         link_summary = "links: not fetched"
-        notes.append("no network: neither the links nor the figures were "
-                     "verified (--no-fetch)")
+        notes.append("no network: neither the links, the figures nor the "
+                     "quotations were verified (--no-fetch)")
         figures = 0
         link_ok = False
 
     markers = len(MARKER.findall(body))
     coverage = (f"coverage: {len(sources)} source line(s), {markers} inline "
-                f"marker(s), {figures} date-bound figure(s); "
-                f"{link_summary}")
+                f"marker(s), {quote_counts['spans']} quotation(s), "
+                f"{figures} date-bound figure(s); {link_summary}")
+    quotations = (f"quotations: {quote_counts['spans']} checked, "
+                  f"{quote_counts['read']} read back, "
+                  f"{quote_counts['unverifiable']} behind a wall")
     return {
         "findings": findings,
         "notes": notes,
@@ -285,8 +326,8 @@ def review(path: Path, fetch: bool = True) -> "dict[str, object]":
         # column whose opening paragraph no longer holds the shape this knows
         # must not be reported as fresh.
         "could_read": link_ok and figures > 0,
-        "inert": ("quotations: not checked — check-quotes audits em-dash "
-                  "epigraphs and this shape carries none"),
+        "quotations": quotations,
+        "quote_counts": quote_counts,
     }
 
 
@@ -297,7 +338,15 @@ def verdict(result: "dict[str, object]") -> "tuple[int, str]":
     if not result["could_read"]:
         return 3, ("UNVERIFIED: the sources were not read, so nothing was "
                    "confirmed")
-    return 0, "FRESH: every citation resolves and every figure re-derives"
+    counts = result.get("quote_counts") or {}
+    if not counts.get("spans"):
+        tail = "; the piece carries no quotations"
+    elif counts.get("unverifiable"):
+        tail = (f"; {counts['unverifiable']} quotation(s) sit behind a wall and "
+                f"could not be checked")
+    else:
+        tail = "; every quotation appears on the page it cites"
+    return 0, "FRESH: every citation resolves and every figure re-derives" + tail
 
 
 def main(argv: "list[str] | None" = None) -> int:
@@ -317,7 +366,7 @@ def main(argv: "list[str] | None" = None) -> int:
     print(result["coverage"])
     for note in result["notes"]:
         print(f"note: {note}")
-    print(result["inert"])
+    print(result["quotations"])
     for finding in result["findings"]:
         print(f"  - {finding}")
     code, line = verdict(result)

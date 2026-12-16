@@ -12,6 +12,16 @@
 
 ---
 
+### Tooling — 16DEC26 — The column's quotations get a gate, and Duckworth loses a verb she did not have
+
+- **The 18DEC26 draft said Duckworth "offered an amendment."** CNBC says she "led an effort to force a vote on the amendment", one "Democrats have called for", and never says who filed it. Now: "led the effort to force a vote on an amendment that would bar funding for offensive military operations against Iran." Every shape gate passed the old sentence, which is why reading the page was the only thing that could find it.
+- **`scripts/check-column-quotes.py` is new: a quotation must appear on the page its inline marker cites.** The column is the corpus's only machine-readable citation shape — `([Publisher, D Month YYYY](#sources))` resolves to a `## Sources` entry and that entry's URL — so the check is exact where a corpus-wide fragment sweep was measured unusable (70 of 169 fragments missing on a correct report). 19 tests; full suite 901 OK.
+- **Measured against the published 11DEC26 column before it was wired, and four of its five accusations were false:** inner quotation marks (the BBC writes `due to "insufficient funding"`, the column quotes the sentence without them); a two-word span (`a 'disgrace'` against `"a disgrace"`); a marker naming the order rather than its agency (`[Executive Order 14389, 25 February 2026]` against a line filed under `Executive Office of the President`); and the Federal Register answering `200` with a "Request Access" interstitial, which read as the order. Comparison is now on words only, the entry match reads link text and trailing note after the publisher, and a 200 wall is unverifiable. Each is pinned by a test, because a gate that fails a correct citation is worse than one that shows a human the sentence.
+- **The fifth was true, and it is fixed in the artifact.** The column quoted "The reason we lost is the war. The president himself said so last night." where the BBC has `," he wrote. "` between the two sentences — one passage presented where the source separates them. It now carries ` ... `, which the segment rule checks on both halves.
+- **Wired three ways:** `check-draft-freshness.py` calls it, replacing the `inert` line that printed the gap; `running-bill-draft-runner.sh` runs it and fails the run only on exit 1, since a wall (3) is a fact about the checker; the draft writer is granted it because it is read-only and its own quotations are what it can fix. Corpus now: 17 quotations across the two columns, 14 read back and verified, 3 behind walls (Congress.gov's CRS product, the Federal Register).
+
+---
+
 ### Content — 16DEC26 — The 16OCT26 SITREP's BBC anchor follows its page
 
 - **The anchor named a headline the page no longer serves.** `sitrep-2026-10-16.md` linked `bbc.co.uk/news/articles/c58jz174w89ro` as "Zelensky rallies EU support as Trump says Ukraine leader 'more difficult to deal with than Putin'". The page was re-headlined the day it published (`datePublished 2026-10-16T08:47Z`, `dateModified 15:59Z`) and its own `<title>` and `og:title` now read "Zelensky says Ukraine has right to defend itself after Trump calls latest strikes a 'disgrace'"; the Monday sweep has reported the pair as a TITLE MISMATCH since.

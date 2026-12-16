@@ -131,7 +131,7 @@ def reverify(target: Path, fetch: bool) -> "tuple[list[str], str]":
     print(result["coverage"])
     for note in result["notes"]:
         print(f"note: {note}")
-    print(result["inert"])
+    print(result["quotations"])
     for finding in result["findings"]:
         print(f"  - {finding}")
     _, verdict = module.verdict(result)
