@@ -1,0 +1,37 @@
+#!/bin/bash
+# Git pre-push hook: run the gate suite before a hand push leaves the machine.
+#
+# WHY. Nothing local ran on a push. CI ran the suite afterwards, and a red suite
+# failed the DEPLOY, not the push: the commit stayed on `main`, the site stopped
+# updating, and the only report was a failed Actions run. Measured 06NOV26 —
+# eighteen hours of failed deploys behind a gate that had turned red while the
+# SITREP it was guarding served 404.
+#
+# INTERACTIVE ONLY, AND STDOUT IS THE TEST. This must never fire inside a
+# publishing runner: those push mid-run and redirect to a log file, and a red
+# suite there would abort a report mid-publish rather than at review time. A
+# hand push inherits the terminal; every runner here pushes as
+# `git push >> "$OUT_LOG" 2>> "$ERR_LOG"`, so `[ -t 1 ]` separates the two
+# without an env var that every runner would have to remember to set. `stdin`
+# cannot be the test: git feeds the ref list to the hook on stdin, so it is a
+# pipe even at a terminal.
+#
+# ESCAPES. `SKIP_GATE_TESTS=1 git push …` when you know why; `git push
+# --no-verify` when the hook itself is what is broken, which bypasses every hook
+# rather than this one. Both are deliberate acts, and both say so in their own
+# command line.
+set -uo pipefail
+
+if [ "${SKIP_GATE_TESTS:-0}" = "1" ]; then
+  echo "pre-push: SKIP_GATE_TESTS=1 — the gate suite was not run" >&2
+  exit 0
+fi
+
+if [ ! -t 1 ]; then
+  echo "pre-push: not an interactive push — the gate suite was not run" >&2
+  exit 0
+fi
+
+cd "$(git rev-parse --show-toplevel)" || exit 1
+echo "pre-push: running the gate suite before this push (about a minute)…" >&2
+exec python3 scripts/test_gates.py

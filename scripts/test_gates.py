@@ -11328,6 +11328,66 @@ class TestRunningBillWatch(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------
+class TestPrePushHook(unittest.TestCase):
+    """The pre-push hook runs the gate suite on a hand push, and nowhere else.
+
+    CI runs the suite AFTER the push, so a red suite fails the DEPLOY and not
+    the push: the commit sits on `main`, the site stops updating, and the only
+    report is a failed Actions run. Measured 06NOV26 — eighteen hours of that,
+    behind a gate that had turned red while the SITREP served 404.
+
+    The hook closes that for the one case it can see, a person at a terminal,
+    and must not fire inside a publishing runner: those push mid-run and
+    redirect to a log file, so a red suite there would abort a report at the
+    worst moment. `stdout` is the discriminator — a hand push inherits the
+    terminal, `git push >> "$OUT_LOG"` does not. `stdin` cannot be the test:
+    git feeds the ref list to the hook on stdin, so it is a pipe even at a
+    terminal.
+    """
+
+    HOOK = SCRIPTS / "hooks" / "pre-push"
+
+    def run_hook(self, **kw):
+        # capture_output gives the hook a pipe for stdout, which is precisely
+        # what a runner's `>> log` looks like.
+        return subprocess.run(["bash", str(self.HOOK)],
+                              capture_output=True, text=True, **kw)
+
+    def test_a_non_interactive_push_skips_the_suite_without_failing(self):
+        r = self.run_hook()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("not an interactive push", r.stderr)
+
+    def test_the_escape_says_what_it_skipped(self):
+        r = self.run_hook(env={**os.environ, "SKIP_GATE_TESTS": "1"})
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("SKIP_GATE_TESTS=1", r.stderr)
+
+    def test_the_interactive_branch_ends_in_the_suite_itself(self):
+        # The suite takes about a minute, so the assertion is on the shape
+        # of the branch rather than on a run: the last thing it does is exec the
+        # suite, which makes the suite's exit code the hook's, which is what
+        # aborts the push.
+        text = self.HOOK.read_text(encoding="utf-8")
+        self.assertIn("[ ! -t 1 ]", text)
+        self.assertIn("exec python3 scripts/test_gates.py", text)
+        self.assertLess(text.index("[ ! -t 1 ]"),
+                        text.index("exec python3 scripts/test_gates.py"))
+
+    def test_the_hook_is_tracked_and_executable(self):
+        # A hook that lives only in .git exists on one machine and dies with the
+        # next clone, which is why the tracked copy is what gets installed.
+        self.assertTrue(self.HOOK.is_file())
+        self.assertTrue(os.access(self.HOOK, os.X_OK))
+
+    def test_the_installer_links_the_tracked_hook(self):
+        text = (SCRIPTS / "install-hooks.sh").read_text(encoding="utf-8")
+        self.assertIn("scripts/hooks/pre-push", text)
+        self.assertIn("ln -sf", text)
+        self.assertTrue(os.access(SCRIPTS / "install-hooks.sh", os.X_OK))
+
+
+# --------------------------------------------------------------------------
 class TestDraftFreshness(unittest.TestCase):
     """A draft re-verified against the pages it cites, before it publishes.
 
