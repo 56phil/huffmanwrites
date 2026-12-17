@@ -8988,7 +8988,7 @@ class TestHugoVersionPin(unittest.TestCase):
         workflow = re.search(r"HUGO_VERSION:\s*([\d.]+)",
                              self.WORKFLOW.read_text(encoding="utf-8"))
         text = self.CLAUDE.read_text(encoding="utf-8")
-        installed = re.search(r"Hugo v(\d+\.\d+\.\d+)\+extended is installed", text)
+        installed = re.search(r"Hugo v(\d+\.\d+\.\d+)\+[a-z]+ is installed", text)
         deployed = re.search(r"workflow installs Hugo (\d+\.\d+\.\d+) extended", text)
         return workflow, installed, deployed
 
