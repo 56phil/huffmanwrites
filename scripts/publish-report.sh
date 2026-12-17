@@ -607,7 +607,7 @@ publish_simplebrain() {
       -n "$JOB-simplebrain-$(date '+%Y-%m-%d')" \
       --permission-mode acceptEdits \
       --add-dir "$sb" \
-      --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(/${sb}/wiki/**),Edit(/${sb}/wiki/**),Write(/${sb}/archive/**),Write(/${sb}/raw/**),Glob(./**),Grep(./**),$sb_allow,Bash(mkdir *),Bash(mv $sb/raw/*),Bash(mv $sb/wiki/*),Bash(git -C $sb *),Bash(diff $sb/raw/*),Bash(cmp *)" \
+      --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(/${sb}/wiki/**),Edit(/${sb}/wiki/**),Write(/${sb}/archive/**),Write(/${sb}/raw/**),Glob(./**),Grep(./**),$sb_allow,Bash(mkdir *),Bash(mv $sb/raw/*),Bash(mv $sb/wiki/*),Bash(git -C $sb status *),Bash(git -C $sb diff *),Bash(git -C $sb log *),Bash(git -C $sb show *),Bash(git -C $sb add *),Bash(git -C $sb commit *),Bash(git -C $sb mv *),Bash(git -C $sb rev-parse *),Bash(git -C $sb ls-files *),Bash(diff $sb/raw/*),Bash(cmp *)" \
       >> "$OUT_LOG" 2>> "$ERR_LOG" || sb_rc=$?
     echo "$(stamp): SimpleBrain translate finished (exit $sb_rc)" >> "$OUT_LOG"
   else

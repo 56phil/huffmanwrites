@@ -4619,6 +4619,21 @@ class TestRunnerSandbox(unittest.TestCase):
             with self.subTest(runner=name):
                 self.assertNotIn("scripts/*)", grant)
 
+    def test_git_in_the_vault_is_scoped_to_safe_subcommands(self):
+        # `Bash(git -C $sb *)` allowed `push`, `reset --hard` and `clean -fd` in
+        # the vault, and the brief's "Do not push" was the only thing against
+        # them. Enumerated subcommands make the prohibition structural.
+        targets = [SCRIPTS / "publish-report.sh", *sorted(SCRIPTS.glob("*-runner.sh"))]
+        for path in targets:
+            text = path.read_text(encoding="utf-8")
+            for grant in re.findall(r'--allowedTools "([^"]+)"', text):
+                for rule in re.findall(r"Bash\(git -C [^)]*\)", grant):
+                    with self.subTest(file=path.name, rule=rule):
+                        self.assertNotRegex(rule, r"^Bash\(git -C \S+ \*\)$",
+                                            "a bare wildcard re-allows every subcommand")
+                        for verb in ("push", "reset", "clean", "checkout"):
+                            self.assertNotIn(f" {verb} ", rule)
+
     def test_mv_and_diff_are_scoped_to_the_directory_they_serve(self):
         # `mv ~/.secrets static/` then the publish tail pushes it; `diff` prints
         # both operands, so `diff ~/.secrets /dev/null` is a read. Both mirror
@@ -4808,6 +4823,189 @@ class TestPermissionDenyList(unittest.TestCase):
             with self.subTest(rule=rule):
                 self.assertFalse(rule.startswith(("Write(~/**)", "Edit(~/**)",
                                                   "Read(~/**)")))
+
+
+class TestLocalPermissionHygiene(unittest.TestCase):
+    """The interactive allow list is curated, not accumulated.
+
+    `.claude/settings.local.json` had grown to 204 entries, most of them one-off
+    commands from a session, and four of them were the whole filesystem: a bare
+    `Bash(python3 -c ' *)`, `Bash(python3)`, `Bash(curl *)` against the SendFox
+    API with a live bearer token, and `xargs -I{} sh -c '…'`. An allow rule is a
+    permission granted without a prompt, so a file that records every approval
+    becomes a standing grant for the worst one.
+
+    The file is git-ignored, so CI has none and this class skips there.
+    """
+
+    # Anything that runs arbitrary code, reaches the network without a target, or
+    # destroys work without a confirmation. Each was in the file on 17DEC26.
+    FORBIDDEN = (
+        r"^Bash\(python3 -c",       # arbitrary Python from a string
+        r"^Bash\(python3\)$",       # an interpreter with no script
+        r"^Bash\(python3 - \)",     # Python from stdin
+        r"^Bash\((?:sh|bash|zsh) -c",
+        r"^Bash\(eval",
+        r"^Bash\(curl",
+        r"^Bash\(wget",
+        r"^Bash\(xargs .* sh -c",   # shell with a substituted argument
+        r"^Bash\(git (?:push|rm|reset|clean|checkout)",
+        r"^Bash\(rm -rf /(?!tmp/)",
+        r"^Bash\(find / ",
+        r"^Bash\((?:pip|pip3|npm|brew) ",
+        r"^Read\(//\*\*",
+    )
+
+    def setUp(self):
+        self.path = REPO / ".claude" / "settings.local.json"
+        if not self.path.exists():
+            self.skipTest("no local settings file on this host (CI)")
+        self.allow = json.loads(self.path.read_text(encoding="utf-8"))["permissions"]["allow"]
+
+    def test_the_file_parses_and_stays_small(self):
+        self.assertLess(len(self.allow), 60,
+                        "the allow list is accumulating one-off commands again")
+
+    def test_nothing_grants_arbitrary_code_or_an_open_network(self):
+        for rule in self.allow:
+            for pattern in self.FORBIDDEN:
+                with self.subTest(rule=rule, pattern=pattern):
+                    self.assertNotRegex(rule, pattern)
+
+    def test_publishing_stays_a_deliberate_act(self):
+        # `git push` left the list with the same reasoning as the deny list: a
+        # push is the irreversible step, and it should cost one confirmation.
+        for rule in self.allow:
+            with self.subTest(rule=rule):
+                self.assertNotRegex(rule, r"^Bash\(git push")
+
+
+class TestWorkflowPins(unittest.TestCase):
+    """The deploy pipeline runs code fetched from other repositories.
+
+    A tag is a moving pointer: `actions/checkout@v7` is whatever v7 names on the
+    morning of the run, and the workflow runs it with a token that can publish.
+    Pinned to the commit the tag named on 17DEC26, with the version in a comment
+    so the pin is readable. The Hugo package is checked against the release's own
+    checksum, and sass is pinned because the unpinned line installed a major
+    version with no commit here to point at.
+    """
+
+    def setUp(self):
+        self.text = (REPO / ".github" / "workflows" / "hugo.yml").read_text(encoding="utf-8")
+
+    def test_every_action_is_pinned_to_a_commit(self):
+        uses = re.findall(r"^\s*uses:\s*(\S+)", self.text, re.M)
+        self.assertGreaterEqual(len(uses), 5, "the workflow lost its actions")
+        for ref in uses:
+            with self.subTest(action=ref):
+                self.assertRegex(ref, r"^[\w.-]+/[\w.-]+@[0-9a-f]{40}$",
+                                 "a tag can be repointed after review")
+
+    def test_each_pin_still_names_its_version(self):
+        for line in self.text.splitlines():
+            if "uses:" in line and re.search(r"@[0-9a-f]{40}", line):
+                with self.subTest(line=line.strip()):
+                    self.assertRegex(line, r"@[0-9a-f]{40}\s+#\s*v[\d.]+\S*",
+                                     "a bare sha cannot be reviewed for intent")
+
+    def test_the_hugo_package_is_verified_before_it_is_installed(self):
+        step = self.text[self.text.index("Install Hugo CLI"):]
+        step = step[:step.index("- name: Install Dart Sass")]
+        self.assertIn("hugo_${HUGO_VERSION}_checksums.txt", step)
+        self.assertIn("sha256sum -c -", step)
+        self.assertLess(step.index("sha256sum -c -"), step.index("dpkg -i"),
+                        "the checksum must pass before the package is installed")
+
+    def test_dart_sass_is_pinned(self):
+        self.assertRegex(self.text, r"npm install -g sass@\d+\.\d+\.\d+")
+        self.assertNotRegex(self.text, r"npm install -g sass\s*$")
+
+
+class TestSecretsShellScan(unittest.TestCase):
+    """A key pasted into a shell file is a key in an unguarded file.
+
+    Measured 17DEC26: a revoked fal.ai key sat in `~/.zsh_history`, and no gate
+    could see it, because `check-secrets.py` modelled two homes and neither was a
+    shell file. The distinction the scanner must keep is the one that would make
+    it useless: `~/.zshrc` legitimately derives every key with a command
+    substitution, and reporting that would be a false accusation on a correct file.
+    """
+
+    def setUp(self):
+        self.mod = load("check-secrets")
+        self.tmp = tempfile.mkdtemp(prefix="secretscan-")
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def write(self, name, body):
+        path = os.path.join(self.tmp, name)
+        with open(path, "w", encoding="utf-8") as fh:
+            fh.write(body)
+        return path
+
+    def test_a_live_key_in_a_shell_file_is_a_finding(self):
+        token = "sk-" + "a1b2c3d4e5" * 3
+        path = self.write("rc", f"export FAL_KEY={token}\n")
+        findings, notes, inspected = self.mod.scan_shell_files(
+            files=[path], live=[self.mod.fingerprint(token)])
+        self.assertEqual(len(findings), 1, findings)
+        self.assertIn("a literal copy of a credential you still use", findings[0])
+        self.assertEqual(notes, [])
+        self.assertEqual(inspected, 1)
+
+    def test_a_rotated_key_is_a_note_not_a_failure(self):
+        path = self.write("history", "security add-generic-password -w sk-" + "f" * 40 + "\n")
+        findings, notes, inspected = self.mod.scan_shell_files(files=[path], live=[])
+        self.assertEqual(findings, [])
+        self.assertEqual(len(notes), 1, notes)
+        self.assertIn("scrub it", notes[0])
+
+    def test_a_command_substitution_is_not_a_credential(self):
+        path = self.write("zshrc", 'export FAL_KEY="$(kc huffmanwrites-fal)"\n'
+                                   'export SENDFOX_CLIENT_SECRET="$(kc huffmanwrites-sendfox)"\n')
+        findings, notes, inspected = self.mod.scan_shell_files(files=[path], live=[])
+        self.assertEqual((findings, notes), ([], []))
+        self.assertEqual(inspected, 1)
+
+    def test_the_secret_is_never_printed(self):
+        token = "ghp_" + "z" * 36
+        path = self.write("rc", f"export GH_TOKEN={token}\n")
+        findings, notes, _ = self.mod.scan_shell_files(
+            files=[path], live=[self.mod.fingerprint(token)])
+        for line in findings + notes:
+            self.assertNotIn(token, line)
+            self.assertIn(self.mod.fingerprint(token), line)
+
+    def test_a_missing_file_is_not_counted_as_inspected(self):
+        present = self.write("rc", "export PATH=$PATH\n")
+        _, _, inspected = self.mod.scan_shell_files(
+            files=[present, os.path.join(self.tmp, "absent")], live=[])
+        self.assertEqual(inspected, 1)
+
+
+class TestCheckLinksOwnSite(unittest.TestCase):
+    """`localhost` is not this site.
+
+    It was in `OWN` until 17DEC26, so a citation pointing at
+    `http://localhost:1313/…` was classified as our own, skipped by the sweep
+    and reported as fine: a link that was never fetched and never could resolve
+    for a reader.
+    """
+
+    def setUp(self):
+        self.mod = load("check-links")
+
+    def test_localhost_is_not_ours(self):
+        self.assertNotIn("localhost", self.mod.OWN)
+        self.assertFalse(self.mod.is_own("http://localhost:1313/posts/x/"))
+        self.assertFalse(self.mod.is_own("http://127.0.0.1:1313/"))
+
+    def test_the_site_and_its_subdomains_still_are(self):
+        self.assertTrue(self.mod.is_own("https://www.huffmanwrites.org/posts/x/"))
+        self.assertTrue(self.mod.is_own("https://huffmanwrites.org/"))
 
 
 class TestSitrepBeats(unittest.TestCase):

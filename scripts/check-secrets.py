@@ -56,6 +56,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.error
@@ -449,6 +450,70 @@ def probe_fec(key: str, timeout: float = 20.0) -> "tuple[str, str]":
         return "unverified", f"could not reach api.open.fec.gov ({e})"
 
 
+# Shell files that outlive a session and are read by every process this user
+# starts. A literal key here is a credential in a file anything running as the
+# user can read; a command substitution (`export FAL_KEY="$(kc huffmanwrites-fal)"`)
+# is not one, and must not be reported as one. Measured 17DEC26: a revoked fal.ai
+# key sat in ~/.zsh_history and no gate could see it, because the registry
+# modelled two homes and neither was a shell file. `.zshrc` itself is the good
+# case: world-readable, and it holds only the substitution.
+SHELL_FILES = (
+    "~/.zshrc", "~/.zprofile", "~/.zshenv", "~/.bashrc", "~/.bash_profile",
+    "~/.zsh_history", "~/.bash_history",
+)
+
+# Shapes that are credentials rather than prose. Deliberately narrow: each is
+# specific enough that a hit is worth reading. A shape loose enough to match an
+# ordinary string would make the output noise the reader learns to skip, which is
+# how a gate stops being read.
+CREDENTIAL_SHAPES = (
+    re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}:[0-9a-f]{32}\b"),  # fal.ai
+    re.compile(r"\bsk-ant-[A-Za-z0-9_-]{20,}\b"),
+    re.compile(r"\bsk-(?!ant-)[A-Za-z0-9]{20,}\b"),
+    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+    re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b"),  # JWT
+    re.compile(r"\bghp_[A-Za-z0-9]{30,}\b"),
+    re.compile(r"\bxox[baprs]-[A-Za-z0-9-]{10,}\b"),
+)
+
+
+def scan_shell_files(files=None, live=None) -> "tuple[list[str], list[str], int]":
+    """Credential-shaped literals in shell files: (findings, notes, inspected).
+
+    A literal whose fingerprint matches a credential still in use is a finding:
+    that key is live, and the file is one anything running as this user can read.
+    Any other literal is a note, because a rotated key in a history file is worth
+    scrubbing and is not worth failing a deploy over. The secret is never
+    printed, only its fingerprint, which is what `compare_homes` already does.
+    """
+    live = set(live or ())
+    findings: "list[str]" = []
+    notes: "list[str]" = []
+    inspected = 0
+    for raw in (SHELL_FILES if files is None else files):
+        path = Path(raw).expanduser()
+        if not path.is_file():
+            continue
+        inspected += 1
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            continue
+        for number, line in enumerate(text.splitlines(), 1):
+            for shape in CREDENTIAL_SHAPES:
+                for match in shape.finditer(line):
+                    mark = fingerprint(match.group(0))
+                    where = f"{raw}:{number}"
+                    if mark in live:
+                        findings.append(
+                            f"{where}: a literal copy of a credential you still use "
+                            f"(fingerprint {mark})")
+                    else:
+                        notes.append(f"{where}: a credential-shaped literal "
+                                     f"(fingerprint {mark}); scrub it")
+    return findings, notes, inspected
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -463,7 +528,7 @@ def main() -> int:
         # gate that cannot run is not a gate that found something.
         if not args.quiet:
             print("secrets: skipped — no login keychain on this platform (expected in CI)")
-        print("coverage: 0 credentials")
+        print("coverage: 0 credentials, 0 shell files")
         return 0
 
     problems: "list[str]" = []
@@ -499,18 +564,29 @@ def main() -> int:
     for u in unverified:
         print(f"  unverified: {u}")
 
+    live = set()
+    for cred in CREDENTIALS:
+        for value in resolve_homes(cred).values():
+            if value:
+                live.add(fingerprint(value))
+    shell_findings, shell_notes, shell_inspected = scan_shell_files(live=live)
+    problems.extend(shell_findings)
+    if not args.quiet:
+        for note in shell_notes:
+            print(f"  note: {note}")
+
     if problems:
         print("secrets: PROBLEMS FOUND")
         for p in problems:
             print(f"  - {p}")
-        print(f"coverage: {len(CREDENTIALS)} credentials")
+        print(f"coverage: {len(CREDENTIALS)} credentials, {shell_inspected} shell files")
         return 1
 
     if not args.quiet:
         tail = ", keys authenticate" if args.online else ""
         print(f"secrets: OK — {len(CREDENTIALS)} credential(s) checked, "
               f"homes agree{tail}")
-    print(f"coverage: {len(CREDENTIALS)} credentials")
+    print(f"coverage: {len(CREDENTIALS)} credentials, {shell_inspected} shell files")
     return 0
 
 

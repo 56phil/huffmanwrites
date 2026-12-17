@@ -145,7 +145,7 @@ BOT_BLOCKING = (
 )
 
 # Our own domain: checked against the built site in CI, not fetched here.
-OWN = ("huffmanwrites.org", "localhost")
+OWN = ("huffmanwrites.org",)
 
 
 def die(msg: str, code: int = 2) -> "None":

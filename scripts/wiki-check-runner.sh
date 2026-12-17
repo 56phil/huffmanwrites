@@ -64,7 +64,7 @@ claude -p "$PROMPT" \
   -n "wiki-check-$(date '+%Y-%m-%d')" \
   --permission-mode acceptEdits \
   --append-system-prompt "$WRITER_SAFETY_PROMPT" \
-  --allowedTools "Read(./wiki/**),Read(./prompts/**),Read(./archive/**),Read(./raw/**),Read(./*.md),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./wiki/**),Edit(./wiki/**),Write(./archive/**),Edit(./archive/**),Write(//tmp/**),Write(//var/folders/**),Glob(./wiki/**),Glob(./raw/**),Grep(./wiki/**),Grep(./raw/**),Bash(git -C /Users/prh/Developer/SimpleBrain *),Bash(md5 *),Bash(cmp *),Bash(diff $SB/wiki/*),Bash(mv $SB/*),Bash(rm /Users/prh/Developer/SimpleBrain/wiki/*),Bash(mkdir *)" \
+  --allowedTools "Read(./wiki/**),Read(./prompts/**),Read(./archive/**),Read(./raw/**),Read(./*.md),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./wiki/**),Edit(./wiki/**),Write(./archive/**),Edit(./archive/**),Write(//tmp/**),Write(//var/folders/**),Glob(./wiki/**),Glob(./raw/**),Grep(./wiki/**),Grep(./raw/**),Bash(git -C $SB status *),Bash(git -C $SB diff *),Bash(git -C $SB log *),Bash(git -C $SB show *),Bash(git -C $SB add *),Bash(git -C $SB commit *),Bash(git -C $SB mv *),Bash(git -C $SB rev-parse *),Bash(git -C $SB ls-files *),Bash(md5 *),Bash(cmp *),Bash(diff $SB/wiki/*),Bash(mv $SB/*),Bash(rm /Users/prh/Developer/SimpleBrain/wiki/*),Bash(mkdir *)" \
   >> "$OUT_LOG" 2>> "$ERR_LOG"
 RC=$?
 set -e
