@@ -4916,6 +4916,16 @@ class TestWorkflowPins(unittest.TestCase):
         self.assertIn("sha256sum -c -", step)
         self.assertLess(step.index("sha256sum -c -"), step.index("dpkg -i"),
                         "the checksum must pass before the package is installed")
+        # The saved file must keep the release's own name. Saving it as
+        # `hugo.deb` made the first version of this step fail on 17DEC26 with
+        # "No such file or directory", because `sha256sum -c` looks up the
+        # filename the checksums file lists, not the path it was saved to.
+        self.assertIn(
+            'deb="hugo_extended_${HUGO_VERSION}_linux-amd64.deb"', step)
+        self.assertIn('wget -O "${{ runner.temp }}/${deb}"', step)
+        self.assertIn('grep " ${deb}$" hugo_checksums.txt', step)
+        self.assertIn('dpkg -i "${{ runner.temp }}/${deb}"', step)
+        self.assertNotIn('"${{ runner.temp }}/hugo.deb"', step)
 
     def test_dart_sass_is_pinned(self):
         self.assertRegex(self.text, r"npm install -g sass@\d+\.\d+\.\d+")
