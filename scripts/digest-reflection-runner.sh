@@ -26,6 +26,7 @@ set -euo pipefail
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+. "$REPO/scripts/writer-safety.sh"
 JOB="digest-reflection"
 LOG_DIR="${DIGEST_REFLECTION_LOG_DIR:-$HOME/Library/Logs}"
 ALERT="${DIGEST_REFLECTION_ALERT:-$REPO/scripts/alert-failure.sh}"
@@ -88,7 +89,8 @@ set +e
 claude -p "$PROMPT" \
   -n "digest-reflection-$TARGET" \
   --permission-mode acceptEdits \
-  --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*)" \
+  --append-system-prompt "$WRITER_SAFETY_PROMPT" \
+  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./pending/**),Edit(./pending/**),Write(//tmp/**),Write(//var/folders/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*)" \
   >> "$OUT_LOG" 2>> "$ERR_LOG"
 WRC=$?
 set -e

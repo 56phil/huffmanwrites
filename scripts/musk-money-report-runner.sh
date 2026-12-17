@@ -35,6 +35,7 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/us
 # Derived from this script's own location, never a path baked in here: in CI the
 # checkout sits elsewhere, so a hardcoded path names a missing file.
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+. "$REPO/scripts/writer-safety.sh"
 SKILL="$REPO/skills/musk-money-report.md"
 LOG_DIR="$HOME/Library/Logs"
 OUT_LOG="$LOG_DIR/musk-money-report.out.log"
@@ -147,7 +148,8 @@ set +e
 claude -p "$PROMPT" \
   -n "musk-money-$(date '+%Y-%m-%d')" \
   --permission-mode acceptEdits \
-  --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*)" \
+  --append-system-prompt "$WRITER_SAFETY_PROMPT" \
+  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./content/posts/civics/**),Edit(./content/posts/civics/**),Write(//tmp/**),Write(//var/folders/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*)" \
   >> "$OUT_LOG" 2>> "$ERR_LOG"
 RC=$?
 set -e

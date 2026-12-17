@@ -15,6 +15,7 @@ PROMPT_FILE="$SB/prompts/wiki-check-and-fix.md"
 # missing file, python3 exits 2, and the Pages deploy goes red (2026-10-08). A
 # test in scripts/test_gates.py holds the rule for every script under scripts/.
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+. "$REPO/scripts/writer-safety.sh"
 # Shared failure alert, kept in the huffmanwrites repo alongside the other
 # runners so all four jobs report failures the same way.
 ALERT="$REPO/scripts/alert-failure.sh"
@@ -62,7 +63,8 @@ set +e
 claude -p "$PROMPT" \
   -n "wiki-check-$(date '+%Y-%m-%d')" \
   --permission-mode acceptEdits \
-  --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git -C /Users/prh/Developer/SimpleBrain *),Bash(md5 *),Bash(cmp *),Bash(diff *),Bash(mv *),Bash(rm /Users/prh/Developer/SimpleBrain/wiki/*),Bash(mkdir *)" \
+  --append-system-prompt "$WRITER_SAFETY_PROMPT" \
+  --allowedTools "Read(./wiki/**),Read(./prompts/**),Read(./archive/**),Read(./raw/**),Read(./*.md),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./wiki/**),Edit(./wiki/**),Write(./archive/**),Edit(./archive/**),Write(//tmp/**),Write(//var/folders/**),Glob(./wiki/**),Glob(./raw/**),Grep(./wiki/**),Grep(./raw/**),Bash(git -C /Users/prh/Developer/SimpleBrain *),Bash(md5 *),Bash(cmp *),Bash(diff *),Bash(mv $SB/*),Bash(rm /Users/prh/Developer/SimpleBrain/wiki/*),Bash(mkdir *)" \
   >> "$OUT_LOG" 2>> "$ERR_LOG"
 RC=$?
 set -e

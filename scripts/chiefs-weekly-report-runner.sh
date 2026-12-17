@@ -47,6 +47,7 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/us
 # missing file, python3 exits 2, and the Pages deploy goes red (2026-10-08). A
 # test in scripts/test_gates.py holds the rule for every script under scripts/.
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+. "$REPO/scripts/writer-safety.sh"
 SKILL="$REPO/skills/chiefs-weekly-report.md"
 COLLECTOR="$REPO/scripts/chiefs-report.py"
 LOG_DIR="$HOME/Library/Logs"
@@ -180,7 +181,8 @@ set +e
 claude -p "$PROMPT" \
   -n "chiefs-report-$TODAY" \
   --permission-mode acceptEdits \
-  --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/chiefs-report.py*),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*)" \
+  --append-system-prompt "$WRITER_SAFETY_PROMPT" \
+  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./content/posts/sports/**),Edit(./content/posts/sports/**),Write(//tmp/**),Write(//var/folders/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/chiefs-report.py*),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*)" \
   >> "$OUT_LOG" 2>> "$ERR_LOG"
 RC=$?
 set -e

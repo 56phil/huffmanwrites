@@ -29,6 +29,7 @@ set -euo pipefail
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+. "$REPO/scripts/writer-safety.sh"
 JOB="running-bill-draft"
 LOG_DIR="${RUNNING_BILL_DRAFT_LOG_DIR:-$HOME/Library/Logs}"
 ALERT="${RUNNING_BILL_DRAFT_ALERT:-$REPO/scripts/alert-failure.sh}"
@@ -104,7 +105,8 @@ set +e
 claude -p "$PROMPT" \
   -n "running-bill-draft-$TARGET" \
   --permission-mode acceptEdits \
-  --allowedTools "Read,Write,Edit,Glob,Grep,WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*),Bash(python3 scripts/check-column-quotes.py*)" \
+  --append-system-prompt "$WRITER_SAFETY_PROMPT" \
+  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./content/posts/essays/**),Edit(./content/posts/essays/**),Write(//tmp/**),Write(//var/folders/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*),Bash(python3 scripts/check-column-quotes.py*)" \
   >> "$OUT_LOG" 2>> "$ERR_LOG"
 WRC=$?
 set -e

@@ -37,6 +37,7 @@ set -euo pipefail
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/Library/TeX/texbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+. "$REPO/scripts/writer-safety.sh"
 JOB="reading-list-cycle"
 LOG_DIR="${READING_LIST_CYCLE_LOG_DIR:-$HOME/Library/Logs}"
 ALERT="${READING_LIST_CYCLE_ALERT:-$REPO/scripts/alert-failure.sh}"
@@ -129,7 +130,8 @@ if [ "$APPLIED" -ne 1 ]; then
     claude -p "$PROMPT" \
       -n "reading-list-cycle-$TARGET" \
       --permission-mode acceptEdits \
-      --allowedTools "Read,Write,Glob,Grep" \
+      --append-system-prompt "$WRITER_SAFETY_PROMPT" \
+      --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(//tmp/**),Write(//var/folders/**),Edit(//var/folders/**),Glob(./**),Grep(./**)" \
       >> "$OUT_LOG" 2>> "$ERR_LOG"
     RC=$?
     set -e

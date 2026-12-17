@@ -595,11 +595,19 @@ publish_simplebrain() {
     # hand-run recovery does not bind ANTHROPIC_API_KEY, and without it this
     # session falls back to a dead OAuth token (2026-10-06, 2026-10-11).
     report_model_env
+    # The vault is the agent's second project directory, so it needs its own
+    # path-scoped rules: `--add-dir` grants access, not permission, and a bare
+    # `Read` here would reach every file the user owns. It is deliberately not
+    # `Read(/${sb}/**)`: that vault keeps credentials in `.secrets/`, and a mirror
+    # has no business reading them. Four trees and the translate brief are the
+    # whole of what this flow touches. `${sb}` already begins with `/`, so
+    # `/${sb}` is the `//`-rooted form the rule grammar uses for an absolute path.
+    sb_allow="Read(/${sb}/raw/**),Read(/${sb}/wiki/**),Read(/${sb}/archive/**),Read(/${sb}/translate.md),Grep(/${sb}/raw/**),Grep(/${sb}/wiki/**),Glob(/${sb}/raw/**),Glob(/${sb}/wiki/**)"
     claude -p "$sb_prompt" \
       -n "$JOB-simplebrain-$(date '+%Y-%m-%d')" \
       --permission-mode acceptEdits \
       --add-dir "$sb" \
-      --allowedTools "Read,Write,Edit,Glob,Grep,Bash(mkdir *),Bash(mv *),Bash(git -C $sb *),Bash(diff *),Bash(cmp *)" \
+      --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(/${sb}/wiki/**),Edit(/${sb}/wiki/**),Write(/${sb}/archive/**),Write(/${sb}/raw/**),Glob(./**),Grep(./**),$sb_allow,Bash(mkdir *),Bash(mv $sb/raw/*),Bash(mv $sb/wiki/*),Bash(git -C $sb *),Bash(diff *),Bash(cmp *)" \
       >> "$OUT_LOG" 2>> "$ERR_LOG" || sb_rc=$?
     echo "$(stamp): SimpleBrain translate finished (exit $sb_rc)" >> "$OUT_LOG"
   else

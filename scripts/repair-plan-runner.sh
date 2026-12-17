@@ -22,6 +22,7 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/us
 # missing file, python3 exits 2, and the Pages deploy goes red (2026-10-08). A
 # test in scripts/test_gates.py holds the rule for every script under scripts/.
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+. "$REPO/scripts/writer-safety.sh"
 SKILL="$REPO/skills/repair-plan-quarterly.md"
 PLAN="$REPO/future-pieces/repair-plan-48th-president.md"
 ALERT="$REPO/scripts/alert-failure.sh"
@@ -88,7 +89,8 @@ set +e
 claude -p "$PROMPT" \
   -n "repair-plan-$(date '+%Y-%m-%d')" \
   --permission-mode acceptEdits \
-  --allowedTools "Read,Edit,Write,Glob,Grep,WebSearch,WebFetch,Bash(date *),Bash(curl *),Bash(pdftotext *),Bash(python3 scripts/*),Bash(md5 *),Bash(jq *),Bash(sed *),Bash(grep *),Bash(mkdir *),Bash(ls *),Bash(git -C $REPO status *),Bash(git -C $REPO diff *)" \
+  --append-system-prompt "$WRITER_SAFETY_PROMPT" \
+  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./future-pieces/**),Edit(./future-pieces/**),Write(//tmp/**),Write(//var/folders/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(pdftotext *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*),Bash(python3 scripts/check-links.py*),Bash(git -C $REPO status *),Bash(git -C $REPO diff *)" \
   >> "$OUT_LOG" 2>> "$ERR_LOG"
 RC=$?
 set -e
