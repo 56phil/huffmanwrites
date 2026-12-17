@@ -2,7 +2,7 @@
 title: "Stoic Saturday: The Work of a Human Being"
 description: "Democrats took both chambers on seven Senate flips and a majority of governors' offices, the last two Senate seats and one Colorado House race are still counting, and the market gave the result one session of approval. Marcus Aurelius has the line the morning after a victory requires: I am rising to the work of a human being."
 date: 2026-11-07T05:53:00-06:00
-lastmod: 2026-11-06T17:45:00-06:00
+lastmod: 2026-12-17T06:10:00-06:00
 author: Philip Huffman
 sendfox_subject: "Stoic Saturday: The Work of a Human Being"
 tags:
@@ -40,7 +40,7 @@ So the phrase needs correcting. There is no "real work" that begins on January 3
 
 **The money.** [A Loss Is Not a Refund](https://www.huffmanwrites.org/posts/civics/a-loss-is-not-a-refund/) takes the week's most repeated conclusion and turns it over. Elon Musk put $445 million into federal races; three of the 43 Republican House candidates he backed won, 33 lost, and seven were uncalled when Reuters tallied it. The conclusion being drawn is that money cannot buy elections, and the essay argues that the money rented the terms on which they were fought, which is a thing it will be able to rent again. Texas PAC reported $158 million in receipts for the third quarter, and its itemized donor schedule was empty when the FEC's data was queried.
 
-**The small electorate.** [Who Chooses the Choices](https://www.huffmanwrites.org/posts/civics/who-chooses-the-choices/) puts the cycle at $11.9 billion, the most expensive midterm on record, and sets it beside a smaller number: 18 of 435 House seats were rated toss-ups as the cycle closed. The decisive electorate is not the general one. Campaign finance reform, ranked-choice voting and open primaries are three answers to one question, which is why each of them alone disappoints.
+**The small electorate.** [Who Chooses the Choices](https://www.huffmanwrites.org/posts/civics/who-chooses-the-choices/) puts the cycle at $11.9 billion, the most expensive midterm on record, and sets it beside a smaller number: 18 of 435 House seats were rated toss-ups as the cycle closed, and the election then took 49 Republican-held districts and gave four back, which is the number to hold beside it. The decisive electorate is not the general one. Campaign finance reform, ranked-choice voting and open primaries are three answers to one question, which is why each of them alone disappoints.
 
 **The amendment question.** [A Fix the Court Cannot Undo](https://www.huffmanwrites.org/posts/civics/a-fix-the-court-cannot-undo/) walks three routes out of Citizens United, two of which the same Court could strike down, and sets the cost of the third honestly. It is the piece to read before the new majority discovers that a subpoena is easier to issue than a constitutional amendment is to ratify.
 

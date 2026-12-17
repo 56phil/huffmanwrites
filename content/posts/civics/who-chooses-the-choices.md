@@ -3,7 +3,7 @@ title: "Who Chooses the Choices"
 description: "Campaign finance reform, ranked-choice voting, and open primaries are sold as three separate fixes. They answer one question: how small an electorate gets to decide most American elections before November."
 date: 2026-11-05T09:00:00Z
 author: Philip Huffman
-lastmod: 2026-11-05T09:00:00Z
+lastmod: 2026-12-17T06:10:00-06:00
 featuredOnHome: true
 hero_desktop: "img/articles/149-who-chooses-the-choices_16x9.webp"
 hero_mobile: "img/articles/149-who-chooses-the-choices_4x5.webp"
@@ -20,6 +20,8 @@ draft: false
 Two days after the polls closed, the accounting began. OpenSecrets puts the 2026 midterms at **$11.9 billion**, the most expensive midterm in the country's history, up from $8.9 billion in 2022. Outside spending is projected at $3.9 billion, an 85 percent increase in four years. Dark money, the contributions routed through entities that disclose no original donor, has passed $1.47 billion and will finish above the 2024 presidential cycle. One man gave $445 million.
 
 That money bought an argument in perhaps eighteen House districts. The Cook Political Report rated **18 of 435 seats as toss-ups** as the cycle closed, with 368 seats rated solid for one party or the other. The 2024 cycle was worse in one respect: Unite America's analysis found that **87 percent of House races were effectively decided in the primary**, by roughly 7 percent of eligible voters.
+
+> **Note, December 17, 2026.** The votes are counted, and they correct the number above. Democrats won 260 House seats to the Republicans' 175, taking 49 districts previously held by Republicans or the independent and losing four ([Ballotpedia](https://ballotpedia.org/United_States_House_of_Representatives_elections,_2026)). The eighteen toss-up ratings measured how uncertain the forecasters were, not how many contests were live: the wave carried districts that had been rated solid for the incumbent party. The argument about who selects the choices stands. The figure that illustrated it did not.
 
 Those two paragraphs are usually filed under different headings, money and competition, and treated as separate diseases with separate cures. They are one disease. The country has built an election system in which the decisive electorate is small, self-selected, and cheap to reach, and in which the general election is mostly a formality staged for the cameras. Campaign finance reform, ranked-choice voting, and open primaries are three ways of changing who that decisive electorate is. That is why they are worth taking seriously together, and why each one alone disappoints.
 

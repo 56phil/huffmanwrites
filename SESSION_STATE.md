@@ -23,6 +23,12 @@ Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
 
 ---
 
+### Content — 17DEC26 — The toss-up figure corrected, and a tracker declined
+
+- **Corrected a load-bearing number in [Who Chooses the Choices](/posts/civics/who-chooses-the-choices/).** The essay and the 14NOV digest (*The Work of a Human Being*) treated Cook's eighteen toss-up ratings as the size of the live battlefield. The count is in: Democrats won 260 House seats to 175, taking 49 districts held by Republicans or the independent and losing four ([Ballotpedia](https://ballotpedia.org/United_States_House_of_Representatives_elections,_2026)). A dated note went under the paragraph, and the digest's sentence now carries the result beside the rating. The argument about who selects the choices stands; the illustration did not.
+- **The nudge was a link request, and the link was declined.** Kevin Veitia of Sondagio asked for his 2026 results tracker to sit beside the Cook citation. His page is labelled "unofficial, not certified" and shows the House at 262-173; Ballotpedia has 260-175. A two-seat error is not a rounding difference in a piece about how these counts get made.
+- **Both files re-gated**: em-dashes 0 and 2, prepositions 0, 23 links on the essay all ok with titles, content-frontmatter OK, build clean.
+
 ### Content — 17DEC26 — Three Michael Lewis summaries: the short, the collapse, and the blockers
 
 - **Published [The Big Short](/posts/summaries/the-big-short-summary/) (1,635 words), [Going Infinite](/posts/summaries/going-infinite-summary/) (1,533) and [Blockers](/posts/summaries/blockers-summary/) (1,569)** — the library's first Lewis titles, added after Philip asked whether any existed (none did, in 66 summaries) and then asked for all three. Every summary carries `sort_key: "Lewis, Michael"`, so the three file together in the hub.
