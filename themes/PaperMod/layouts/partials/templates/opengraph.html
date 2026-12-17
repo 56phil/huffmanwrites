@@ -12,7 +12,11 @@
   <meta property="og:description" content="{{ trim . "\n\r\t " }}">
 {{- end }}
 
-{{- with or .Params.locale site.Language.LanguageCode }}
+{{- /* Patched in place: the site's own layouts/partials/templates/opengraph.html
+       shadows this file, but Hugo still inspects it at parse time, so the
+       deprecated .Language.LanguageCode accessor kept a warning in every build
+       (17DEC26). .Locale is the replacement the deprecation names. */}}
+{{- with or .Params.locale site.Language.Locale }}
   <meta property="og:locale" content="{{ replace . `-` `_` }}">
 {{- end }}
 

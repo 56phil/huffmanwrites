@@ -5018,6 +5018,103 @@ class TestCheckLinksOwnSite(unittest.TestCase):
         self.assertTrue(self.mod.is_own("https://huffmanwrites.org/"))
 
 
+class TestTaxonomyTitles(unittest.TestCase):
+    """One term, one spelling, one readable title.
+
+    Measured 17DEC26: `Rule of Law` in one file and `rule-of-law` in fourteen
+    made three builds of an unchanged commit produce two different page titles,
+    because Hugo takes a term's display name from whichever spelling a Go map
+    yields first. A build whose output depends on map order cannot be verified by
+    comparing builds, and that is exactly how it was found: a deprecation cleanup's
+    before-and-after diff reported nineteen changed files that had nothing to do
+    with the cleanup.
+
+    The second half is cosmetic and just as invisible: a hyphenated term with no
+    `_index.md` renders its URL as the heading, and eleven terms did
+    (`Rule-of-Law`, `Stoic-Saturday`, `Dichotomy-of-Control`).
+    """
+
+    def setUp(self):
+        self.mod = load("check-taxonomy-titles")
+        self.tmp = tempfile.mkdtemp(prefix="taxonomy-")
+        self.root = Path(self.tmp) / "content"
+        (self.root / "posts").mkdir(parents=True)
+
+    def tearDown(self):
+        import shutil
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def page(self, name, tags):
+        p = self.root / "posts" / f"{name}.md"
+        p.write_text(f'---\ntitle: "{name}"\ntags: {tags}\n---\nbody\n', encoding="utf-8")
+        return p
+
+    def stub(self, key, title):
+        p = self.root / "tags" / key / "_index.md"
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(f'---\ntitle: "{title}"\n---\n', encoding="utf-8")
+
+    def test_two_spellings_of_one_term_are_a_finding(self):
+        self.page("a", '["Rule of Law"]')
+        self.page("b", '["rule-of-law"]')
+        self.stub("rule-of-law", "Rule of Law")
+        problems, _ = self.mod.check(self.root)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("2 spellings", problems[0])
+        self.assertIn("map order", problems[0])
+
+    def test_one_spelling_is_clean(self):
+        self.page("a", '["rule-of-law"]')
+        self.page("b", "[rule-of-law]")
+        self.stub("rule-of-law", "Rule of Law")
+        problems, distinct = self.mod.check(self.root)
+        self.assertEqual(problems, [])
+        self.assertEqual(distinct, 1)
+
+    def test_a_hyphenated_term_needs_a_title_file(self):
+        self.page("a", "[rule-of-law]")
+        problems, _ = self.mod.check(self.root)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("_index.md", problems[0])
+        self.stub("rule-of-law", "Rule of Law")
+        self.assertEqual(self.mod.check(self.root)[0], [])
+
+    def test_a_stub_that_keeps_the_hyphen_is_still_wrong(self):
+        self.page("a", "[rule-of-law]")
+        self.stub("rule-of-law", "Rule-of-Law")
+        problems, _ = self.mod.check(self.root)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("still contains a hyphen", problems[0])
+
+    def test_a_single_word_term_needs_no_stub(self):
+        self.page("a", "[civics]")
+        self.assertEqual(self.mod.check(self.root)[0], [])
+
+    def test_unquoted_and_unindented_lists_are_read(self):
+        # The parser's first version read only quoted inline lists, so
+        # `tags: [sports, chiefs, nfl]` and a column-0 block list were invisible:
+        # five terms were built from such lists and the gate inspected none of
+        # them, which is a gate that reports OK while looking at nothing.
+        self.page("inline", "[civics, rule-of-law]")
+        p = self.root / "posts" / "block.md"
+        p.write_text('---\ntitle: "block"\ntags:\n- civic-detail\n- Stoicism\n---\nbody\n',
+                     encoding="utf-8")
+        _, distinct = self.mod.check(self.root)
+        self.assertEqual(distinct, 4, "inline or unindented list not parsed")
+        self.stub("rule-of-law", "Rule of Law")
+
+    def test_the_corpus_is_clean_and_the_scan_is_not_empty(self):
+        problems, distinct = self.mod.check()
+        self.assertEqual(problems, [], problems)
+        self.assertGreaterEqual(distinct, 120, "the content scan stopped finding terms")
+
+    def test_the_gate_is_wired_into_both_places(self):
+        ci = (REPO / ".github" / "workflows" / "hugo.yml").read_text(encoding="utf-8")
+        shared = (SCRIPTS / "corpus-gates.sh").read_text(encoding="utf-8")
+        self.assertIn("scripts/check-taxonomy-titles.py", ci)
+        self.assertIn("scripts/check-taxonomy-titles.py", shared)
+
+
 class TestSitrepBeats(unittest.TestCase):
     """The SITREP's beat list, which is a decision and not a default.
 

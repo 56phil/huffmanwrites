@@ -35,7 +35,7 @@
            {{- partial "img.html" (dict "path" $imgPath "size" "800x webp" "alt" (printf "%s book cover" .Title) "class" "book-cover" "loading" "lazy") -}}
            {{ with .Params.image_caption }}<p class="book-caption">{{ . }}</p>{{ end }}
         </div>
-        {{ with .Params.description }}
+        {{ with .Description }}
         <div class="book-blurb">
            {{ with $.Params.availability }}<p class="book-availability">{{ . }}</p>{{ end }}
            {{ with $.Params.published }}<p class="book-published">Published {{ .Format "January 2, 2006" }}.</p>{{ end }}
@@ -45,10 +45,10 @@
     </div>
     {{ end }}
 
-   {{ if and .Params.description (not .Params.image) }}
+   {{ if and .Description (not .Params.image) }}
    <div class="book-blurb">
       {{ with .Params.published }}<p class="book-published">Published {{ .Format "January 2, 2006" }}.</p>{{ end }}
-      {{ .Params.description | markdownify }}
+      {{ .Description | markdownify }}
    </div>
    {{ end }}
 

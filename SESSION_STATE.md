@@ -12,6 +12,15 @@
 
 ---
 
+### Site — 17DEC26 — Zero build warnings, and the nondeterminism they exposed
+
+- **The six deprecation warnings are gone**, replaced with the accessors Hugo 0.169 renamed them to: `.Description`, `.Date`, `.Keywords`, and `.Locale` in the theme's RSS template, plus `.RawSummary` in the book shortcode. Build now reports **0 warnings**, down from 6.
+- **The theme's shadowed copies still warn.** `themes/PaperMod/layouts/partials/templates/opengraph.html` and `.../_default/rss.xml` are overridden by the repo's own templates and never execute, but Hugo inspects them, so the deprecated accessor had to be changed there too. The theme is tracked in this repository, not a submodule, so the edit is durable.
+- **Verifying the change exposed a build that was not deterministic.** Three builds of one unchanged commit produced two different `<title>`, `<h1>` and RSS channel titles for `/tags/rule-of-law/`: `Rule of Law` twice and `Rule-of-Law` once. Cause: one post spelled the tag `Rule of Law`, thirteen spelled it `rule-of-law`, and Hugo takes a term's display name from whichever spelling a Go map yields first. Two more terms collided the same way (`Stoicism`/`stoicism`, `Civics`/`civics`).
+- **Fixed at the source.** `content/posts/digests/stoic-saturday-rule-of-law.md` now spells its five tags the way the other 301 tagged files do, and eleven hyphenated terms gained a `content/tags/<term>/_index.md` with a readable title, because Hugo title-cases a slug as one word (`Rule-of-Law`, `Stoic-Saturday`, `Dichotomy-of-Control`). Three builds now produce byte-identical trees.
+- **`scripts/check-taxonomy-titles.py` holds both halves** in CI and in `scripts/corpus-gates.sh`: a term may have one spelling, and every hyphenated term must carry a titled `_index.md`. Its first version read only quoted inline lists, so `tags: [sports, chiefs, nfl]` and a column-0 block list were invisible; the parser now reads all three YAML shapes, which is what makes `coverage: 136 terms` reconcile with the build: 135 tags and one category, against 134 tag pages, the difference being `iran`, used only by an unpublished draft.
+- **Local Hugo is v0.172.3 and CI pins 0.170.1.** Recorded in CLAUDE.md as an open decision: re-pin CI and review the build diff, or install 0.170.1 here. Production is whatever 0.170.1 gives until then.
+
 ### Security — 17DEC26 — Sandboxed writers, pinned pipeline, scrubbed history
 
 - **The finding.** Every unattended writer held a bare `Read`, `Write` and `Edit`, which the tool applies to the whole filesystem, while the same agent reads web pages and sits in front of a publish tail. Measured on Claude Code 2.1.234: a bare `Read` returned `/etc/hosts` and `~/.secrets`; `Read(./content/**)` refused both that file and `./content/../../../../etc/hosts`, which is the half that makes a scope rather than a decoration.

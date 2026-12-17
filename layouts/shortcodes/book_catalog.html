@@ -34,7 +34,7 @@
             <img src="{{ $resizedImg.RelPermalink }}" alt="{{ printf "%s cover" .Title }}" class="book-catalog-cover" loading="lazy">
           {{- end }}
         </div>
-        {{ .Params.description | markdownify }}
+        {{ .Description | markdownify }}
       </div>
       {{- if .Params.link }}
         <a href="{{ .Params.link }}" class="phbooks-link" target="_blank">Buy on Amazon</a>

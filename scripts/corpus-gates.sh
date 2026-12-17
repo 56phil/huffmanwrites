@@ -57,15 +57,16 @@ _corpus_gate() {
 run_corpus_gates() {
   local hard="${1:-run}" soft="${2:-run_soft}"
 
-  # The three wording gates: credo, retired shop surface, catalogue count. They
-  # are offline, seconds each, and run in CI on every push — they are here as
-  # well because this sweep reads the tree as it exists on disk, including an
-  # uncommitted edit or a change a failed push left behind, and because they are
-  # the corpus-wide rules a content edit breaks silently. Nothing else in either
-  # runner looks at any of them.
+  # The four offline wording and structure gates: credo, retired shop surface,
+  # catalogue count, taxonomy titles. They are offline, seconds each, and run in
+  # CI on every push — they are here as well because this sweep reads the tree as
+  # it exists on disk, including an uncommitted edit or a change a failed push
+  # left behind, and because they are the corpus-wide rules a content edit breaks
+  # silently. Nothing else in either runner looks at any of them.
   _corpus_gate "$hard" "$soft" fatal "credo (wording)"        python3 scripts/check-credo.py
   _corpus_gate "$hard" "$soft" fatal "retired (shop surface)" python3 scripts/check-retired.py
   _corpus_gate "$hard" "$soft" fatal "catalogue (count)"      python3 scripts/check-book-count.py
+  _corpus_gate "$hard" "$soft" fatal "taxonomy (titles)"      python3 scripts/check-taxonomy-titles.py
 
   # The downloadable reading list. Three committed artifacts — the data file the
   # page renders, the PDF a reader downloads, and the fingerprint tying both to

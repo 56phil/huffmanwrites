@@ -6,7 +6,7 @@ lastmod: 2026-07-31T08:51:00-05:00
 draft: false 
 author: "Philip Huffman" 
 description: "A Stoic’s take on the erosion of the rule of law, the rise of authoritarianism, and why standing up for what’s right isn’t dramatic—it’s just non-negotiable." 
-tags: ["Stoicism", "Civics", "Rule of Law", "Authoritarianism", "Stoic Saturday"] 
+tags: ["stoicism", "civics", "rule-of-law", "authoritarianism", "stoic-saturday"] 
 categories: ["digests"] 
 series: ["Stoic Saturday"] 
 

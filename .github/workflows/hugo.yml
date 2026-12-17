@@ -157,6 +157,14 @@ jobs:
       - name: Check catalogue count
         run: python3 scripts/check-book-count.py
 
+      # A tag spelled two ways is one term to Hugo, and the display title then
+      # comes from whichever spelling it read first: three builds of one commit
+      # produced "Rule of Law" twice and "Rule-of-Law" once, measured 17DEC26.
+      # A hyphenated term with no `_index.md` renders its URL as the heading. Both
+      # are invisible in a build that passes, and both are caught offline.
+      - name: Check taxonomy titles
+        run: python3 scripts/check-taxonomy-titles.py
+
       # Fail before deploy if an epigraph lacks a checkable source. The site has
       # pre-rule quotations listed in scripts/quote-baseline.txt; those pass, and
       # editing one withdraws its exemption (the baseline is keyed by the quoted

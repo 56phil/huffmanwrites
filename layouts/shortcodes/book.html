@@ -2,7 +2,7 @@
 {{- with .Site.GetPage $ref -}}
   {{- $title := .Title -}}
   {{- $subtitle := .Params.subtitle -}}
-  {{- $summary := .Params.summary -}}
+  {{- $summary := .RawSummary -}}
   {{- $img := .Params.image -}}
   <div class="book-card">
     <a href="{{ .RelPermalink }}" class="book-card-link">
