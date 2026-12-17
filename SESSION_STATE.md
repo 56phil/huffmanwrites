@@ -12,6 +12,16 @@
 
 ---
 
+### Content — 17DEC26 — Three Michael Lewis summaries: the short, the collapse, and the blockers
+
+- **Published [The Big Short](/posts/summaries/the-big-short-summary/) (1,635 words), [Going Infinite](/posts/summaries/going-infinite-summary/) (1,533) and [Blockers](/posts/summaries/blockers-summary/) (1,569)** — the library's first Lewis titles, added after Philip asked whether any existed (none did, in 66 summaries) and then asked for all three. Every summary carries `sort_key: "Lewis, Michael"`, so the three file together in the hub.
+- **Blockers is real and current, and the title is Musk's**: published 6OCT26, 256 pages, six portraits in five parts (the referees, the information, the risk, the long term, the spirit). Its facts come from the publisher, the *Financial Times* review quoted there, and a *GQ* interview in which Lewis says Musk would not speak to him and most DOGE staff would talk only off the record.
+- **Going Infinite is read against the verdict, not around it.** The book's thesis (a mind that optimized the categories away rather than a man who set out to steal) is stated, then set beside the conviction of 02NOV23 and the 25-year sentence of 28MAR24, both from the SDNY press release. The omissions in Molly White's publication-day review are named as omissions, not folded into the portrait.
+- **The Big Short is measured by its own frame**: the mechanics (CDO, synthetic CDO, CDS, the 31JAN07 crack), the characters, and the book's refusal to let the winners off. Its two real weaknesses are named: the regulators are absent, and the author's own Davos column mocking Roubini ran the day before the index broke.
+- **Four quotation links and eleven citations checked online with titles**: 11 ok, 0 dead, 0 blocked. Em-dashes 0 in each; prepositions 0 after two fixes in the Big Short piece ("the thing being bet on", "the cliff he was walking toward").
+- **The future-date trap caught the third file.** `blockers-summary.md` was dated 05:30 against a clock at 05:25, so Hugo dropped it silently and the summary index omitted it while the other two built. Redated all three into the past; verified all three render with their own `<title>` and the closing attribution.
+- Gates: content-frontmatter 418 files OK, render-integrity 900 pages, build clean.
+
 ### Content — 17DEC26 — The Doral Declaration's missing word, and what its absence cost
 
 - **Published [The War Without a Name](/posts/essays/the-unnamed-war/)** — 3,082 words in the file, plate `187-unnamed-war_*` (a blank marble tablet, one inscription cut away, graded onto the house navy), and a gallery card. The piece reads the G20 declaration the White House issued on 15DEC26: the word "Ukraine" appears zero times in it, the phrase "climate change" zero times, and "Russia" once, in the list of the nineteen delegations that issued it.
