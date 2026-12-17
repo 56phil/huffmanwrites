@@ -4515,13 +4515,12 @@ class TestRunnerSandbox(unittest.TestCase):
     # 17DEC26; the list is a ratchet, so a future job that wants one has to say so
     # here, in a diff a reviewer reads. `Bash(md5 *)` is deliberately absent: it
     # prints a digest, not the file, and wiki-check's brief requires it as the
-    # check before a delete ("verify with md5/cmp"). An unscoped `mv` is the other
-    # half of the copy primitive, and it is tested separately because both mirror
-    # flows need a scoped one.
+    # check before a delete ("verify with md5/cmp"). `diff` prints both its
+    # operands, so it is tested with `mv` in the scoped-command test below rather
+    # than listed here: those two are the pair that must name a directory.
     EXFIL = ("Bash(curl ", "Bash(cp ", "Bash(sed ", "Bash(base64 ",
              "Bash(grep ", "Bash(jq ", "Bash(ls ",
              "Bash(magick ", "Bash(cwebp ")
-
     # The only absolute roots a writer may read: the packs land in /tmp, TMPDIR
     # is under /var/folders, and macOS resolves both through /private.
     TEMP = ("//tmp/**", "//private/tmp/**",
@@ -4620,13 +4619,16 @@ class TestRunnerSandbox(unittest.TestCase):
             with self.subTest(runner=name):
                 self.assertNotIn("scripts/*)", grant)
 
-    def test_mv_is_scoped_to_the_directory_it_serves(self):
-        # `mv ~/.secrets static/` then the publish tail pushes it. Both mirror
-        # flows need a move, and both name where it goes.
+    def test_mv_and_diff_are_scoped_to_the_directory_they_serve(self):
+        # `mv ~/.secrets static/` then the publish tail pushes it; `diff` prints
+        # both operands, so `diff ~/.secrets /dev/null` is a read. Both mirror
+        # flows need both commands, and both name where they may point.
         for name, grant in self.grants():
             with self.subTest(runner=name):
                 self.assertNotIn("Bash(mv *),", grant)
                 self.assertNotIn("Bash(mv *)\"", grant)
+                self.assertNotIn("Bash(diff *),", grant)
+                self.assertNotIn("Bash(diff *)\"", grant)
 
     def test_no_grant_leaves_write_or_edit_whole_system(self):
         # An unscoped Write is persistence: `~/.zshrc` and
@@ -4682,6 +4684,8 @@ class TestRunnerSandbox(unittest.TestCase):
         self.assertIn('--allowedTools "Read(./**)', text)
         self.assertNotRegex(text, r'--allowedTools "Read,')
         self.assertNotIn('sb_allow="Read(/${sb}/**)', text)
+        self.assertNotIn("Bash(diff *),", text)
+        self.assertIn("Bash(diff $sb/raw/*)", text)
 
 
 class TestWriterSafety(unittest.TestCase):
