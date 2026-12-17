@@ -12,6 +12,16 @@
 
 ---
 
+### Content — 17DEC26 — The Doral Declaration's missing word, and what its absence cost
+
+- **Published [The War Without a Name](/posts/essays/the-unnamed-war/)** — 2,301 words in the file, plate `187-unnamed-war_*` (a blank marble tablet, one inscription cut away, graded onto the house navy), and a gallery card. The piece reads the G20 declaration the White House issued on 15DEC26: the word "Ukraine" appears zero times in it, the phrase "climate change" zero times, and "Russia" once, in the list of the nineteen delegations that issued it.
+- **The counts are measured, not borrowed.** The outlets disagree about the declaration's length — 3,000, 3,200 and 3,900 words depending on how much of the page each trimmed — so the piece cites none of those numbers and states only the count that is zero.
+- **The mechanism is reported and then confirmed from both ends:** Politico's account that Putin "had to agree to put his name to the final statement," and Lavrov's own praise for the American "fairly firm rejection of any attempts to include politicized points in the final declaration."
+- **The host's stated reason does not survive the document it introduced.** Trump said Ukraine was not a G20 member; the declaration thanks seventeen non-members, commits the next four presidencies to Poland's guest participation, and lists Poland among the endorsers.
+- **Every quoted span was substring-tested against its fetched page.** Two needed work: Lula's sentence matched only after the DW page's zero-width characters were stripped, and the Bali 2022 quotation had to keep its capital "M" inside the quotation marks to be verbatim. `check-quote-names --online` found 0 quoted name details to check; `check-links --online --titles` gave 10 ok, 0 dead, 1 blocked (Consilium answers 403 to a script) and 1 unverified (the Telegraph answers 402).
+- **The page first failed to build at all, silently.** Its `date` was two minutes in the future, `buildFuture: false` drops such a page, and `hugo list all` still reported it with its URL — so the first build returned 0 with the page absent. Redated to 03:40 CST.
+- Gates: em-dashes 1, prepositions 0, content-frontmatter OK, hero-paths 640 paths, render-integrity 890 pages, anchors-corpus 402 posts, gallery-pages OK, two clean builds.
+
 ### Tooling — 16DEC26 — The column's quotations get a gate, and Duckworth loses a verb she did not have
 
 - **The 18DEC26 draft said Duckworth "offered an amendment."** CNBC says she "led an effort to force a vote on the amendment", one "Democrats have called for", and never says who filed it. Now: "led the effort to force a vote on an amendment that would bar funding for offensive military operations against Iran." Every shape gate passed the old sentence, which is why reading the page was the only thing that could find it.
