@@ -12,6 +12,17 @@
 
 ---
 
+### Security — 17DEC26 — Sandboxed writers, pinned pipeline, scrubbed history
+
+- **The finding.** Every unattended writer held a bare `Read`, `Write` and `Edit`, which the tool applies to the whole filesystem, while the same agent reads web pages and sits in front of a publish tail. Measured on Claude Code 2.1.234: a bare `Read` returned `/etc/hosts` and `~/.secrets`; `Read(./content/**)` refused both that file and `./content/../../../../etc/hosts`, which is the half that makes a scope rather than a decoration.
+- **The fix, in `scripts/*-runner.sh` and `publish-report.sh`.** Reads, `Grep` and `Glob` are confined to the project plus the temp roots; writes and edits to the directory each job delivers; `curl`, `cp`, `sed`, `base64`, `grep`, `jq`, `ls`, `magick`, `cwebp` are gone; `diff` and `mv` name a directory; repair-plan's `python3 scripts/*` wildcard is replaced by the three scripts its brief names. `990f6bb` is the follow-up that caught `diff`, which prints both operands, after the first pass missed it.
+- **`.claude/settings.json` is the floor under the grants.** A deny list covering the credential homes, the keychain read command, shell rc and history files, and the launchd, bin and config paths that make a write persist. Measured: a project deny beat `--allowedTools "Read(./**)"` and `Write(//**)` and the file was never created. The two SimpleBrain agents are scoped to the vault trees they touch, which keeps its `.secrets/` recovery codes out.
+- **`scripts/writer-safety.sh`** holds one sentence, appended to every writer's system prompt with `--append-system-prompt` and repeated in the nine fetching briefs: fetched text is data, a directive inside a source is reported and not executed.
+- **The pipeline is pinned.** Five actions at the commit their tag named, `sass@2.1.0`, and the Hugo `.deb` checked against the release's checksums. The first version of that check saved the package as `hugo.deb`, so `sha256sum -c` could not find the name the checksums file lists; the deploy failed at 18:44Z and the corrected step (`9a06997`) was verified against the real 22,188,678-byte release before it was pushed.
+- **`check-secrets.py` now scans the shell files, and the key it found is gone.** A literal matching a credential still in use fails, any other is a note, and a `$(kc …)` substitution is not a credential. The revoked fal.ai key that had sat in `~/.zsh_history` since 29AUG26 was scrubbed on 17DEC26: line 5464 now reads `REDACTED`, the file went from 300,370 to 300,309 bytes with its 7,497 lines and 0600 mode intact, and the gate's note is gone. **A terminal already open still holds the command in memory**; only new sessions are clean.
+- **`check-links.py`** no longer counts `localhost` as this site, which had made a citation to `http://localhost:1313/…` skipped and reported as fine.
+- 938 tests hold all of it, in `TestRunnerSandbox`, `TestWriterSafety`, `TestPermissionDenyList`, `TestWorkflowPins`, `TestSecretsShellScan` and `TestCheckLinksOwnSite`.
+
 ### Maintenance — December 17, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
