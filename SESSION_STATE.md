@@ -12,6 +12,16 @@
 
 ---
 
+### Content — 18DEC26 — Published the open letter to Americans
+
+- **Published by hand at Philip's instruction**: `content/posts/essays/open-letter-to-my-fellow-americans.md`, "What Ukraine Costs, and What It Buys", 2,428 words as the page counts them, plate `191-what-it-buys`.
+- **It leads with the price rather than burying it.** $196.4bn appropriated and $121.2bn disbursed (`Special Inspector General`), which is **19.5 percent of the FY2026 defense topline of $1,009.1bn** (`Department of War` FY2027 overview book) — the arithmetic is stated, not asserted. $127bn of the total went directly to Ukraine (`Council on Foreign Relations`, citing Kiel); roughly 90 percent of military aid is spent in the United States (Cancian, via CFR), reaching more than seventy cities.
+- **The ask is money already voted, and that is the letter's spine:** $10.2bn still available for obligation, $5.0bn of drawdown authority unused, and 48 interceptors that European allies have paid for waiting behind a Pentagon signature (`Defense News`). Set against the Russian diesel import deal and the waiver of sanctions on it (`Chicago Council`), which is the paragraph the letter exists for: we refuse to sign for the missiles while buying fuel from the country they intercept.
+- **The polling is the part no one expects:** 60 percent would deploy troops if Russia invaded Poland and 54 percent for the Baltics (`Chicago Council`, October brief) against 63 percent who oppose troops for Ukraine (`Chicago Council`, February). That is the deferral argument in one pair of numbers, and the letter states the trade: a check now or a division later.
+- **Two links answer 403 to an automated client** (`comptroller.war.gov` PDF, `ukraineoversight.gov`); both pages were read in full through search, and the gate reports them as BLOCKED, never dead. Nine of eleven fetched 200 with no title mismatch.
+- **The plate took three attempts and the pair is deliberately mixed.** The 16:9 (first generation) has the tilted beam with the brass pan high and the empty pan low and lit, which is the argument. The 4:5 from that generation had pans floating without chains and the retry produced brass in both pans, so the mobile plate is the clean level-beam version and the caption carries the idea for both: "Brass on one side. The empty pan is the part nobody prices."
+- **Gates:** em-dashes 0/3, prepositions 0 after three fixes (the caption, "a war our children will be drafted into", "already paid for"), frontmatter OK, hero paths 2/2, links 9 ok / 0 dead / 2 blocked / 0 unverified, both builds clean, and the page opened in a browser with the hero rendering at 1536px.
+
 ### Correction — 18DEC26 — Both letters put the writer in the wrong state
 
 - **Philip corrected a byline that both new letters got wrong** ("I'm not in Kansas. I live in Kansas City, Missouri."). The Putin letter opened "writing from Kansas"; the Ukraine letter opened "I am writing from Kansas" and later said "a man in Kansas reads the monthly figure". All three now read **Kansas City, Missouri** and **a man in Kansas City**. `content/about.md` has said "I live in Kansas City, Missouri" all along, which is what makes this the ordinary kind of error: the fact was already in the repo and the new prose did not check it.
