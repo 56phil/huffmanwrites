@@ -12686,9 +12686,17 @@ class TestDigestAssembly(unittest.TestCase):
 
     def letter(self, *, stamp="2026-12-19T05:53:00-06:00", draft="false",
                hero="img/articles/169-correction_16x9.webp",
-               reflection=True, signoff=True) -> str:
-        body = ('"Nothing is so much to be shunned as a lie." — Marcus Aurelius, '
-                '[*Meditations* 8.16](https://example.org/x) (trans. George Long, 1862)\n\n')
+               reflection=True, signoff=True, epigraph="inline") -> str:
+        quote = '"Nothing is so much to be shunned as a lie."'
+        attribution = ("Marcus Aurelius, [*Meditations* 8.16](https://example.org/x) "
+                       "(trans. George Long, 1862)")
+        if epigraph == "house":
+            body = f'> {quote}\n> — {attribution}\n\n'
+        elif epigraph == "house-unlinked":
+            body = (f'> {quote}\n> — Marcus Aurelius, *Meditations* 8.16 '
+                    "(trans. George Long, 1862)\n\n")
+        else:
+            body = f'{quote} — {attribution}\n\n'
         if reflection:
             body += "**The reflection**\n\n"
         body += "word " * 900 + "\n\n**The weekly reports**\n\nA sentence.\n\n"
@@ -12760,6 +12768,20 @@ class TestDigestAssembly(unittest.TestCase):
     def test_a_shape_that_holds_validates(self):
         r = self.validate(self.letter())
         self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_the_house_two_line_epigraph_validates(self):
+        # The corpus epigraph is two lines: the quotation, then the attribution
+        # carrying the link. The check read only the first line and a fallback
+        # over `body.split("\n\n")[0]` that is empty (the body opens with a
+        # blank line), so every correctly sourced letter was accused of having
+        # no link. Measured 18DEC26: the real draft failed with exit 4.
+        r = self.validate(self.letter(epigraph="house"))
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+    def test_a_two_line_epigraph_without_a_link_still_fails(self):
+        r = self.validate(self.letter(epigraph="house-unlinked"))
+        self.assertEqual(r.returncode, 4)
+        self.assertIn("epigraph carries no link", r.stderr)
 
     def test_a_date_that_is_not_the_letters_saturday_fails(self):
         r = self.validate(self.letter(stamp="2026-12-20T05:53:00-06:00"))

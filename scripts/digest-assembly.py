@@ -205,8 +205,21 @@ def validate(path: Path, saturday: dt.date) -> "list[str]":
     lines = [ln.strip() for ln in body.splitlines() if ln.strip()]
     if not lines or not (lines[0].startswith('"') or lines[0].startswith("> ")):
         problems.append("the letter does not open with its epigraph")
-    elif "](" not in lines[0] and "](" not in body.split("\n\n")[0]:
-        problems.append("the epigraph carries no link")
+    else:
+        # The house epigraph is two lines: the quotation, then the attribution
+        # carrying the source link. Read the whole opening block, not its first
+        # line — `body.split("\n\n")[0]` was always empty because the body opens
+        # with a blank line, so the fallback never ran and every correctly
+        # sourced epigraph was accused of having no link.
+        raw = body.splitlines()
+        start = next(i for i, ln in enumerate(raw) if ln.strip())
+        block = []
+        for line in raw[start:]:
+            if not line.strip():
+                break
+            block.append(line)
+        if not any("](" in line for line in block):
+            problems.append("the epigraph carries no link")
 
     for token in PLACEHOLDERS:
         if token in text:

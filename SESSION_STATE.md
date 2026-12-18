@@ -12,6 +12,13 @@
 
 ---
 
+### Ops — 18DEC26 — Assembled the 19DEC letter by hand, and fixed the gate that refused it
+
+- **Ran `scripts/digest-assembly-runner.sh` at 07:18 CT**, three hours ahead of its 15:30 slot, at Philip's instruction ("I have a party this afternoon. Do the assembly now."). It wrote `pending/2026-12-19.md` — "Stoic Saturday: The Morning Question", nine week items sourced from posts this site published, the six-series roundup, **The Practice**, the sources list, and plate `188-morning-question` generated from the Thursday reflection (`pending/2026-12-19-reflection.md`, 15DEC26). Nothing was published, committed or sent.
+- **The run exited 1 on a false accusation, and the defect was in the validator.** `digest-assembly.py --validate` reported "the epigraph carries no link" against an epigraph that carries one. The check read only `lines[0]` — the quotation — and its fallback, `body.split("\n\n")[0]`, is **always empty**, because `body_of()` returns text beginning with a blank line; so the fallback never ran and the house two-line epigraph (quotation, then attribution with the link) could never pass. Measured on the real draft. Fixed in `digest-assembly.py` to read the whole opening block; `test_the_house_two_line_epigraph_validates` and `test_a_two_line_epigraph_without_a_link_still_fails` pin both directions in `TestDigestAssembly`.
+- **Every gate green on the finished draft**, re-run by hand after the fix: shape 0, em-dashes 2 counted against a limit of 3 (the two frontmatter dashes are reported and not counted), prepositions 0, `check-quotes --online` 1 attribution verified against the Gutenberg Long text, `check-links --online --titles` 1 ok, hero paths 644 paths OK. All 20 cited slugs resolve under `content/posts/`, and four sampled live URLs answered 200.
+- **Not published and not scheduled.** `digest-campaign.py --check --date 2026-12-19` exits 2 — no letter at that date in `content/posts/digests/`, which is the normal answer before publication. Publishing is the review step that stays with Philip; once the page is on `main`, `digest-release` at 05:53 Saturday serves it and schedules the 06:00 CT campaign.
+
 ### Maintenance — December 18, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
