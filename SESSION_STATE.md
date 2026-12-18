@@ -12,6 +12,11 @@
 
 ---
 
+### Correction — 18DEC26 — Both letters put the writer in the wrong state
+
+- **Philip corrected a byline that both new letters got wrong** ("I'm not in Kansas. I live in Kansas City, Missouri."). The Putin letter opened "writing from Kansas"; the Ukraine letter opened "I am writing from Kansas" and later said "a man in Kansas reads the monthly figure". All three now read **Kansas City, Missouri** and **a man in Kansas City**. `content/about.md` has said "I live in Kansas City, Missouri" all along, which is what makes this the ordinary kind of error: the fact was already in the repo and the new prose did not check it.
+- **Fixed on the live pages and in the vault**: both Markdown files, both `wiki/articles/` copies and both `archive/` copies; the SimpleBrain commit is `c961583`. Gates re-run on both files (em-dashes 3/3 and 0/3, prepositions 0, frontmatter OK) and the production build is clean.
+
 ### Content — 18DEC26 — Published the letter to the people of Ukraine
 
 - **Published by hand at Philip's instruction**: `content/posts/essays/open-letter-to-the-people-of-ukraine.md` — "An Open Letter to the People of Ukraine: Two More Years", 2,455 words as the page counts them, plate `190-two-more-years` (one lit window in a dark marble block; 16:9 and 4:5 from seed 181226, graded to the house navy).

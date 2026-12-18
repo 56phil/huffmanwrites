@@ -21,7 +21,7 @@ featuredOnHome: true
 
 **President Putin,**
 
-I am an American in the last part of his life, writing from Kansas, where this war arrives between the weather and the football scores. I want to be honest about what that distance means. It means I cannot do anything to you. It also means I have no reason to flatter you, no constituency to court, and no stake in the outcome beyond the one every person has in whether a country of forty million is allowed to exist. So I have spent this week doing the only thing available to me, which is to read what you said and then read what the people who count the dead found.
+I am an American in the last part of his life, writing from Kansas City, Missouri, where this war arrives between the weather and the football scores. I want to be honest about what that distance means. It means I cannot do anything to you. It also means I have no reason to flatter you, no constituency to court, and no stake in the outcome beyond the one every person has in whether a country of forty million is allowed to exist. So I have spent this week doing the only thing available to me, which is to read what you said and then read what the people who count the dead found.
 
 On 14 December you told the G20 summit in Miami that Russia is "ready to work with Ukraine, with the United States and with Europe" on a settlement.([Reuters, 2026](#sources)) That is the first sentence out of your mouth in nearly five years that a reasonable person could act on, and I want to take it seriously. The way to take it seriously is to set it beside the other sentences from the same week.
 

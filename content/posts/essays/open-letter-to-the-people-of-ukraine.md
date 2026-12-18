@@ -21,7 +21,7 @@ featuredOnHome: true
 
 **To the people of Ukraine,**
 
-I am writing from Kansas, at a desk, in a warm house, and I want to be clear at the start about what that is worth. It is worth nothing as advice. You have been doing this for five years without anything from me, and the people who tell you how to endure a winter are almost never the people who have to spend one without heat.
+I am writing from Kansas City, Missouri, at a desk, in a warm house, and I want to be clear at the start about what that is worth. It is worth nothing as advice. You have been doing this for five years without anything from me, and the people who tell you how to endure a winter are almost never the people who have to spend one without heat.
 
 So I will not tell you that you are heroes. You have heard it, from better writers than me, and it has become the thing people say when they mean *we are not going to do anything*. I will not tell you that your suffering is noble, because suffering is not noble; it is only sometimes unavoidable. And I will not tell you that it will be over soon, because I do not know that, and neither does anyone who says it.
 
@@ -45,7 +45,7 @@ The United Nations has verified 337 civilians killed and 1,372 injured in Novemb
 
 In October the campaign against the grid intensified again, damaging generating and heating capacity across the country and forcing scheduled blackouts from one end of Ukraine to the other.([OHCHR, 2026b](#sources)) Danielle Bell, who runs the monitoring mission, said the thing that needed saying: "The world should not become numb to the deadly toll the war exacts on Ukraine's civilians."([OHCHR, 2026c](#sources))
 
-I am not numb. I am also not cold, and that asymmetry is the reason this letter is awkward to write. The most I can offer is that the counting gets done, that the names are recorded, and that somewhere a man in Kansas reads the monthly figure and does not skip past it.
+I am not numb. I am also not cold, and that asymmetry is the reason this letter is awkward to write. The most I can offer is that the counting gets done, that the names are recorded, and that somewhere a man in Kansas City reads the monthly figure and does not skip past it.
 
 ## The interceptors that are not arriving
 
