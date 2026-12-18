@@ -12,6 +12,12 @@
 
 ---
 
+### Content — 18DEC26 — Published *The Deferral*, the December 18 Running Bill
+
+- **Published by hand at Philip's instruction** ("Publish it"), ahead of the 07:30 `running-bill-watch`. `content/posts/essays/running-bill-2026-12-18.md` — "The Running Bill: The Deferral, December 18, 2026", 1453 words whole-file, the fixed plate `178-running-bill`. The charge is the four-bill continuing resolution H.R. 1520, signed 12DEC26, funding ten of twelve appropriations at fiscal 2026 levels through 19MAR27 and forbidding new starts.
+- **The date moved, and that is the one substantive edit to the draft.** It was written `2026-12-18T07:00:00-06:00`, which at a 05:20 CT publish is *ahead of the clock*: `buildFuture` is false, so the page built to 404 with every gate reporting OK. Measured on the first two builds — `hugo list future` named it and `public/posts/essays/running-bill-2026-12-18/` was absent while the frontmatter gate had already flagged the same date. It is now `2026-12-18T05:18:00-06:00`, matching the 11DEC26 precedent (`14:15`, the hour of publication) rather than a nominal 07:00 slot. **The frontmatter gate was right and the schedule was the defect: it would have served the piece a day late, on the next push after 07:00.**
+- **Every gate green on the published file:** frontmatter (`--hero-plate 178-running-bill`, which also checks the title's date against `date:`), series `featuredOnHome`, em-dashes 0, prepositions 0, `check-column-quotes` 6 quotations / 4 read back / 2 unverifiable (congress.gov serves a JS wall) / 0 findings, hero paths, `check-links --online --titles` 10 ok / 0 dead / 1 blocked (same congress.gov wall) / 0 title mismatches, and both builds. Rendered `<title>` verified in `public/` and the piece appears in the home feed.
+
 ### Site — 17DEC26 — Zero build warnings, and the nondeterminism they exposed
 
 - **The six deprecation warnings are gone**, replaced with the accessors Hugo 0.169 renamed them to: `.Description`, `.Date`, `.Keywords`, and `.Locale` in the theme's RSS template, plus `.RawSummary` in the book shortcode. Build now reports **0 warnings**, down from 6.
