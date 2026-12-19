@@ -12,6 +12,16 @@
 
 ---
 
+### Content — 19DEC26 — Published "The Pocket"
+
+- **Published by hand at Philip's instruction** ("Write the piece. Strive for accuracy while reflecting my disgust with his actions"): `content/posts/essays/the-pocket.md`, "The Pocket", 2,076 words whole-file, plate `194-the-pocket` (a Parian ledger with a carved hand on the cover, gold page edges, one corner of the pages lifting; 16:9 and 4:5, graded to the house navy, shadow mean (4.0, 4.2, 5.2) to (17.6, 27.6, 52.1) and (4.6, 4.6, 5.2) to (17.5, 27.4, 51.6) against (19, 30, 57)). Gallery card at the tail, 196 items, page stubs OK.
+- **Built from the source pack first** (`~/SimpleBrain/wiki/references/impoundment-source-pack.md`, vault `9916e45`), and the pack changed the piece: the apportionment ruling is 21JUL25, not 2026, and the database has been live since 15AUG25; the "39 GAO investigations" is Dodaro's April 2025 testimony; the "$15bn from NIH" is Murray's estimate, where GAO's decision says "almost $8 billion less." None of those three reached the page.
+- **The spine is the pocket rescission, not the website.** The opening is GAO's own sentence — "The President may not force the expiration of budget authority Congress has already enacted and did not rescind" — and the mechanism is explained in three paragraphs: a 45-day window in §1012(b), a message sent so late in the fiscal year that the money expires first, an order to release nothing. Both uses are named, $5bn in August 2025 and $810m in September 2026, with GAO's "regardless of size" as the reason the second mattered.
+- **The disgust is stated once, in its own section, and then the record does the work:** the March 2025 removal of the ledger and Vought's "predecisional and deliberative" letter; Sullivan's "extravagant and unsupported theory of presidential power"; Henderson's "congressional power is at its zenith"; 131 of 2,245 apportionments with undisclosed spend plans; Paoletta's "voluminous, burdensome, and inappropriately invasive"; Vought on GAO, "something that shouldn't exist"; and CRS's account of the Line Item Veto parallel, with the note that no court has resolved it on the merits.
+- **Gates:** em-dashes 0/3, prepositions 0 after one fix ("public argument is what a republic is for" became "public argument is the point of a republic"), frontmatter OK, hero paths 662/662, gallery 196 items, taxonomy 136 terms, quotations 117 attributions, render integrity 922 pages clean; `check-links --online --titles` 11 ok / 0 dead / 0 redirecting / 11 blocked (gao.gov, congress.gov and whitehouse.gov PDFs answer 403 to an automated client; every one was read through the fetch path when the pack was built) / 0 title mismatches.
+
+---
+
 ### Maintenance — December 19, 2026 — Published the docket-weekly-report report (automated)
 
 Auto-published by `com.huffmanwrites.docket-weekly-report` after every gate passed.
@@ -21,8 +31,6 @@ Auto-published by `com.huffmanwrites.docket-weekly-report` after every gate pass
 - **Verified by the runner before the push, not claimed by the writer.** Two builds OK (`--gc --minify` for what deploys, and `--gc --minify --buildDrafts --destination <tmp>` for the file just written — the production build excludes `draft: true` and so cannot see it); every gate OK, including the online link sweep (`check-links.py --online --titles`, which fetches each cited URL and compares the page title against the citation's own link text) and the frontmatter gate that requires `draft: false` and `featuredOnHome: true`. A failure in any of those aborts the push rather than publishing anyway.
 - **Delivery is verified, not assumed.** After the push is confirmed the runner fetches the piece at its own URL and requires the page's own `<title>` to carry the article's `title` (`scripts/verify-published.py`, the rule `sitrep-watchdog.py` applies from the outside), retrying for a bounded window because a 404 is expected until the deploy lands. A settled absence then asks GitHub for a fresh build of the same commit (`scripts/republish-pages.sh`), because a waiting window cannot rescue a run that has stopped — on 08NOV26 one sat in its first step for nine and a half minutes — and looks again. A second settled absence, or a build that already failed, raises the shared alert and fails the run: the article is on `main` and no reader has it. The outcome is in `/Users/prh/Library/Logs/docket-weekly-report.out.log`.
 - **SimpleBrain mirror** runs immediately after this push: raw copy, `wiki/articles/` entry, Recent Highlights line, archive move, committed and pushed. The runner verifies all five and alerts if any did not happen; the outcome is in `/Users/prh/Library/Logs/docket-weekly-report.out.log`.
-
----
 
 ### Ops — 19DEC26 — Today's SITREP published after a stale-build abort
 
