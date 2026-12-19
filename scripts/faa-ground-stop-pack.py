@@ -954,7 +954,12 @@ def prune_dead(text: str) -> "tuple[str, list[str], list[str]]":
     return replace_section(text, CITATIONS_HEADING, render_citations(rows)), dropped, kept
 
 
-ARCHIVE_URL = re.compile(r"https?://web\.archive\.org/web/\d+/[^\s)\]\"'<>`]+")
+# The capture modifiers are part of the replay URL a reader opens: `if_` serves
+# the raw recorded page where the ordinary replay of the same capture answers
+# 404 (measured 19DEC26 on Advisory 018 of 14NOV26, whose only capture has a
+# working `/web/<stamp>if_/` address and no working `/web/<stamp>/` one).
+ARCHIVE_URL = re.compile(
+    r"https?://web\.archive\.org/web/\d+(?:if_|id_)?/[^\s)\]\"'<>`]+")
 ADVISORY_URL = re.compile(r"https?://www\.fly\.faa\.gov/adv/adv_otherdis\?[^\s)\]\"'<>`]+")
 
 

@@ -151,6 +151,12 @@ _BLOCK_TAG = re.compile(
 )
 _ANY_TAG = re.compile(r"<[^>]+>")
 
+# schema.org's own statement that the article is not free to read. The Times
+# carries it in JSON-LD on every metered piece (measured 18DEC26); a page that
+# sets it is not serving the body to this fetch, so an absent quotation there
+# is a fact about the paywall and not about the citation.
+PAYWALL_JSON = re.compile(r'"isAccessibleForFree"\s*:\s*false', re.I)
+
 
 def html_to_text(body: str) -> str:
     """Reduce HTML to comparable text: entities decoded, inline markup removed.
@@ -670,6 +676,28 @@ def check_online(url: str, needle: str, quiet: bool) -> "list[str]":
         # citation was failed by exactly that fall-through even though the words
         # are present once the tags come off.
         return []
+
+    # Two shapes serve a 200 whose text a reader sees but this fetch cannot:
+    # a page whose body is injected by JavaScript (Norton's book page, 18DEC26:
+    # 54 KB of shell and about 200 characters of visible text), and an article
+    # held behind a metered paywall (The Times, same run: `"isAccessibleForFree":
+    # false` in its JSON-LD, with the article body withheld). Searching either
+    # response for the wording reports "does not contain" — a false accusation
+    # of fabrication against a citation a reader can open in a browser. Both
+    # tests run only when the wording is absent, so a page that does carry it
+    # is checked as before.
+    if n not in fold(flat):
+        if len(flat) < 500 and len(body) > 10_000:
+            if not quiet:
+                print(f"quotes:   unverified — {url} (client-rendered page: "
+                      f"{len(flat)} characters of text served, so the wording "
+                      "cannot be read)")
+            return []
+        if PAYWALL_JSON.search(body):
+            if not quiet:
+                print(f"quotes:   unverified — {url} (paywalled: the article "
+                      "body is not served to this fetch)")
+            return []
 
     # Compare on folded text: apostrophes straightened, case dropped, entity
     # references decoded, inline tags removed. See fold() and html_to_text() for

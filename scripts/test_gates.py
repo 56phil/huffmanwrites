@@ -338,6 +338,49 @@ class TestQuoteRules(unittest.TestCase):
         finally:
             cq.fetch_text = orig
 
+    def test_a_client_rendered_page_is_unverified_not_accused(self):
+        # Measured 18DEC26: Norton's book page serves 54 KB of shell and about
+        # 200 characters of visible text, the blurb appearing only after
+        # JavaScript runs. Searching that response accused a correct citation.
+        orig = cq.fetch_text
+        try:
+            shell = ("<html><head>" + "<script>void 0;</script>" * 600 +
+                     "</head><body><div id='app'>Blockers</div></body></html>")
+            cq.fetch_text = lambda url: ("200", shell)
+            self.assertEqual(
+                cq.check_online("https://example.org/book",
+                                "Engrossing and enraging, a warning about our "
+                                "politicization of everything", True),
+                [])
+        finally:
+            cq.fetch_text = orig
+
+    def test_a_paywalled_page_is_unverified_not_accused(self):
+        # Measured 18DEC26: The Times sets `"isAccessibleForFree": false` in its
+        # JSON-LD and withholds the body. An absent quotation there is a fact
+        # about the paywall. The second half is the guard: a fully served page
+        # that really lacks the words is still a failure.
+        orig = cq.fetch_text
+        try:
+            paywalled = ('<html><head><script type="application/ld+json">'
+                         '{"isAccessibleForFree":false}</script></head><body>'
+                         + "<p>Subscribe to continue reading.</p>" * 20 +
+                         "</body></html>")
+            cq.fetch_text = lambda url: ("200", paywalled)
+            self.assertEqual(
+                cq.check_online("https://example.org/article",
+                                "It was like feeding the monster", True),
+                [])
+            cq.fetch_text = lambda url: ("200", "<html><body>"
+                                         + "<p>unrelated content</p>" * 20 +
+                                         "</body></html>")
+            fails = cq.check_online("https://example.org/article",
+                                    "It was like feeding the monster", True)
+            self.assertEqual(len(fails), 1, fails)
+            self.assertIn("does not contain", fails[0])
+        finally:
+            cq.fetch_text = orig
+
     def test_footnote_marker_points_at_the_definition(self):
         # A citation may route through the piece's own footnote apparatus, which
         # CLAUDE.md names as legitimate ("the footnote block in pieces that use
@@ -11403,6 +11446,27 @@ class TestGroundStopPack(unittest.TestCase):
                 code = self.mod.article_audit(pack, piece, "piece.md")
         self.assertEqual(code, 0)
         self.assertIn("UNLISTED", out.getvalue())
+
+    def test_a_replay_modifier_is_read_as_an_archived_citation(self):
+        # 19DEC26: Advisory 018's only capture answers 404 at its ordinary
+        # replay address and 200 at the same address carrying `if_` after the
+        # timestamp. The essay cites the working form; the audit must read it as
+        # an archived copy, or a citation a reader can open would be reported as
+        # an advisory with no archive and abort the release.
+        from unittest import mock
+        pack = self._piece_pack({})
+        modified = ("https://web.archive.org/web/20261116215302if_/"
+                    "https://www.fly.faa.gov/adv/adv_otherdis"
+                    "?adv_date=11142026&advn=18")
+        piece = f"See `{modified}`."
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            with mock.patch.object(self.mod, "fetch",
+                                   return_value="<html>ATCSCC ADVZY 018 " + "x" * 400
+                                   + "</html>"):
+                code = self.mod.article_audit(pack, piece, "piece.md")
+        self.assertEqual(code, 0, out.getvalue())
+        self.assertNotIn("no archived copy", out.getvalue())
 
     def test_an_advisory_with_no_archived_copy_fails(self):
         # Advisory 120 carries REASON: COMMUNICATIONS FAILURE, the load-bearing
