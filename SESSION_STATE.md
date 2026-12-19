@@ -12,6 +12,18 @@
 
 ---
 
+### Maintenance — December 19, 2026 — Published the docket-weekly-report report (automated)
+
+Auto-published by `com.huffmanwrites.docket-weekly-report` after every gate passed.
+- **Published** `content/posts/essays/docket-report-2026-12-19.md` — "Docket Report: December 19, 2026", 4281 words whole-file. `draft: false`, `featuredOnHome: true`, the series hero plate.
+- **The filings came from `scripts/check-docket.py`**, the same registry the docket watcher reads, because the three watched dockets are declared there and nowhere else. The writer is required to read the script rather than reconstruct the filing list from coverage.
+- **The registry's `known` map is committed with the article.** The skill tells the writer to record each meaningful filing's one-line note there, and that map is the registry's memory — if it were left in the tree it would be lost every week. `publish_article` stages it by name (via `PUBLISH_EXTRA_PATHS`), never by wildcard.
+- **Verified by the runner before the push, not claimed by the writer.** Two builds OK (`--gc --minify` for what deploys, and `--gc --minify --buildDrafts --destination <tmp>` for the file just written — the production build excludes `draft: true` and so cannot see it); every gate OK, including the online link sweep (`check-links.py --online --titles`, which fetches each cited URL and compares the page title against the citation's own link text) and the frontmatter gate that requires `draft: false` and `featuredOnHome: true`. A failure in any of those aborts the push rather than publishing anyway.
+- **Delivery is verified, not assumed.** After the push is confirmed the runner fetches the piece at its own URL and requires the page's own `<title>` to carry the article's `title` (`scripts/verify-published.py`, the rule `sitrep-watchdog.py` applies from the outside), retrying for a bounded window because a 404 is expected until the deploy lands. A settled absence then asks GitHub for a fresh build of the same commit (`scripts/republish-pages.sh`), because a waiting window cannot rescue a run that has stopped — on 08NOV26 one sat in its first step for nine and a half minutes — and looks again. A second settled absence, or a build that already failed, raises the shared alert and fails the run: the article is on `main` and no reader has it. The outcome is in `/Users/prh/Library/Logs/docket-weekly-report.out.log`.
+- **SimpleBrain mirror** runs immediately after this push: raw copy, `wiki/articles/` entry, Recent Highlights line, archive move, committed and pushed. The runner verifies all five and alerts if any did not happen; the outcome is in `/Users/prh/Library/Logs/docket-weekly-report.out.log`.
+
+---
+
 ### Ops — 19DEC26 — Today's SITREP published after a stale-build abort
 
 - **The 06:00 run wrote the edition and then refused to publish it** (`~/Library/Logs/daily-sitrep.out.log:3724-3740`): the writer finished exit 0 at 06:02:31, both builds were clean, and every gate passed except `check-render-integrity`, which reported eleven broken local references — nine to `/livereload.js?mindelay=10&v=2&port=1319` and four Blue Sky routes (`/api/docs/`, `/challenge/gallery/`, `/challenge/week1/`…). That was stale output sitting in `public/` from some earlier `hugo server` run: `hugo --gc --minify` does not delete pages it did not write, so the injected live-reload tag survived and the checker read it as a link. Nothing in `sitrep-2026-12-19.md` was implicated.
