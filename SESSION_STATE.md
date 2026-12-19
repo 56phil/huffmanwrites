@@ -12,6 +12,14 @@
 
 ---
 
+### Ops — 19DEC26 — Backfilled the gallery for plates 189–191
+
+- **The gap was three essays published 18DEC26 that never got a card**: the Putin letter (`189-open-letter-to-putin`, carded as "Get Out of Ukraine"), the Ukraine letter (`190-two-more-years`, "Two More Years") and the cost letter (`191-what-it-buys`, "What It Buys"). Plates 187–188 were the last cards before the article's own 192, so the gallery skipped three.
+- **The cards sit between 188 and 192, in plate order**, with each piece's own hero caption; the tail of `data/gallery.yml` now runs 187, 188, 189, 190, 191, 192. Added in commit `1565379`, pushed, deployed.
+- **The three cards pushed the count to 194, one past the 16th page**, and Hugo builds `/gallery/page/N/` only where a stub exists, so `scripts/check-gallery-pages.py` named the missing page and `--fix` created `content/gallery/page/17.md`. Without it every page would have linked a 404.
+- **Verified live after the deploy settled**: `/gallery/` lists 192, 191, 190, 189, 188, 187 in that order and `/gallery/page/17/` answers 200. The first poll caught the deploy mid-flight, which is why it took a second pass.
+- **CI green on both pushes**, and the step list shows the full set rather than the build alone: gallery pagination, taxonomy titles, quotations, citation integrity, em-dashes, prepositions, hero paths, report frontmatter, content frontmatter, anchors, attribution, credential drift, launchd schedules, gate tests, build, render integrity, deploy (run `50478961918`).
+
 ### Content — 19DEC26 — Published "The Second Defeat"
 
 - **Published by hand at Philip's instruction**: `content/posts/essays/the-second-defeat.md`, "The Second Defeat", 1,539 words whole-file, plate `192-the-second-defeat` (a Parian hourglass wreathed in carved laurel, gold sand running from the upper chamber into the lower; 16:9 and 4:5 from seed 1920, graded to the house navy, shadow mean (1.0, 3.4, 5.6) to (17.8, 28.2, 53.5) and (3.2, 3.3, 6.1) to (17.8, 27.9, 53.1) against (19, 30, 57)).
