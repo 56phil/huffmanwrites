@@ -12,6 +12,14 @@
 
 ---
 
+### Content — 19DEC26 — Published "The Second Defeat"
+
+- **Published by hand at Philip's instruction**: `content/posts/essays/the-second-defeat.md`, "The Second Defeat", 1,539 words whole-file, plate `192-the-second-defeat` (a Parian hourglass wreathed in carved laurel, gold sand running from the upper chamber into the lower; 16:9 and 4:5 from seed 1920, graded to the house navy, shadow mean (1.0, 3.4, 5.6) to (17.8, 28.2, 53.5) and (3.2, 3.3, 6.1) to (17.8, 27.9, 53.1) against (19, 30, 57)).
+- **The argument is that the veto is the template.** H.R. 185 passed 415–5 and 98–1, the widest House margin since at least 1913, and the president returned it anyway; it was overridden the next day. The piece reads that choice as the shape of January: a president who relitigates votes he has lost will meet the new Congress the same way, and each fight costs more than the concession it refuses.
+- **The character claim rests on the public record, not a diagnosis.** The veto message's own closing list of names (Hoffman, the Clintons, Summers) is the evidence: the association was the point and the vote was the occasion. The G20 staged at his resort without South Africa and with Putin by video, "He'll stop" answered by the Kerch Bridge strike, and the continuing resolution that refuses to write a budget are the same behavior in three registers.
+- **The three problems carry the edition's own figures:** the CR through 19MAR27 at last year's rate with no new starts (CRS, White House); the private right of action survivors used within hours (NBC); NTEU v. Trump decided 15DEC26 with Beatty and Phang live (CourtListener); debt $40.807T on 10DEC26 against $36.218T on 20JAN25 (FiscalData).
+- **Gates:** em-dashes 0/3, prepositions 0, quotes 0 attributions, hero paths 2/2, frontmatter OK (425 files), `check-links --online --titles` 12 ok / 0 dead / 1 blocked (congress.gov answers 403 to a script) / 0 title mismatches after the Euronews exchange link was moved to its canonical `/video/` form; production and `--buildDrafts` builds clean.
+
 ### Content — 18DEC26 — Published the open letter to Americans
 
 - **Published by hand at Philip's instruction**: `content/posts/essays/open-letter-to-my-fellow-americans.md`, "What Ukraine Costs, and What It Buys", 2,428 words as the page counts them, plate `191-what-it-buys`.
