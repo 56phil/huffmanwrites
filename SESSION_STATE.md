@@ -12,6 +12,12 @@
 
 ---
 
+### Content — 19DEC26 — Published "The Legitimacy Bet"
+
+- **Published by hand at Philip's instruction** ("Publish it"): `content/posts/essays/john-roberts-the-legitimacy-bet.md`, "The Legitimacy Bet", plate `196-the-legitimacy-bet` (Parian-marble scales of justice, left pan sunk and right pan raised on a taut chain, amber chiaroscuro from above, graded to the house navy; 16:9 shadow mean (5.1, 4.9, 4.7) to (17.5, 27.3, 51.3) against (19, 30, 57)).
+- **A critical reckoning of Chief Justice John Roberts**, built from sources fetched this session (NPR, LA Times, Roll Call, The New Yorker, Oyez, the Court's bio, the Senate roll call) and this site's decline essay for the Gallup figure. Every quotation was tied to wording read off the fetched page.
+- **Gates:** em-dashes 1/3, prepositions 0, frontmatter OK (`draft: false` added), hero paths OK, report frontmatter publishable.
+
 ### Content — 19DEC26 — Published "Without Credit"
 
 - **Published by hand at Philip's instruction** ("Write the piece"): `content/posts/essays/without-credit.md`, "Without Credit", 1,797 words whole-file, plate `195-without-credit` (four blank marble plaques with gold inlay borders on a dark marble wall, one lit; the 4:5 is a single uninscribed marble panel flush in stone. First 16:9 generation read as electrical switches and was regenerated; first 4:5 read as a blank framed canvas and was regenerated. Shadow mean (3.6, 4.1, 6.3) to (17.6, 27.6, 52.4) and (7.4, 9.5, 12.5) to (16.6, 25.8, 47.8) against (19, 30, 57)). Gallery card at the tail, 197 items, page stubs OK.
