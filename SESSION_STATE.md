@@ -12,6 +12,13 @@
 
 ---
 
+### Ops — 19DEC26 — Today's SITREP published after a stale-build abort
+
+- **The 06:00 run wrote the edition and then refused to publish it** (`~/Library/Logs/daily-sitrep.out.log:3724-3740`): the writer finished exit 0 at 06:02:31, both builds were clean, and every gate passed except `check-render-integrity`, which reported eleven broken local references — nine to `/livereload.js?mindelay=10&v=2&port=1319` and four Blue Sky routes (`/api/docs/`, `/challenge/gallery/`, `/challenge/week1/`…). That was stale output sitting in `public/` from some earlier `hugo server` run: `hugo --gc --minify` does not delete pages it did not write, so the injected live-reload tag survived and the checker read it as a link. Nothing in `sitrep-2026-12-19.md` was implicated.
+- **The fix is `rm -rf public` and a clean build**, which gives 918 pages and reports no broken local reference. Re-ran the edition's own gates on the written file afterwards: report frontmatter publishable, content frontmatter OK, em-dashes 0, prepositions 0, series flag OK, hero paths 658/658, offline links OK.
+- **Published by hand from that point**, because the edition existed, passed, and the only failure was about an artifact of a previous build. The alternative was a 404 edition until tomorrow and a 07:00 watchdog alert about a report that was already written and correct. The file was not edited.
+- **A latent runner defect worth fixing with the runner, not here:** the verification build shares `public/` with whatever is on disk, so a stale `hugo server` artifact fails this gate for an article that is fine. Deleting `public/` before the verification build, or building to a temp destination, removes the whole class.
+
 ### Content — 19DEC26 — Published "Thirty Seconds"
 
 - **Published by hand at Philip's instruction** ("Publish a piece on Trump's physical and mental decline… He should, but won't, step down"): `content/posts/essays/thirty-seconds.md`, "Thirty Seconds", 2,035 words whole-file, plate `193-thirty-seconds` (a weathered Parian bust of an old man above a long descending staircase, one gold thread running down the centre of the steps; 16:9 and 4:5, graded to the house navy, shadow mean (3.9, 3.8, 3.1) to (17.7, 27.8, 52.5) and (4.8, 4.1, 6.0) to (17.6, 27.5, 52.0) against (19, 30, 57)). Gallery card added at the tail, 195 items, page stubs OK.
