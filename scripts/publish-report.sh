@@ -214,12 +214,25 @@ report_gates_failed() { [ "$GATE_FAILED" -ne 0 ]; }
 # drafting job just wrote; the drafts build renders that file to a scratch
 # destination (not public/, which deploys and which site-audit crawls).
 # `report_build <article>` sets BUILD_FAILED.
+#
+# `public/` is deleted before the production build, and that is the fix for a
+# shipped failure rather than tidiness. Hugo writes into `public/` and does not
+# remove what it did not write, so anything left there by an earlier `hugo
+# server` run survives into the tree `check-render-integrity` reads. Measured
+# 19DEC26: the 06:00 SITREP passed every gate but that one, which reported eleven
+# broken local references — nine to `/livereload.js?port=1319`, a tag only a dev
+# server emits, and four Blue Sky routes the sources no longer supply — and the
+# job refused to publish an edition that was already written and correct. The
+# article was never implicated; a previous session's build output was. `public/`
+# is generated output and gitignored, so a clean rebuild costs nothing and this
+# class of false accusation cannot recur.
 report_build() {
   local article="$1"
   local dest
   dest="$(mktemp -d "${TMPDIR:-/tmp}/hugo-drafts-XXXXXX")"
   BUILD_FAILED=0
   echo "$(stamp): running verification builds" >> "$OUT_LOG"
+  rm -rf "$REPO/public"
   local flags out rc
   for flags in "--gc --minify" "--gc --minify --buildDrafts --destination $dest"; do
     set +e

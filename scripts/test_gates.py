@@ -6528,6 +6528,24 @@ class TestPublishLibrary(unittest.TestCase):
         # abort every real run before the publish.
         self.assertIn("if ! report_dry_run; then", self.lib)
 
+    def test_the_verification_build_starts_from_an_empty_public(self):
+        # Hugo writes into `public/` and does not remove what it did not write,
+        # so output from an earlier `hugo server` run — a live-reload tag with a
+        # fixed port, routes the sources no longer supply — survives into the
+        # tree `check-render-integrity` reads. Measured 19DEC26: the 06:00 SITREP
+        # passed every gate but that one, on eleven references in a page it never
+        # touched, and refused to publish a correct edition. The deletion has to
+        # sit inside report_build, before the production build it protects.
+        code = "\n".join(ln for ln in self.lib.splitlines()
+                         if not ln.lstrip().startswith("#"))
+        i = code.find("report_build()")
+        self.assertGreater(i, 0, "report_build is gone")
+        body = code[i:]
+        rm = body.find('rm -rf "$REPO/public"')
+        self.assertGreater(rm, 0, "the clean rebuild before the verification build is gone")
+        self.assertLess(rm, body.find('for flags in "--gc --minify"'),
+                        "public/ must be cleared BEFORE the production-build loop")
+
     def test_the_library_asserts_the_job_contract(self):
         # JOB is expanded inside publish_article and in every alert, under the
         # caller's `set -u`. The library names the contract so an unbound JOB is
