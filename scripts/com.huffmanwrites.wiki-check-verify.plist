@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.huffmanwrites.wiki-check-verify</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/prh/Developer/huffmanwrites/scripts/wiki-check-verify-runner.sh</string>
+  </array>
+  <!-- ONE-OFF, installed 21DEC26 and uninstalled after its single firing.
+
+       On that morning com.huffmanwrites.wiki-check was found to have logged
+       nothing since 07DEC26 13:33, so the 14DEC26 Monday slot had passed with
+       the plist valid, the installed copy identical to the repo copy, and every
+       gate green. The registration was reloaded and kickstarted by hand, which
+       proves launchd can start the job but not that the calendar trigger
+       survives. This fires six minutes after the slot and asks the second
+       question; a silent log raises the shared alert.
+
+       Month 12 / Day 21 because launchd has no Year key, so the runner carries
+       the date guard and exits 0 on every other 21 December. No RunAtLoad: a
+       login at ten in the morning must not judge a slot that has not arrived,
+       and a machine that was off at 13:36 is the case Philip has already ruled
+       out of scope (2026-10-08, "this computer is routinely left on"). -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Month</key>
+    <integer>12</integer>
+    <key>Day</key>
+    <integer>21</integer>
+    <key>Hour</key>
+    <integer>13</integer>
+    <key>Minute</key>
+    <integer>36</integer>
+  </dict>
+  <key>WorkingDirectory</key>
+  <string>/Users/prh/Developer/huffmanwrites</string>
+  <key>StandardOutPath</key>
+  <string>/Users/prh/Library/Logs/wiki-check-verify.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/prh/Library/Logs/wiki-check-verify.err.log</string>
+</dict>
+</plist>
