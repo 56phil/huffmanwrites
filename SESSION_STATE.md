@@ -12,6 +12,18 @@
 
 ---
 
+### Ops — 21DEC26 — Released the Wall in the books' shared "Also by" page and rebuilt every interior
+
+- **The defect:** the "Also by Philip Huffman" page that every one of the twelve titles sets into its hardcover, its paperback and its EPUB is one shared file, `~/Developer/LaTeX/AllMyBooks/shared/also-by.tex`, and it still called *The Excuse and the Wall* with `\alsocbyforthcoming`, which prints "Forthcoming" in place of a link. The book went on sale 06DEC26 and the site has listed it as released since; the page a reader meets at the back of every other book had not moved. Nothing on the site said "forthcoming" — this was the books' interiors, which no site gate reads.
+- **The fix:** its own entry, `\alsocbyentry{wall.jpg}{The Excuse and the Wall}{…}{https://www.amazon.com/dp/B0HV32CZ73}`, following the file's standing rule that every entry links the Kindle edition, because the page is set in the print and the reflowable alike and the ebook serves all of them. The Wall's own interior is unaffected by construction: `\ifalsocbywall\else` skips the book being held, so no title lists itself.
+- **The ASIN was settled by fetching, not by pattern.** Philip supplied `B0G3LTQ8B6` for the Wall; that page's own `<title>` is *The Stoic Citizen*, which is already the `tsc` entry's link in the same file. The Wall's Kindle page answers with "The Excuse and the Wall: A Dialogue on Discipline and Its Limits" at **`B0HV32CZ73`**, the ASIN the site's book page and the summary's buy link already carry (hardcover `B0HV3YLPQL`, paperback `B0HV2XX8JW`).
+- **Rebuilt, because one shared file touches twelve books:** `make hc pb kindle` in all eleven titles other than the Wall, three at a time — the cover cache re-renders only when a canonical cover is newer than its thumbnail, so the shared directory saw no writes — and then in `wall/` for completeness. Every run exited 0 with no LaTeX error.
+- **Verified by opening the artifacts, not by reading the source back.** `pdftotext` on all 24 PDFs and `unzip -p` over each of the 12 EPUBs' XHTML: `B0HV32CZ73` present, `Forthcoming` absent, and eleven entries on every page — every title but the one in the reader's hands, which is the count the self-skip produces. The Wall's own Also by section was captured, diffed against the rebuild, and is textually identical, so its interior owed no change and needs no re-upload.
+- **The ordering note was corrected in the same file,** because it told the next editor to give a new title "a weight above 11" on `huffmanwrites/content/books/<slug>/index.md` — a field the site retired when the catalogue's order moved to the `published` date, descending. The comment now names the date and the position.
+- **Philip reports all twelve titles submitted to KDP on 21DEC26** — reported, not observed by this session. The interiors Amazon holds change when each title clears review, and a copy already bought keeps whatever page it shipped with unless the update is pushed to it. No site file changed in this work, and `AllMyBooks` is not a git repository, so nothing was committed for the books themselves.
+
+---
+
 ### Maintenance — December 21, 2026 — Published the weekly-satire report (automated)
 
 Auto-published by `com.huffmanwrites.weekly-satire` after every gate passed.
