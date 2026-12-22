@@ -12,6 +12,16 @@
 
 ---
 
+### Content — 22DEC26 — Published "Minnesota's Only Senate Race", the first editorial
+
+**The site's first editorial, and the line that says so.** One day after Klobuchar named Kelly Morrison to her Senate seat, the 2027 special election is the only Senate race in the country next year, and the piece argues the calendar rather than the outcome: appointment in early January, ten months in the seat, a primary on 10 August, a general election on 2 November, all fixed by Minn. Stat. § 204D.28.
+
+- **Sources fetched, not summarized:** the statute at `revisor.mn.gov`, MPR for the calendar and Plechash's "lick our wounds" line, KSTP for Schwarze and Tafoya, CNBC for the three-decade Republican drought, MPR of 21DEC for Morrison's listening tour. 5 links, all 200 with matching titles.
+- **Two claims cut rather than hedged.** Cook Political Report's reading that Morrison may face no serious primary challenger, and the prediction-market front-runner framing, rested on a page that 403s the fetcher and on a market-commentary page with no checkable sentence. What remains says only what a linked page says; the Republican paragraph now reads "had no declared candidate when Klobuchar made the appointment," which is what KSTP and MPR report.
+- **The form is new, so the body opens with a line saying what it is:** "An editorial: the opinion of this site, not a report of events." Without it the last three hundred words read as reporting that has wandered into opinion.
+- **Plate 198, second attempt.** The first concept, two empty marble chairs facing each other, generated an antique-dining-chair pair that read as a hotel lobby in 16:9 and as surrealist stock photography in 4:5; both were discarded. An hourglass with Parian caps on a dark floor names the argument, which is a calendar. Grade: (3.5, 4.1, 5.8) → (17.6, 27.6, 52.3) against the house navy (19, 30, 57).
+- **Verified:** em-dashes 0, sentence-final prepositions 0, links 5 ok / 0 dead / 0 unverified, quotations 1 of 1 verbatim at source, frontmatter and hero paths and gallery and taxonomy and credo and retired and book-count and render-integrity and series gates OK, suite 953 tests OK, both builds clean.
+
 ### Content — 22DEC26 — Published "Whoever Did It"
 
 **A court answered the Nord Stream question without naming a culprit, and the judgment is the piece.** The occasion was this morning's SITREP writer noting a 28NOV26 Sachs interview; the interview itself is one man's account of a private conversation and not a story, but Sachs corrects his interviewer's description of a London ruling, and the correction is right. The judgment behind it has never been cited on this site.
