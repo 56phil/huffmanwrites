@@ -12,6 +12,16 @@
 
 ---
 
+### Content — 22DEC26 — Published "Whoever Did It"
+
+**A court answered the Nord Stream question without naming a culprit, and the judgment is the piece.** The occasion was this morning's SITREP writer noting a 28NOV26 Sachs interview; the interview itself is one man's account of a private conversation and not a story, but Sachs corrects his interviewer's description of a London ruling, and the correction is right. The judgment behind it has never been cited on this site.
+
+- **Source, read in full:** `Nord Stream AG v Lloyd's Insurance Company S.A. and Arch Insurance (EU) DAC` [2026] EWHC 1685 (Comm), Dame Clare Moulder DBE, handed down 6 July 2026, 97 pages, published at the National Archives. The article's spine is the court's own method: three candidate perpetrators by agreement of both geopolitics experts, each assumed in turn, the war found a significant cause under all three, and the identity never decided (at [248], [262], [315], [352], [386], [647]).
+- **Every quotation tested verbatim at source:** 15 spans, whitespace normalized, against the judgment PDF and the fetched interview page; 0 missing. Two citation errors were caught in the draft this way and fixed: a causation test that had been paraphrased into a quotation, and a "Nord Stream 2 was not part of the claim" line that had been attributed to a footnote of the judgment when it belongs to a law-firm briefing appended to the search result.
+- **Not asserted anywhere:** that the decision has been appealed (no search found one, which is not the same as none), any loss figure (quantum undecided at [644]), or any finding of who carried out the sabotage.
+- **Plate 197.** The first 16:9 came back lit like a gallery, a uniformly bright floor and a grey wall; regenerated darker at seed 4417, which graded from a shadow floor of (2.7, 2.9, 4.7) to (17.9, 28.2, 53.5) against the house navy (19, 30, 57). The 4:5 at seed 2212 landed first time. Three plinths with empty hollows, gold light on the middle one, which is the argument of the piece.
+- **Verified:** em-dashes 0, sentence-final prepositions 0, `check-links --online --titles` 2 ok / 0 dead / 0 unverified, quoted name details 0, frontmatter and hero paths and gallery and taxonomy and credo and retired and book-count and render-integrity and series gates all OK, suite 953 tests OK, production and drafts builds clean.
+
 ### Ops — 22DEC26 — The Hugo pin gate could not see the toolchain
 
 **The drift was reported by a writer, not a gate.** Today's SITREP run ended with a note from the writer: the local Hugo is 0.172.4 and `.github/workflows/hugo.yml` pins 0.172.3, and `TestHugoVersionPin` passes anyway. That last clause is the defect. `TestHugoVersionPin.copies()` read three strings — the workflow's `HUGO_VERSION`, the Commands paragraph in `CLAUDE.md`, the Deployment paragraph — and asserted they agreed, so it was comparing three copies of one number and never asked the binary. Homebrew moved this machine to 0.172.4 on 18DEC26 (BuildDate 2026-12-18T14:37:21Z) and nothing could see it, which is the exact failure the paragraph above the test was written about.
