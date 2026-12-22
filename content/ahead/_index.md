@@ -1,8 +1,8 @@
 ---
 title: "What's Ahead"
 description: "Dated events on the beats this site covers, each with the page that fixes the date."
-date: 2026-12-22T07:40:00-06:00
-lastmod: 2026-12-22T07:40:00-06:00
+date: 2026-12-22T07:54:42-06:00
+lastmod: 2026-12-22T07:54:42-06:00
 author: Philip Huffman
 draft: false
 ShowReadingTime: false

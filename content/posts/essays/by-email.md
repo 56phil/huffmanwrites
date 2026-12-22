@@ -1,8 +1,8 @@
 ---
 title: "By Email"
 description: "Four federal actions against Minnesota in one month, each with a different legal shape and the same absence at its centre: no findings, no hearing, no reason stated that a court could test."
-date: 2026-12-22T07:45:00-06:00
-lastmod: 2026-12-22T07:45:00-06:00
+date: 2026-12-22T07:51:42-06:00
+lastmod: 2026-12-22T07:51:42-06:00
 author: Philip Huffman
 draft: false
 featuredOnHome: true

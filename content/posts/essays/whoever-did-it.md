@@ -1,8 +1,8 @@
 ---
 title: "Whoever Did It"
 description: "A London judge answered the question everyone has argued about since 2022 and never named a culprit. The judgment is public, and it says more than the man who cited it."
-date: 2026-12-22T07:00:00-06:00
-lastmod: 2026-12-22T07:00:00-06:00
+date: 2026-12-22T07:06:48-06:00
+lastmod: 2026-12-22T07:06:48-06:00
 author: Philip Huffman
 draft: false
 featuredOnHome: true

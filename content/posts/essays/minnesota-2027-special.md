@@ -1,8 +1,8 @@
 ---
 title: "Minnesota's Only Senate Race"
 description: "An editorial on the 2027 Minnesota Senate special election: the seat, the calendar, and a wish for both candidates."
-date: 2026-12-22T07:00:00-06:00
-lastmod: 2026-12-22T07:38:00-06:00
+date: 2026-12-22T07:29:34-06:00
+lastmod: 2026-12-22T07:39:35-06:00
 author: Philip Huffman
 draft: false
 featuredOnHome: true

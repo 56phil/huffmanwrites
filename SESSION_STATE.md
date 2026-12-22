@@ -12,6 +12,13 @@
 
 ---
 
+### Ops — 22DEC26 — Re-dated the day's four pages to their commit minutes
+
+**The dates were placeholders and are now the record.** Each of today's pages carried a round hour chosen before the fact, and each was early by between seven and thirty-one minutes: the editorial at 07:00 against a commit at 07:29:34, "Whoever Did It" at 07:00 against 07:06:48, "By Email" at 07:45 against 07:51:42, and `/ahead/` at 07:40 against 07:54:42. Every `date:` is now the commit that put the page on `main`, in Central time, and every `lastmod:` is the latest commit that touched the file (the editorial's is 07:39:35, the evergreen rewrite).
+
+- **Why the editorial's date is 07:29:34 and not its first publish commit.** `5771e62` at 07:25:41 carried the piece with a `date:` five minutes ahead of that build, so the page 404'd; `f64c602` at 07:29:34 is the commit that made it readable. A publication date is when a reader could open it, not when the file entered the tree.
+- **One rebuild for all four**, and `lastmod` is not the same value as `date` anywhere it differs, so the "last updated" line stays honest about the edits that followed publication.
+
 ### Content — 22DEC26 — Added "/ahead/", a dated page for what the site is watching
 
 **A page of dates, each with the page that fixes it.** Requested alongside today's Minnesota piece: the things a reader of this site will want to know the date of, in one place — the FEMA letter's 31DEC26 deadline, Klobuchar's inauguration and Morrison's appointment on 4JAN27 (and the Nord Stream trial resuming the same day), the writ for Morrison's House seat, nineteen further Hamburg hearings through 10JUN27, filing for the Senate special opening on 18MAY27, the Third District special, the 10AUG27 primary, and 2NOV27.
