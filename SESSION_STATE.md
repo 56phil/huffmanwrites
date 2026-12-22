@@ -12,6 +12,19 @@
 
 ---
 
+### Ops — 22DEC26 — A watcher for /ahead/, the page made of claims that expire
+
+**The page published this morning had no watcher and its first two entries expire inside a fortnight.** FEMA owes the Minnesota delegation an answer on **31DEC26**; Klobuchar is inaugurated and names Morrison to the Senate on **4JAN27**. `/ahead/` states both as coming, and nothing in the repo read the page again. That is the shape `essay-watch` exists for, one page larger, so it gets the same treatment: `com.huffmanwrites.ahead-watch`, **Mondays 09:45**.
+
+- **`scripts/ahead-watch.py` parses each `##` heading** as an exact date, a mid-month (`Mid-January 2027` → 10–20 Jan), a month range (`February to June 2027` → due the day after 30 June), a whole month, or a season (`Spring 2027` → 20 Mar–20 Jun). It prints `coverage: N dated section(s)` per the house rule and exits 3 when the page cannot be read **or carries no dated section at all**, which is the "inspecting nothing" direction.
+- **A heading it cannot date is a finding, not a note.** The page's contract is that every section is a date; a heading the parser cannot read would otherwise sit there forever, checked by nothing.
+- **The amendment is a person's, and the marker is visible.** A passed section counts as dealt with only when it opens a paragraph with `**Answered`, `**Moved`, `**Dropped`, `**Postponed` or `**Cancelled`. Whether the FEMA deadline was met needs a fetched source and a judgement, and an automated editor's claim is only as true as its trigger (20NOV26). The job reports; the human writes.
+- **A finding alerts as `FINDING (not a failure)`**, routed through `scripts/alert-failure.sh` because a second notification path is how an alert gets missed; exit 3 alerts as a failure. `AHEAD_WATCH_DRY=1` proves the path without raising a banner, and `AHEAD_WATCH_TODAY` pins the clock.
+- **The first run is in the log and found nothing due**: 8 dated sections, none overdue at 2026-12-22. From 1 January the first entry is a finding every Monday until someone writes what OMB said.
+- **Tested both directions, and the fixture-rot guard caught the first draft.** `TestAheadWatch` covers the clean page, the two dates going by, a range not being due before its last month, an amendment clearing a finding, an undated heading, the empty page's exit 3, and the runner's finding prefix plus its dry run. The first version set the clock inside a helper, so `TestNoTestAssertsAboutToday` read the date as unpinned — correctly, because the date and the pin must sit in the same test. Suite 972 OK.
+
+---
+
 ### Content — 22DEC26 — The Christmas Running Bill, and a release job to make the 25th serve it
 
 **A column for the 25th, written three days early because Philip named the subject.** "Yes I want a Christmas piece. Tongue-in-cheek about rabid out-of-control spending replacing the religious roots." The charge is the government's own Christmas shopping: on 16JUL26 the Department of Defense bought **$85.5 million of shares** in Strategic Bauxite USA LLC, sole-sourced ("Not Competed Only One Source"), performance in Naples, Florida, under an other-transaction vehicle justified "because there is not a direct equivalent for this type of funding issuance" (GovTribe's extract of award HQ0034269E088). Monday's Post put it in a larger accounting: dozens of equity stakes, eight of forty-two firms tied to officials, advisers, or their families.

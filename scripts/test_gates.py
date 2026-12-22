@@ -10117,6 +10117,129 @@ class TestChristmasRelease(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------
+class TestAheadWatch(unittest.TestCase):
+    """The watcher for /ahead/, a page made entirely of claims that expire.
+
+    Every section is a `##` heading with a date, and the page states them as
+    coming. The first two go stale inside a fortnight of publication and nothing
+    else in the repo reads the page again. The amendment is a person's, because
+    whether the FEMA deadline was met needs a fetched source and a judgement; the
+    checker reports and the human writes **Answered / **Moved / **Dropped, which
+    is what the next run reads as "dealt with".
+
+    Every test pins both halves: the page is a fixture in a temp directory, and
+    the clock is `AHEAD_WATCH_TODAY`, because a test that reads the real page on
+    a real date is true only on the day it was written.
+    """
+
+    RUNNER = SCRIPTS / "ahead-watch-runner.sh"
+    PLIST = SCRIPTS / "com.huffmanwrites.ahead-watch.plist"
+    CHECKER = SCRIPTS / "ahead-watch.py"
+    PAGE = REPO / "content" / "ahead" / "_index.md"
+
+    def run_checker(self, page, env_extra):
+        # The clock travels as an environment pin, which is the form the guard
+        # recognises: a temporary directory alone would leave the date compared
+        # against the real calendar.
+        env = {k: v for k, v in os.environ.items() if k != "AHEAD_WATCH_TODAY"}
+        env.update(env_extra)
+        return subprocess.run([sys.executable, str(self.CHECKER),
+                               "--file", str(page)],
+                              capture_output=True, text=True, timeout=60, env=env)
+
+    def fixture(self, body):
+        home = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, home, True)
+        path = home / "ahead.md"
+        path.write_text("---\ntitle: x\n---\n\n" + body, encoding="utf-8")
+        return path
+
+    def live_page_copy(self):
+        home = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, home, True)
+        path = home / "ahead.md"
+        path.write_text(self.PAGE.read_text(encoding="utf-8"), encoding="utf-8")
+        return path
+
+    def test_the_plist_fires_on_monday_morning(self):
+        import plistlib
+        plist = plistlib.loads(self.PLIST.read_bytes())
+        self.assertEqual(plist["Label"], "com.huffmanwrites.ahead-watch")
+        self.assertEqual(plist["StartCalendarInterval"],
+                         {"Weekday": 1, "Hour": 9, "Minute": 45})
+        self.assertTrue(plist["ProgramArguments"][1].endswith(
+            "scripts/ahead-watch-runner.sh"))
+
+    def test_the_real_page_is_clean_before_its_first_date(self):
+        done = self.run_checker(self.live_page_copy(), {"AHEAD_WATCH_TODAY": "2026-12-22"})
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertIn("coverage: 8 dated section(s)", done.stdout)
+
+    def test_the_first_dates_going_by_are_findings(self):
+        done = self.run_checker(self.live_page_copy(), {"AHEAD_WATCH_TODAY": "2027-01-05"})
+        self.assertEqual(done.returncode, 1)
+        self.assertIn('DUE and unamended — "December 31, 2026"', done.stdout)
+        self.assertIn('DUE and unamended — "January 4, 2027"', done.stdout)
+        # 10 August and 2 November are still ahead.
+        self.assertNotIn('"August 10, 2027"', done.stdout)
+        self.assertNotIn('"November 2, 2027"', done.stdout)
+
+    def test_a_range_is_not_due_before_its_last_month(self):
+        page = self.fixture("## February to June 2027\n\nNineteen hearings.\n")
+        self.assertEqual(self.run_checker(page, {"AHEAD_WATCH_TODAY": "2027-03-01"}).returncode, 0)
+        self.assertEqual(self.run_checker(page, {"AHEAD_WATCH_TODAY": "2027-07-01"}).returncode, 1)
+
+    def test_a_section_a_person_amended_is_no_longer_a_finding(self):
+        page = self.fixture(
+            "## December 31, 2026\n\nThe delegation's deadline.\n\n"
+            "**Answered on January 6, 2027:** OMB replied in a letter.\n")
+        done = self.run_checker(page, {"AHEAD_WATCH_TODAY": "2027-01-07"})
+        self.assertEqual(done.returncode, 0, done.stdout)
+        self.assertIn("amended", done.stdout)
+
+    def test_a_heading_the_checker_cannot_date_is_loud(self):
+        # The page promises every section is a date; an unreadable heading would
+        # otherwise sit there forever, checked by nothing.
+        page = self.fixture(
+            "## November 2, 2027\n\nThe special election.\n\n"
+            "## Sometime next year\n\nA vague promise.\n")
+        done = self.run_checker(page, {"AHEAD_WATCH_TODAY": "2026-12-22"})
+        self.assertEqual(done.returncode, 1, done.stdout)
+        self.assertIn("UNDATED", done.stdout)
+        self.assertIn("Sometime next year", done.stdout)
+
+    def test_a_page_with_no_dated_section_reports_that_it_inspected_nothing(self):
+        page = self.fixture("A page with no headings at all.\n")
+        done = self.run_checker(page, {"AHEAD_WATCH_TODAY": "2026-12-22"})
+        self.assertEqual(done.returncode, 3)
+        self.assertIn("no dated section", done.stderr)
+
+    def test_the_runner_prefixes_a_finding_and_a_dry_run_says_nothing(self):
+        home = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, home, True)
+        stub = home / "alert"
+        calls = home / "calls.log"
+        stub.write_text(f'#!/bin/bash\necho "$*" >> {calls}\n')
+        stub.chmod(0o755)
+        env = {k: v for k, v in os.environ.items() if k != "PATH"}
+        env.update(HOME=str(home), AHEAD_WATCH_LOG_DIR=str(home),
+                   AHEAD_WATCH_ALERT=str(stub), AHEAD_WATCH_TODAY="2027-01-05")
+        done = subprocess.run(["/bin/bash", str(self.RUNNER)], env=env,
+                              capture_output=True, text=True, timeout=120)
+        self.assertEqual(done.returncode, 1)
+        text = calls.read_text()
+        self.assertIn("FINDING (not a failure)", text)
+        self.assertIn("December 31, 2026", text)
+
+        calls.unlink()
+        env["AHEAD_WATCH_DRY"] = "1"
+        done = subprocess.run(["/bin/bash", str(self.RUNNER)], env=env,
+                              capture_output=True, text=True, timeout=120)
+        self.assertEqual(done.returncode, 1)
+        self.assertFalse(calls.exists(), "a dry run raised the banner")
+
+
+# --------------------------------------------------------------------------
 class TestNordStreamWatch(unittest.TestCase):
     """The watcher for the two events that would change a published essay.
 
