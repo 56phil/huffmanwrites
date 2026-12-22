@@ -12,6 +12,15 @@
 
 ---
 
+### Content — 22DEC26 — Added "/ahead/", a dated page for what the site is watching
+
+**A page of dates, each with the page that fixes it.** Requested alongside today's Minnesota piece: the things a reader of this site will want to know the date of, in one place — the FEMA letter's 31DEC26 deadline, Klobuchar's inauguration and Morrison's appointment on 4JAN27 (and the Nord Stream trial resuming the same day), the writ for Morrison's House seat, nineteen further Hamburg hearings through 10JUN27, filing for the Senate special opening on 18MAY27, the Third District special, the 10AUG27 primary, and 2NOV27.
+
+- **Shape:** `content/ahead/_index.md` with `layouts/ahead/list.html` and a menu entry ("Ahead", weight 23). One `##` per date, a sentence or two, and a link in every one. Nothing is stored in data, because the prose is the point: a date without a source is a guess with a heading.
+- **The blocked source and what replaced it.** The Secretary of State's election calendar answers with a Radware challenge (302 to `validate.perfdrive.com`, title "Radware Captcha Page"), which `check-links --titles` reports as the fabrication signature it is built to catch. The two election dates are now derived from Minn. Stat. § 204D.28 and cited there: the second Tuesday in August of an odd-numbered year is 10AUG27, the first Tuesday after the first Monday in November is 2NOV27. Both are arithmetic from a page that opens.
+- **Verified:** 7 links, 0 redirecting, 0 dead, 0 blocked; em-dashes 0; prepositions 0; suite 953 OK; build clean. The page renders eight dated sections and the menu shows "Ahead".
+- **The date field bit again, in the same direction.** The section's first build produced nothing: dated 07:55 CST (13:55Z) against a build that ran at 13:53Z, so `buildFuture: false` skipped the page entirely and `public/ahead/` did not exist. Set to 07:40 and it rendered. That is three times today, which is why the rule is written down twice in this file.
+
 ### Content — 22DEC26 — Published "By Email", the four federal actions against Minnesota
 
 **Four instruments, one month, no findings.** The FEMA obligate-cease email of 14DEC26 is the door: nine words to staff, no notice to the state, no reason given. The piece reads the other three actions against the same question — what would a court be able to review?
