@@ -9063,6 +9063,26 @@ class TestHugoVersionPin(unittest.TestCase):
         self.assertEqual(workflow.group(1), deployed.group(1),
                          "the Deployment section and the CI pin disagree")
 
+    def test_the_pin_matches_the_installed_binary(self):
+        # The prose assertions above compare three copies of one string, which
+        # is why the toolchain could move to 0.172.4 on 2026-12-18 and every
+        # gate still read OK: nothing asked the binary. Measured 2026-12-22,
+        # the morning the SITREP writer reported the drift in its own summary.
+        # Homebrew owns this file on the Mac and the workflow installs the pin
+        # in CI, so the two are the only things that can disagree, and they
+        # disagree silently.
+        hugo = shutil.which("hugo")
+        if not hugo:
+            self.skipTest("hugo is not installed on this machine")
+        out = subprocess.run([hugo, "version"], capture_output=True,
+                             text=True, timeout=60).stdout
+        found = re.search(r"hugo v(\d+\.\d+\.\d+)", out)
+        self.assertIsNotNone(found, f"could not read a version from `hugo version`: {out!r}")
+        workflow, _, _ = self.copies()
+        self.assertEqual(workflow.group(1), found.group(1),
+                         "the installed Hugo and the CI pin disagree — re-pin "
+                         "deliberately, with a build diff reviewed")
+
 
 # --------------------------------------------------------------------------
 # A pull request is checked before it merges, and never deploys.

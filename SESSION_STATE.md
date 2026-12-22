@@ -12,6 +12,15 @@
 
 ---
 
+### Ops — 22DEC26 — The Hugo pin gate could not see the toolchain
+
+**The drift was reported by a writer, not a gate.** Today's SITREP run ended with a note from the writer: the local Hugo is 0.172.4 and `.github/workflows/hugo.yml` pins 0.172.3, and `TestHugoVersionPin` passes anyway. That last clause is the defect. `TestHugoVersionPin.copies()` read three strings — the workflow's `HUGO_VERSION`, the Commands paragraph in `CLAUDE.md`, the Deployment paragraph — and asserted they agreed, so it was comparing three copies of one number and never asked the binary. Homebrew moved this machine to 0.172.4 on 18DEC26 (BuildDate 2026-12-18T14:37:21Z) and nothing could see it, which is the exact failure the paragraph above the test was written about.
+
+- **The build diff came first, because a re-pin owes one.** Downloaded the 0.172.3 `hugo_withdeploy_darwin-universal.pkg` from the release (there is no darwin tarball at that tag), extracted it with `pkgutil --expand-full`, and built the site with both binaries at `--gc --minify --baseURL https://www.huffmanwrites.org/` into separate destinations. `diff -rq` printed **nothing**: zero differing files across 761 pages, 172 paginator pages, 538 static files, 73 processed images.
+- **Then the pin moved to 0.172.4**, in the workflow and in both prose copies, and the drift history in the Commands paragraph gained the clause it was missing: 0.172.3 for the four days after the toolchain moved on 2026-12-18.
+- **The gate now asks the binary.** `test_the_pin_matches_the_installed_binary` runs `hugo version`, parses `X.Y.Z`, and compares it to the workflow pin; it skips only when `hugo` is not on `PATH`, which CI always has because the step installs the pin. Verified in both directions: green here, and red against a stub reporting 0.172.3 (`'0.172.4' != '0.172.3' : the installed Hugo and the CI pin disagree`).
+- **Verified:** `python3 scripts/test_gates.py` — 953 tests, OK (952 before this test). `hugo --gc --minify` clean at 761 pages. No content changed, so the deploy this push triggers carries the same bytes.
+
 ### Maintenance — December 22, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
