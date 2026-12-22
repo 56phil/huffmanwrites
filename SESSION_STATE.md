@@ -21,6 +21,7 @@
 - **The form is new, so the body opens with a line saying what it is:** "An editorial: the opinion of this site, not a report of events." Without it the last three hundred words read as reporting that has wandered into opinion.
 - **Plate 198, second attempt.** The first concept, two empty marble chairs facing each other, generated an antique-dining-chair pair that read as a hotel lobby in 16:9 and as surrealist stock photography in 4:5; both were discarded. An hourglass with Parian caps on a dark floor names the argument, which is a calendar. Grade: (3.5, 4.1, 5.8) → (17.6, 27.6, 52.3) against the house navy (19, 30, 57).
 - **Verified:** em-dashes 0, sentence-final prepositions 0, links 5 ok / 0 dead / 0 unverified, quotations 1 of 1 verbatim at source, frontmatter and hero paths and gallery and taxonomy and credo and retired and book-count and render-integrity and series gates OK, suite 953 tests OK, both builds clean.
+- **The first deploy served 404, and the cause was the clock.** The file was dated `07:30-06:00`, which is 13:30Z; the Pages build for the publish commit started at 13:25:47Z and finished before that minute, and `buildFuture: false` therefore skipped the page. `verify-published.py` reported 404 on all twelve checks. The fix is to date the piece to an hour that has already passed, and this entry's own commit carries `07:00-06:00`; the deploy that follows is the test. A publish hour is a claim about when the build will run, not about when the piece was written.
 
 ### Content — 22DEC26 — Published "Whoever Did It"
 
