@@ -8558,12 +8558,55 @@ class TestContentFrontmatterGate(unittest.TestCase):
         self.assertEqual(len(out), 1, out)
         self.assertIn("R4 hero_caption equals image_caption", out[0])
 
+    # R5 ----------------------------------------------------------------------
+    def test_a_post_dated_ahead_of_the_clock_is_a_violation(self):
+        # No date literal: the rule compares against the clock, so the test
+        # states the dates relative to it and cannot rot on a fixed day.
+        from datetime import datetime, timedelta
+        ahead = (datetime.now(ccf.CT) + timedelta(hours=3)).isoformat(timespec="seconds")
+        fm = f'title: "T"\ndate: {ahead}\nlastmod: 2026-01-01\ndraft: false'
+        out = self.problems("posts/ahead.md", fm)
+        self.assertEqual(len(out), 1, out)
+        self.assertIn("R5", out[0])
+        self.assertIn("ahead of the clock", out[0])
+        self.assertIn("buildFuture", out[0])
+
+    def test_a_past_date_passes(self):
+        from datetime import datetime, timedelta
+        past = (datetime.now(ccf.CT) - timedelta(hours=3)).isoformat(timespec="seconds")
+        fm = f'title: "T"\ndate: {past}\nlastmod: 2026-01-01\ndraft: false'
+        self.assertEqual(self.problems("posts/past.md", fm), [])
+
+    def test_a_draft_may_carry_a_future_date(self):
+        # The ninety-days reports and the Running Bill are drafted ahead of
+        # their hour on purpose; a draft is not a page a build has to carry.
+        from datetime import datetime, timedelta
+        ahead = (datetime.now(ccf.CT) + timedelta(days=2)).isoformat(timespec="seconds")
+        fm = f'title: "T"\ndate: {ahead}\nlastmod: 2026-01-01\ndraft: true'
+        self.assertEqual(self.problems("posts/draft.md", fm), [])
+
+    def test_corpus_mode_reports_the_same_line_as_a_note(self):
+        # A scheduled series installment can sit ahead of the clock between
+        # its commit and its hour, so a corpus scan must not fail on it. The
+        # line is still printed, which is what makes the note useful.
+        from datetime import datetime, timedelta
+        ahead = (datetime.now(ccf.CT) + timedelta(days=4)).isoformat(timespec="seconds")
+        p = self.write("posts/ahead.md",
+                       f'title: "T"\ndate: {ahead}\nlastmod: 2026-01-01')
+        notes = []
+        self.assertEqual(
+            ccf.audit_file(p, strict_futures=False, notes=notes), [])
+        self.assertEqual(len(notes), 1, notes)
+        self.assertIn("R5", notes[0])
+
     def test_the_real_corpus_is_clean(self):
         # The standing state. A failure here is a real missing field in a real
-        # file, not a rule drifting.
+        # file, not a rule drifting. Future dates are checked as notes here for
+        # the same reason the corpus scan does: an embargoed installment is
+        # correct and would otherwise fail a test in the middle of its window.
         problems = []
         for p in sorted((REPO / "content").rglob("*.md")):
-            problems += ccf.audit_file(p)
+            problems += ccf.audit_file(p, strict_futures=False, notes=[])
         self.assertEqual(problems, [])
 
 

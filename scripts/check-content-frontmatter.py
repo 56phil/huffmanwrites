@@ -44,6 +44,13 @@ tree. Each rule below is a shipped-or-latent failure:
       An equal pair means one was copy-pasted and the page shows the wrong
       description under one of the two images.
 
+  R5  `date`. A published page stamped ahead of the clock does not exist as far
+      as a reader is concerned: `buildFuture: false` skips it and the build
+      succeeds. Checked strictly in `--file` mode, which is what a publisher
+      runs before committing, and reported as a note in a corpus scan, because
+      a scheduled series installment can legitimately sit ahead of the clock
+      between its commit and its hour.
+
 Exit codes:
   0  every rule holds
   1  at least one violation
@@ -54,7 +61,14 @@ from __future__ import annotations
 import argparse
 import re
 import sys
+from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
+
+CT = ZoneInfo("America/Chicago")
+# A page stamped a minute or two ahead is a clock rounding, not a defect; a
+# page stamped ahead by an hour is a page the build will skip.
+FUTURE_SLACK_SECONDS = 120
 
 REPO = Path(__file__).resolve().parent.parent
 CONTENT = REPO / "content"
@@ -98,8 +112,17 @@ def rel(path: Path) -> str:
         return path.as_posix()
 
 
-def audit_file(path: Path) -> list[str]:
-    """Return the violation lines for one content file (empty when clean)."""
+def audit_file(path: Path, strict_futures: bool = True,
+               notes: "list[str] | None" = None) -> list[str]:
+    """Return the violation lines for one content file (empty when clean).
+
+    `strict_futures` decides what a future `date` means. A hand-published page
+    (the `--file` mode a publisher runs) is a defect, and `notes` is ignored.
+    A corpus scan passes False and collects the same line as a note instead:
+    a scheduled series installment can legitimately sit ahead of the clock
+    between its commit and its hour, and a gate that fails one of those would
+    be accusing a correct file.
+    """
     fm = frontmatter(path.read_text(encoding="utf-8", errors="ignore"))
     r = rel(path)
     problems: list[str] = []
@@ -145,6 +168,38 @@ def audit_file(path: Path) -> list[str]:
             problems.append(
                 f"{r}: R4 hero_caption equals image_caption ({hero!r})")
 
+    # R5: a published page dated ahead of the clock never reaches a reader.
+    # Hugo's `buildFuture: false` skips the page, the build stays green, and
+    # every other gate reads the file rather than the site. Measured 22DEC26,
+    # three times in one morning: a piece dated 07:30 against a build that
+    # started at 13:25Z, and a section dated two minutes ahead of its own
+    # build, which produced no page at all. The fix is not a remembered rule
+    # about round hours: read the clock, or let this fail.
+    if POSTS in path.parents and path.name != "_index.md":
+        raw = field_value(fm, "date")
+        draft = (field_value(fm, "draft") or "").strip().lower()
+        if raw and draft != "true":
+            try:
+                when = datetime.fromisoformat(raw)
+            except ValueError:
+                problems.append(
+                    f"{r}: R5 date {raw!r} is not ISO 8601, so the clock "
+                    f"cannot be compared with it")
+            else:
+                if when.tzinfo is None:
+                    when = when.replace(tzinfo=CT)
+                ahead = when - datetime.now(CT)
+                if ahead > timedelta(seconds=FUTURE_SLACK_SECONDS):
+                    line = (
+                        f"{r}: R5 date {raw} is {int(ahead.total_seconds() // 60)} "
+                        f"minute(s) ahead of the clock; `buildFuture: false` "
+                        f"skips the page and every other gate still passes"
+                    )
+                    if strict_futures:
+                        problems.append(line)
+                    elif notes is not None:
+                        notes.append(line)
+
     return problems
 
 
@@ -178,11 +233,16 @@ def main() -> int:
         files = scope_files()
 
     problems: list[str] = []
+    notes: list[str] = []
+    strict = bool(args.file)
     for path in files:
-        problems += audit_file(path)
+        problems += audit_file(path, strict_futures=strict, notes=notes)
 
     for p in problems:
         print(p)
+    if not args.quiet:
+        for n in notes:
+            print(f"note: {n}", file=sys.stderr)
 
     if not args.quiet:
         print(f"content frontmatter: {len(files)} file(s) checked")
