@@ -12,6 +12,16 @@
 
 ---
 
+### Content — 22DEC26 — Published "By Email", the four federal actions against Minnesota
+
+**Four instruments, one month, no findings.** The FEMA obligate-cease email of 14DEC26 is the door: nine words to staff, no notice to the state, no reason given. The piece reads the other three actions against the same question — what would a court be able to review?
+
+- **The four, each with its document:** the FEMA halt (Kaehler's email, ~$40M/yr and $51.8M outstanding, no documented misuse of disaster funds, the same-day Rhode Island ruling vacating DHS grant conditions); the Medicaid disallowance ($112.8M extrapolated from 78 deficient claims out of a 330-claim sample, from $587.4M deferred, the district court's "historically unprecedented in its size and timing"); the Rubio determination on Somali refugees (4,440 people, whose missing green cards the agency itself stopped processing); and the Hennepin County charge against Border Patrol agent Jesus Ochoa (15DEC26, two counts of second-degree murder, 8 of 10 shots alleged, DOJ answering with jurisdiction rather than facts).
+- **Two facts fixed before publication.** The Pretti shooting was 24JAN26 and the charge 15DEC26, not the reverse of that in any summary written from memory; and the state's "roughly a thousand times" comparison is MPR's framing, not arithmetic of my own, which the first draft asserted as one one-thousandth of the disallowance.
+- **The fraud paragraph is the honest half:** Feeding Our Future at 79 defendants and $300M charged, 540 providers cut off, 300-plus referrals, against a $19 billion figure with nothing behind it and a $218M substantiated total. The piece says the fraud is real and the method is the problem, which is the only version of this argument worth printing.
+- **Verified:** 17 links, 0 dead, 0 blocked, all titles matching; 10 quotations tested verbatim at source (the two Star Tribune DOJ lines needed a second pass after the fetcher hit a 429, and then resolved); em-dashes 0; prepositions 0; suite 953 OK; both builds clean. **Plate 199** is a Parian slab cut as a sealed letter with a gold wax seal, graded (4.9, 4.9, 3.9) → (17.5, 27.3, 51.3).
+- **The publish hour was set to 07:45, not 08:00**, because the build runs when the push lands and `buildFuture: false` skips anything dated ahead of it. That mistake cost a 404 this morning on the editorial; it did not cost one here.
+
 ### Content — 22DEC26 — Published "Minnesota's Only Senate Race", the first editorial
 
 **The site's first editorial, and the line that says so.** One day after Klobuchar named Kelly Morrison to her Senate seat, the 2027 special election is the only Senate race in the country next year, and the piece argues the calendar rather than the outcome: appointment in early January, ten months in the seat, a primary on 10 August, a general election on 2 November, all fixed by Minn. Stat. § 204D.28.
