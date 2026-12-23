@@ -12,6 +12,19 @@
 
 ---
 
+### Ops — 23DEC26 — The CI pin moves to Hugo 0.173.0, with the build diff reviewed
+
+**The pin was 0.172.4 and the machine had been on 0.173.0 since 22DEC26**, so `test_the_pin_matches_the_installed_binary` had been the suite's one red since then — the binary half of the gate doing exactly what it was extended to do. Re-pinned after reviewing the diff, in the workflow and in both prose copies of CLAUDE.md.
+
+- **The old binary came from the release, not from memory.** There is no darwin tarball at 0.172.4; the asset is `hugo_withdeploy_0.172.4_darwin-universal.pkg` (the Homebrew variant is the `+withdeploy` build), downloaded and checked against the release's own `hugo_0.172.4_checksums.txt` before `pkgutil --expand-full` was used to extract it.
+- **Both binaries built the site into separate destinations** at `--gc --minify --baseURL https://www.huffmanwrites.org/`: 778 pages, 172 paginator pages, 548 static files, 73 processed images from each, identical counts. A second build with each binary diffed clean against its own first output, so the difference between the two is the version and nothing else.
+- **The diff is additive only: 232 pages, 321 inserted words, zero deletions, zero replacements.** Every hunk is an auto-generated summary — the home-page and related-card excerpt and the `<meta name=description>` built from it — that carries one or two more words before its ellipsis. Measured instance: "…regional office, Fred" under 0.172.4, "…regional office, Fred Kaehler," under 0.173.0. No URL, attribute, layout or page appeared or disappeared.
+- **Changed:** `.github/workflows/hugo.yml` (`HUGO_VERSION`), `CLAUDE.md` (the Commands paragraph — installed version, the reviewed-diff paragraph, and a new clause in its own drift history — and the Deployment sentence naming what the workflow installs). Nothing else in the repo names a Hugo version.
+- **Verified after the last edit:** `TestHugoVersionPin` green in both halves, `TestWorkflowPins` green, and a production build from the installed binary clean.
+- **Left alone, worth a future session:** both binaries warn that `layouts/ahead/list.html` reads `.Params.description`, deprecated in 0.169 and slated for removal. The page renders correctly today; the warning is a dated promise of a break, not a defect.
+
+---
+
 ### Ops — 23DEC26 — The Nord Stream watch takes a holiday break
 
 **Philip, 23DEC26: "Give the watch a holiday break. Resume it 04JAN27."** The Hamburg Generalstaatsanwaltschaft archive (`justiz.hamburg.de`) has been unreachable from this machine since 22DEC26 — measured the way the alert reads it: DNS resolves to 141.91.172.100, the TCP connection is dropped on both ports, the traceroute dies past the Charter egress, while jeffsachs.org answers in a second. The watcher exited 3 (could not verify) on 22DEC26 and 23DEC26 and alerted both mornings — correct, but a banner every day across the holiday trains its reader to ignore it.
