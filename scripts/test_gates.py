@@ -12999,6 +12999,39 @@ class TestDigestReflection(unittest.TestCase):
             self.assertEqual(r.returncode, 4)
             self.assertIn("paragraph", r.stderr)
 
+    def test_a_reflection_past_the_word_goal_still_validates(self):
+        # Philip, 23DEC26: the word count is a goal, not an absolute limit. A
+        # longer reflection is reported for review and never failed; the floor
+        # is the only word rule a gate enforces.
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "r.md"
+            body = "\n\n".join(f"Paragraph {n} " + "word " * 250
+                               for n in range(3))
+            path.write_text(
+                "# Reflection — 2026-12-19\n\n"
+                '> "Nothing is so much to be shunned as a lie."\n'
+                "> — Marcus Aurelius, *Meditations* 4.18 (trans. George Long, "
+                "1862), [Meditations 4.18](https://en.wikiquote.org/wiki/X)\n\n"
+                + body + "\n",
+                encoding="utf-8")
+            r = self.run_script("--validate", str(path), "--date", "2026-12-19")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("goal", r.stdout)
+
+    def test_a_reflection_below_the_word_floor_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "r.md"
+            path.write_text(
+                "# Reflection — 2026-12-19\n\n"
+                '> "Nothing is so much to be shunned as a lie."\n'
+                "> — Marcus Aurelius, *Meditations* 4.18 (trans. George Long, "
+                "1862), [Meditations 4.18](https://en.wikiquote.org/wiki/X)\n\n"
+                "Far too short to be a reflection.\n",
+                encoding="utf-8")
+            r = self.run_script("--validate", str(path), "--date", "2026-12-19")
+            self.assertEqual(r.returncode, 4)
+            self.assertIn("words", r.stderr)
+
     def test_an_epigraph_without_a_link_fails(self):
         # "A quotation whose wording cannot be linked should not appear as a
         # quotation", and in this file the epigraph is the quotation.

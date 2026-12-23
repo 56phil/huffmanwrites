@@ -76,8 +76,9 @@ reflection — the letter's centre — into `pending/<Saturday>-reflection.md`. 
 14DEC26: "Schedule the reflection for Thursday afternoon."
 
 - **What it writes, and what it does not.** The file holds one epigraph with its
-  attribution and link, then the prose: 250–600 words in at least three
-  paragraphs, arguing one thing the week produced. It does not write the news
+  attribution and link, then the prose: at least 250 words in at least three
+  paragraphs, arguing one thing the week produced (600 words is the goal, not a
+  ceiling). It does not write the news
   items, the reports roundup or The Practice; Friday's assembly does those around
   it. Nothing here publishes, commits or sends — `pending/` is gitignored, and
   `digest-release` still owns the page and the 06:00 send.

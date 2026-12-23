@@ -33,7 +33,11 @@ PENDING = REPO / "pending"
 THURSDAY = 3
 FRIDAY = 4
 SATURDAY = 5
-MIN_WORDS, MAX_WORDS = 250, 600
+MIN_WORDS = 250
+# The word count is a goal, not an absolute limit (Philip, 23DEC26): a longer
+# reflection is reported for review and never failed. The floor below is the
+# only word rule a gate enforces.
+WORD_GOAL = 600
 MIN_PARAGRAPHS = 3
 PLACEHOLDERS = ("TODO", "TBD", "[insert", "XXX")
 QUOTE_LINE = re.compile(r"^\s*>\s*[\"“]", re.M)
@@ -85,8 +89,9 @@ def paragraphs(body: str) -> "list[str]":
     return out
 
 
-def validate(path: Path, saturday: dt.date) -> "list[str]":
+def validate(path: Path, saturday: dt.date) -> "tuple[list[str], list[str]]":
     problems: list[str] = []
+    notes: list[str] = []
     if not path.is_file():
         raise Invalid(f"no draft at {path}")
     text = path.read_text(encoding="utf-8")
@@ -95,8 +100,11 @@ def validate(path: Path, saturday: dt.date) -> "list[str]":
     words = len(body.split())
     if words < MIN_WORDS:
         problems.append(f"{words} words; the reflection is at least {MIN_WORDS}")
-    if words > MAX_WORDS:
-        problems.append(f"{words} words; the reflection is at most {MAX_WORDS}")
+    elif words > WORD_GOAL:
+        # A goal, not a ceiling (Philip, 23DEC26): reported for the reviewer,
+        # never a failure. The floor above is the only word rule that is.
+        notes.append(f"{words} words, past the {WORD_GOAL}-word goal "
+                     f"(a target, not a ceiling)")
     if len(paragraphs(body)) < MIN_PARAGRAPHS:
         problems.append(f"{len(paragraphs(body))} prose paragraph(s); the letter's "
                         f"rule is at least {MIN_PARAGRAPHS}")
@@ -114,7 +122,7 @@ def validate(path: Path, saturday: dt.date) -> "list[str]":
     for mark in PLACEHOLDERS:
         if mark in text:
             problems.append(f"placeholder left in the text: {mark}")
-    return problems
+    return problems, notes
 
 
 def prompt(saturday: dt.date, pending: Path | None = None) -> str:
@@ -151,7 +159,7 @@ Write to {path} — that exact path, nothing else:
     ...
 
 Rules, each of which a gate checks after you finish:
-- {MIN_WORDS} to {MAX_WORDS} words of prose, at least {MIN_PARAGRAPHS} paragraphs;
+- at least {MIN_WORDS} words of prose, at least {MIN_PARAGRAPHS} paragraphs;
 - the epigraph is a real quotation in a named translation, fetched now, and the
   link must open the page that carries those exact words; if the wording cannot
   be linked, drop the quotation marks and attribute the idea in prose instead —
@@ -162,6 +170,10 @@ Rules, each of which a gate checks after you finish:
 - the reflection argues one thing and does work: something the reader can carry
   into the week, not a summary of the news;
 - leave the file uncommitted (it is gitignored); a person rewrites it on Friday.
+
+On length: {MIN_WORDS} words is the floor, and a gate checks it. About {WORD_GOAL}
+words is the goal and not a ceiling — a longer reflection is reported for review
+and never failed, so write to the thought and not to the number.
 
 Do not write the rest of the letter. Do not choose the week's news items, the
 reports roundup or The Practice — Friday's assembly does that around this.
@@ -211,7 +223,7 @@ def main(argv=None) -> int:
         try:
             saturday = dt.date.fromisoformat(args.date)
         except ValueError:
-            print("digest-reflection: --date wants YYYY-MM-DD", file=sys.stderr)
+            print(f"digest-reflection: --date wants YYYY-MM-DD", file=sys.stderr)
             return 2
     else:
         saturday = next_saturday(today)
@@ -226,10 +238,12 @@ def main(argv=None) -> int:
 
     if args.validate:
         try:
-            problems = validate(Path(args.validate), saturday)
+            problems, notes = validate(Path(args.validate), saturday)
         except Invalid as exc:
             print(f"digest-reflection: {exc}", file=sys.stderr)
             return 4
+        for note in notes:
+            print(f"digest-reflection: {note}")
         if problems:
             for problem in problems:
                 print(f"digest-reflection: {problem}", file=sys.stderr)
