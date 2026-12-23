@@ -12,6 +12,16 @@
 
 ---
 
+### Content — 23DEC26 — Published the 2026 Christmas letter
+
+**Published** `content/posts/essays/christmas-letter-2026.md` — "A Christmas Letter, 2026", 617 words whole-file, `draft: false`, `featuredOnHome: true`, the pair `201-christmas-letter_16x9` / `_4x5` (seed 2625, graded to the navy ground), signed "Phil" over the canonical closing line.
+
+- **The draft was written in mid-November, and every count in it was corrected against the record rather than smoothed over.** "eleven titles, nine on sale" → twelve, all on sale; *By What Standard?* "came out in November" → the end of October (its page's `published: 2026-10-31`); *The Stoic CGM* moved out of "this year" (28DEC25); *The Excuse and the Wall* (06DEC26) added; "thirty-seven editions" → seventy-six by 22DEC26; "five entries to fifty-three" → sixty-eight summaries; "every single day" → "a daily deadline", because 04DEC26 has no SITREP edition. **No gate reads these counts on an essay** — `check-book-count.py` names three surfaces and this is not one of them — so each was verified by hand against `content/books/`, `content/posts/sitrep/` and `content/posts/summaries/`.
+- **Gates run before the commit, after the last edit:** 0 em-dashes, 0 sentence-final prepositions, `check-content-frontmatter --file` OK, `check-report-frontmatter --file` "publishable", `check-hero-paths` 688 paths OK, `check-taxonomy-titles` 140 terms OK, `check-render-integrity` 945 pages OK, the attribution sweep 430 posts OK, and a clean `hugo --gc --minify` (777 pages).
+- **Delivery and mirror:** the page is fetched at its own URL after the push and must carry its own `<title>` (`scripts/verify-published.py`), and the SimpleBrain copy is made from the published file with `scripts/mirror-post.sh` — a hand publish never enters `publish_article`, where the scheduled runners' mirror lives.
+
+---
+
 ### Maintenance — December 23, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
