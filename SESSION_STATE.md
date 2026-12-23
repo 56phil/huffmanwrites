@@ -12,6 +12,12 @@
 
 ---
 
+### Ops — 23DEC26 — The last Hugo deprecation warning, fixed while it was cheap
+
+**Both binaries had warned since 0.169: `layouts/ahead/list.html` read `.Params.description`, deprecated and slated for removal.** One line, `.Description`, which resolves the same value on a page that carries the field. Measured: the warning is gone, and the whole site builds **byte-identical** before and after (`diff -rq` over both build trees printed nothing), the `/ahead/` description still rendering, `check-render-integrity` OK over 946 pages and 431 ranked related blocks, `TestAheadWatch` 8/8. Found by the 0.173.0 build diff, which is the only reason it was looked at: nothing in the suite reads a warning.
+
+---
+
 ### Ops — 23DEC26 — The CI pin moves to Hugo 0.173.0, with the build diff reviewed
 
 **The pin was 0.172.4 and the machine had been on 0.173.0 since 22DEC26**, so `test_the_pin_matches_the_installed_binary` had been the suite's one red since then — the binary half of the gate doing exactly what it was extended to do. Re-pinned after reviewing the diff, in the workflow and in both prose copies of CLAUDE.md.
