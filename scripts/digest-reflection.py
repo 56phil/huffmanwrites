@@ -223,7 +223,7 @@ def main(argv=None) -> int:
         try:
             saturday = dt.date.fromisoformat(args.date)
         except ValueError:
-            print(f"digest-reflection: --date wants YYYY-MM-DD", file=sys.stderr)
+            print("digest-reflection: --date wants YYYY-MM-DD", file=sys.stderr)
             return 2
     else:
         saturday = next_saturday(today)
