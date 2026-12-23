@@ -44,9 +44,23 @@ stamp() { date '+%Y-%m-%d %H:%M:%S %Z'; }
 
 # The end-date guard: zero, with a reason, so it never trains the alert into
 # noise. `date +%Y%m%d` is string-comparable at fixed width.
-TODAY="$(date '+%Y%m%d')"
+# NORD_STREAM_WATCH_TODAY pins the clock for the test suite (the other runners'
+# *_TODAY); unset, it is the live date, which is what launchd runs.
+TODAY="${NORD_STREAM_WATCH_TODAY:-$(date '+%Y%m%d')}"
 if [ "$TODAY" -gt "20270430" ]; then
   echo "$(stamp): past 2027-04-30, the trial's hearing calendar has run out; exiting without checking" >> "$OUT_LOG"
+  exit 0
+fi
+#
+# The holiday break, Philip 23DEC26: "Give the watch a holiday break. Resume it
+# 04JAN27." The Hamburg archive has been unreachable since 22DEC26 — DNS
+# resolves, the TCP connection is dropped on both ports, the traceroute dies
+# past the Charter egress, while jeffsachs.org answers in a second — and the
+# season is the one year nobody is reading a trial. Before 2027-01-04 the job
+# exits 0 and logs why, the same non-alerting path the end date uses: a break
+# that still fired the alert would be no break.
+if [ "$TODAY" -lt "20270104" ]; then
+  echo "$(stamp): holiday break until 2027-01-04 (Philip, 23DEC26); exiting without checking" >> "$OUT_LOG"
   exit 0
 fi
 

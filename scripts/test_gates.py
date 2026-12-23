@@ -10309,6 +10309,31 @@ class TestNordStreamWatch(unittest.TestCase):
         self.assertIn("BASH_SOURCE", text)
         self.assertNotIn("/Users/prh/Developer/huffmanwrites/scripts", text)
 
+    def test_the_runner_gives_the_watch_a_holiday_break_and_raises_no_banner(self):
+        # Philip, 23DEC26: "Give the watch a holiday break. Resume it 04JAN27."
+        # The Hamburg archive has been unreachable since 22DEC26; a break that
+        # still fired the alert would be no break. A clock pinned inside the
+        # break: the job exits 0, logs why, and never reaches the checker (so no
+        # page is fetched) or the banner. The resume date is the unchanged
+        # original path the seed/finding tests below cover; running the runner
+        # there would fetch the live pages, so the boundary is the guard's text.
+        home = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, home, True)
+        stub = home / "alert"
+        calls = home / "calls.log"
+        stub.write_text(f'#!/bin/bash\necho "$*" >> {calls}\n')
+        stub.chmod(0o755)
+        env = {k: v for k, v in os.environ.items() if k != "PATH"}
+        env.update(HOME=str(home), NORD_STREAM_WATCH_LOG_DIR=str(home),
+                   NORD_STREAM_WATCH_ALERT=str(stub),
+                   NORD_STREAM_WATCH_TODAY="20261228")
+        done = subprocess.run(["/bin/bash", str(self.RUNNER)], env=env,
+                              capture_output=True, text=True, timeout=120)
+        self.assertEqual(done.returncode, 0)
+        self.assertFalse(calls.exists(), "the break raised the banner")
+        log = (home / "nord-stream-watch.out.log").read_text()
+        self.assertIn("holiday break", log)
+
     def test_the_checker_seeds_silently_and_then_reports_a_new_item(self):
         import contextlib
         import io

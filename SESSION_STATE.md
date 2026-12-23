@@ -12,6 +12,17 @@
 
 ---
 
+### Ops — 23DEC26 — The Nord Stream watch takes a holiday break
+
+**Philip, 23DEC26: "Give the watch a holiday break. Resume it 04JAN27."** The Hamburg Generalstaatsanwaltschaft archive (`justiz.hamburg.de`) has been unreachable from this machine since 22DEC26 — measured the way the alert reads it: DNS resolves to 141.91.172.100, the TCP connection is dropped on both ports, the traceroute dies past the Charter egress, while jeffsachs.org answers in a second. The watcher exited 3 (could not verify) on 22DEC26 and 23DEC26 and alerted both mornings — correct, but a banner every day across the holiday trains its reader to ignore it.
+
+- **The guard is a start date, the shape `skills/scheduled-job.md` rule 4 prescribes:** before 2027-01-04 the runner exits 0 and logs why, on the same non-alerting path the end date uses. A break that still fired the alert would be no break. The plist is unchanged and the installed copy already names the repo runner, so the edit is live at the next 09:15 fire without a reinstall.
+- **The clock is injectable now** (`NORD_STREAM_WATCH_TODAY`), the other runners' `*_TODAY` pattern, because a guard test that ran on the live date would be true only on the day it was written. `TestNordStreamWatch.test_the_runner_gives_the_watch_a_holiday_break_and_raises_no_banner` pins it: a clock inside the break exits 0, logs the break, and never reaches the checker or the banner. The resume date is the unchanged original path the seed/finding tests cover; running the runner there would fetch the live pages, so the boundary is the guard's text.
+- **Nothing is lost by the break:** the state file is append-only, so anything posted to the archive during it is reported when the site answers again. The 13DEC26 Sachs finding ("Jeffrey Sachs Meets Putin") was raised and the essay is untouched since; whether it changes what "The Bet He Called a Fact" may say is Philip's reading, not the gate's.
+- **Verified:** `bash -n` clean on the runner; the gate suite ran 985 tests, the single failure being the pre-existing Hugo pin drift (installed 0.173.0 against the CI pin 0.172.4) — unrelated to this change and left for a deliberate re-pin with a reviewed build diff.
+
+---
+
 ### Content — 23DEC26 — Published the 2026 Christmas letter
 
 **Published** `content/posts/essays/christmas-letter-2026.md` — "A Christmas Letter, 2026", 617 words whole-file, `draft: false`, `featuredOnHome: true`, the pair `201-christmas-letter_16x9` / `_4x5` (seed 2625, graded to the navy ground), signed "Phil" over the canonical closing line.
