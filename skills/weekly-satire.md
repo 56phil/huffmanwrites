@@ -235,7 +235,10 @@ End the piece with a `## Sources` list in the site's APA-ish house style: a
 linked line for each cited source, carrying **the item's publication date**.
 Every **quotation** in the piece must have a URL-bearing line in this list, and
 the link must **contain the quoted wording** — point at the specific page, never a
-landing page or an encyclopedia article about the work.
+landing page or an encyclopedia article about the work. And the encyclopedia is
+never the citation itself: a `wikipedia.org` URL anywhere in the piece fails
+`check-primary-sources.py` and aborts the publish, so find the document the
+article summarises and cite that.
 
 The dates are not decoration: the recency gate reads them, so a Sources list
 without dates reads as a piece about no particular week. Write the year first

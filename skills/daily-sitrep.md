@@ -222,6 +222,12 @@ the reasoning and the failure each one prevents.
   (point at the passage, not a landing page) and must be live when the report
   publishes. If you cannot link the wording, do not put it in quotation marks:
   attribute the idea in prose instead.
+- **Wikipedia is never the source a claim rests on.** It may be used to find the
+  document, and then you cite the document. No `wikipedia.org` URL may appear in
+  your piece: the runner runs `check-primary-sources.py --file` and aborts the
+  push on one. If the encyclopedia is the only thing you have read, either read
+  what it cites and link that, or write the sentence as the summariser's and name
+  the summariser.
 - **Quote verbatim, never paraphrase inside quotation marks.** What is between
   the quotation marks is a claim that those exact words appear at that address.
   Copy a name, an initial, a suffix, or a figure off the fetched page; never

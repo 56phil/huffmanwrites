@@ -176,6 +176,12 @@ run_report_gates() {
   # on that same report (titles, ellipses, paywalled pages), and a gate that
   # fails correct reports is worse than none.
   run_gate "check-quote-names --online" "$REPO/scripts/check-quote-names.py" --file "$article" --online
+  # Wikipedia may be used to find a source; it may never be the source a claim
+  # rests on (rule adopted 23DEC26). `--file` mode has no baseline, so any
+  # wikipedia.org citation in the piece being published aborts the push. A
+  # runner that finds its writer citing an encyclopedia has a writer to correct,
+  # not a citation to keep.
+  run_gate "check-primary-sources --file" "$REPO/scripts/check-primary-sources.py" --file "$article"
   run_gate "check-links --check"     "$REPO/scripts/check-links.py"        --check
   # `--online --titles` is not optional for a publishing job. It fetches every
   # URL the report cites and compares the page's own <title> against the

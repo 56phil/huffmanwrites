@@ -68,6 +68,12 @@ run_corpus_gates() {
   _corpus_gate "$hard" "$soft" fatal "catalogue (count)"      python3 scripts/check-book-count.py
   _corpus_gate "$hard" "$soft" fatal "taxonomy (titles)"      python3 scripts/check-taxonomy-titles.py
 
+  # Wikipedia as a citation, never as the source a claim rests on (rule adopted
+  # 23DEC26). Offline, and a ratchet: the files that cited it before the rule are
+  # recorded in scripts/primary-source-baseline.txt with their counts, and may
+  # shed citations but not gain one.
+  _corpus_gate "$hard" "$soft" fatal "primary sources (wikipedia)" python3 scripts/check-primary-sources.py --check
+
   # The downloadable reading list. Three committed artifacts — the data file the
   # page renders, the PDF a reader downloads, and the fingerprint tying both to
   # one set of summaries — are generated from `content/posts/summaries/`, and

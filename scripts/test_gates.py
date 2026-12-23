@@ -4764,6 +4764,16 @@ class TestWriterSafety(unittest.TestCase):
         text = (SCRIPTS / "writer-safety.sh").read_text(encoding="utf-8")
         self.assertIn(self.RULE, text)
 
+    def test_the_prompt_bans_the_encyclopedia_as_a_source(self):
+        # Rule adopted 23DEC26. It rides the same prompt as the injection rule
+        # so a new fetching job inherits it without its brief being edited, and
+        # the two briefs whose writers cite freely name the gate they can run.
+        text = (SCRIPTS / "writer-safety.sh").read_text(encoding="utf-8")
+        self.assertIn("Wikipedia is never the source a claim rests on", text)
+        for name in ("daily-sitrep.md", "weekly-satire.md"):
+            brief = (REPO / "skills" / name).read_text(encoding="utf-8")
+            self.assertIn("check-primary-sources.py", brief, name)
+
     def test_every_fetching_writer_passes_it(self):
         checked = 0
         for path in sorted(SCRIPTS.glob("*-runner.sh")):
@@ -8916,6 +8926,7 @@ class TestGateCoverage(unittest.TestCase):
         ("check-credo.py", (), 400, "files"),
         ("check-retired.py", (), 300, "files"),
         ("check-book-count.py", (), 3, "claims"),
+        ("check-primary-sources.py", ("--check",), 400, "files"),
         ("check-reading-list.py", (), 3, "picks"),
     )
 
@@ -13502,6 +13513,98 @@ class TestReadingListCycle(unittest.TestCase):
         self.assertIn("2027-01", text)
         for entry in self.cycle.pool():
             self.assertIn(entry["slug"], text)
+
+
+class TestPrimarySources(unittest.TestCase):
+    """Wikipedia may be used to find a source; it may never be the source.
+
+    Rule adopted 2026-12-23 after an essay carried every independent claim it
+    made on six encyclopedia articles and every gate passed. What is worth
+    testing is the boundary, not the scanning: a URL is a citation and a prose
+    mention is not, the ratchet admits a recorded count and refuses a growth,
+    and a file the baseline has never heard of cannot cite one at all.
+    """
+
+    def setUp(self):
+        self.cps = load("check-primary-sources")
+
+    def hits(self, body: str):
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "piece.md"
+            p.write_text(body, encoding="utf-8")
+            return self.cps.hits(p)
+
+    def run_main(self, content: str, baseline: str, argv=("--check",)):
+        """Run the gate against a scratch corpus and return (rc, stdout)."""
+        import unittest.mock as mock
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "content" / "posts").mkdir(parents=True)
+            (root / "content" / "posts" / "piece.md").write_text(content, encoding="utf-8")
+            base = root / "baseline.txt"
+            base.write_text(baseline, encoding="utf-8")
+            out = io.StringIO()
+            with mock.patch.object(self.cps, "CONTENT", root / "content"), \
+                 mock.patch.object(self.cps, "BASELINE", base), \
+                 mock.patch.object(self.cps, "REPO", root), \
+                 mock.patch.object(sys, "argv", ["check-primary-sources.py", *argv]), \
+                 contextlib.redirect_stdout(out):
+                rc = self.cps.main()
+            return rc, out.getvalue()
+
+    def test_a_url_is_a_citation(self):
+        self.assertEqual(len(self.hits("See [Wikipedia](https://en.wikipedia.org/wiki/Ada).")), 1)
+
+    def test_a_bare_domain_is_a_citation(self):
+        # A footnote that writes the domain and no scheme is still a citation.
+        self.assertEqual(len(self.hits("Ada. In Wikipedia. https://en.wikipedia.org/wiki/Ada")), 1)
+        self.assertEqual(len(self.hits("per en.wikipedia.org/wiki/Ada")), 1)
+
+    def test_a_mobile_subdomain_is_a_citation(self):
+        self.assertEqual(len(self.hits("https://en.m.wikipedia.org/wiki/Ada")), 1)
+
+    def test_a_prose_mention_without_a_url_is_not(self):
+        # The Senate footnotes name the aggregate table their script reads. That
+        # is a statement about tooling, not a citation a claim rests on, and
+        # failing it would fail a correct report.
+        self.assertEqual(self.hits(
+            "The ratings table comes from `fetch-senate-ratings.py`, which reads "
+            "Wikipedia's aggregate ratings table for every forecaster."), [])
+
+    def test_the_ratchet_admits_a_recorded_count_and_fails_a_growth(self):
+        body = "See [Wikipedia](https://en.wikipedia.org/wiki/Ada).\n"
+        rc, out = self.run_main(body, "content/posts/piece.md\t1\tgrandfathered\n")
+        self.assertEqual(rc, 0, out)
+        rc, out = self.run_main(body + "And [again](https://en.wikipedia.org/wiki/Pl/I).\n",
+                                "content/posts/piece.md\t1\tgrandfathered\n")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("baseline allows 1", out)
+
+    def test_a_file_absent_from_the_baseline_fails(self):
+        # This is the direction that matters: a new violation must not be able
+        # to enter CI green by being unrecorded.
+        rc, out = self.run_main("See [Wikipedia](https://en.wikipedia.org/wiki/Ada).\n", "")
+        self.assertEqual(rc, 1, out)
+        self.assertIn("not in the baseline", out)
+
+    def test_a_shed_citation_leaves_the_file_compliant(self):
+        rc, out = self.run_main("No encyclopedia here.\n",
+                                "content/posts/piece.md\t1\tgrandfathered\n")
+        self.assertEqual(rc, 0, out)
+
+    def test_every_baseline_reason_is_a_known_shape(self):
+        rows = [l.split("\t") for l in
+                (SCRIPTS / "primary-source-baseline.txt").read_text(encoding="utf-8").splitlines()
+                if l.strip() and not l.startswith("#")]
+        self.assertTrue(rows, "the baseline is empty; the ratchet would fail every file")
+        for row in rows:
+            self.assertEqual(len(row), 3, row)
+            self.assertIn(row[2].strip(), self.cps.REASONS, row)
+
+    def test_the_check_prints_what_it_inspected(self):
+        rc, out = self.run_main("clean\n", "")
+        self.assertEqual(rc, 0, out)
+        self.assertRegex(out, r"coverage: \d+ files")
 
 
 if __name__ == "__main__":

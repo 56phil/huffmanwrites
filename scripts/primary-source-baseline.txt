@@ -1,0 +1,42 @@
+# Wikipedia citations grandfathered when the rule was adopted, 2026-12-23.
+#
+# Rule: Wikipedia may be used to FIND the document a piece cites. It may not be
+# the document. `check-primary-sources.py --check` fails CI on any file that is
+# absent from this list, or that cites more than its recorded count.
+#
+# Columns: path <TAB> count <TAB> reason.
+# Reasons: grandfathered (a pre-rule citation awaiting re-sourcing),
+#          subject (the article is what the sentence is about),
+#          aggregator (a table of record whose primaries refuse automated fetch).
+#
+# Every line here is a debt. Re-sourcing a file's citations and lowering its
+# count is the work; raising a count is not permitted, and adding a file is how
+# a new violation would enter CI green.
+content/posts/civics/international-rallies-in-solidarity-with-u-s-rallies.md	6	grandfathered
+content/posts/civics/no-kings-vote-early-october-17.md	1	grandfathered
+content/posts/civics/what-the-constitution-says-about-federal-elections.md	1	grandfathered
+content/posts/digests/stoic-saturday-a-different-part-to-play.md	1	grandfathered
+content/posts/digests/stoic-saturday-be-such.md	1	grandfathered
+content/posts/essays/elon-musk-and-the-engineering-of-chaos.md	2	grandfathered
+content/posts/essays/fifteen-hundred-hours.md	1	grandfathered
+content/posts/essays/giving-up-control.md	5	grandfathered
+content/posts/essays/golden-gate.md	3	grandfathered
+content/posts/essays/i-am-proud-to-have-tds.md	1	grandfathered
+content/posts/essays/mike-johnson-and-the-problem-of-bad-faith.md	1	grandfathered
+content/posts/essays/open-letter-to-peter-thiel.md	1	grandfathered
+content/posts/essays/peter-thiel-and-the-contrarians-revenge.md	2	grandfathered
+content/posts/essays/russias-diplomatic-gambit-in-the-arctic.md	1	grandfathered
+content/posts/essays/senate-race-report-2026-09-27.md	1	grandfathered
+content/posts/essays/stephen-miller-and-the-architecture-of-cruelty.md	1	grandfathered
+content/posts/essays/texas-senate-2026-the-preachers-son-vs-the-indicted-attorney-general.md	3	grandfathered
+content/posts/essays/the-danger-of-a-useless-president.md	1	grandfathered
+content/posts/essays/the-delusion-and-the-danger.md	6	grandfathered
+content/posts/essays/the-dumbest-trade-war-in-history.md	7	grandfathered
+content/posts/essays/the-life-and-times-of-ryan-holiday.md	4	grandfathered
+content/posts/essays/the-probability-of-ai-ending-humanity.md	7	grandfathered
+content/posts/essays/the-trailer-park-with-nukes.md	2	grandfathered
+content/posts/essays/trumps-greenland-gambit-revisited.md	1	grandfathered
+content/posts/essays/twelve-emergencies.md	2	grandfathered
+content/posts/essays/war-with-china-2030.md	15	grandfathered
+content/posts/essays/what-courage-costs.md	1	grandfathered
+content/posts/essays/what-would-carl-sagan-say.md	1	grandfathered

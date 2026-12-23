@@ -165,6 +165,13 @@ jobs:
       - name: Check taxonomy titles
         run: python3 scripts/check-taxonomy-titles.py
 
+      # An article may be used to FIND a source; it may never be the source a
+      # claim rests on (rule adopted 23DEC26). A ratchet: the files that cited
+      # Wikipedia before the rule are recorded with their counts and may shed
+      # citations but not gain one.
+      - name: Check primary sources
+        run: python3 scripts/check-primary-sources.py --check
+
       # Fail before deploy if an epigraph lacks a checkable source. The site has
       # pre-rule quotations listed in scripts/quote-baseline.txt; those pass, and
       # editing one withdraws its exemption (the baseline is keyed by the quoted

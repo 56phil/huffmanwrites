@@ -173,7 +173,7 @@ while :; do
     -n "daily-sitrep-$TODAY" \
     --permission-mode acceptEdits \
     --append-system-prompt "$WRITER_SAFETY_PROMPT" \
-    --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./content/posts/sitrep/**),Edit(./content/posts/sitrep/**),Write(//tmp/**),Write(//var/folders/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/sitrep-pack.py*),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*)" \
+    --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./content/posts/sitrep/**),Edit(./content/posts/sitrep/**),Write(//tmp/**),Write(//var/folders/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/sitrep-pack.py*),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*),Bash(python3 scripts/check-primary-sources.py*)" \
     >> "$OUT_LOG" 2>> "$ERR_LOG"
   RC=$?
   set -e
