@@ -12,6 +12,19 @@
 
 ---
 
+### Content — 23DEC26 — "The Road Most People Drove," and the thirty languages that lost
+
+**Published** `content/posts/essays/programming-languages-that-lost.md`: 1,829 words whole-file, `draft: false`, `featuredOnHome: true`, tags `essays`, `programming`, `history`, new hero plate `200-programming-languages_*`.
+
+- **The piece is a review essay built on a three-part YouTube series** (`Gadget Afterlife`, 8–15NOV26, 84 minutes: ten languages that lost to C, ten more, ten that lost to Java). Thirty entries, twenty-eight distinct languages, because Smalltalk and Oberon appear twice. Its argument, which the essay adopts and then extends: C and Java won on placement rather than merit, and the ideas survived under other names and without the credit. The opening case is Self, whose compiler research reached every JVM through Longview/Animorphic and Sun's purchase in 1997.
+- **No quotations appear anywhere in it, and that is a finding rather than a stylistic choice.** The series' best lines exist only in auto-captions, and no citable page serves that wording, so the closing aphorism is paraphrased and attributed to the series instead of set in quotation marks. `check-quotes.py --file` scanned it as 0 attributions and passed for that reason, not because it verified anything.
+- **Everything asserted on the essay's own authority was read at a page before it was written:** Self, Strongtalk, HotSpot, Erlang, Ada and Anders Hejlsberg on Wikipedia, plus the three watch pages fetched directly for titles, channel and upload dates. Facts that could not be read off a page (PL/I's 64 KB ceiling, Visual Basic's eighty million users, Modula-3 named in Java's white papers) are written as the series' account, not as the site's.
+- **Gates after the last edit:** `check-emdashes` 2 counted, both inside the quoted video title; `check-prepositions` 0 sentence-final after two rewrites; `check-links --online --titles` 5 ok, 0 dead, 4 blocked (Wikipedia answering 429 to a burst of fetches by this same session, each of those pages having been read minutes earlier); hero paths OK over 686; content frontmatter OK over 441 files; taxonomy, credo and series checks OK. Production build and `--buildDrafts` build both clean, and the rendered page's `<picture>`, both plate references and the caption markup match a published essay's.
+- **Two defects the draft produced, both caught before it was published.** The `date` was first written four minutes ahead of the clock, which made both builds skip the page silently while every gate passed (rule R5). And the closing attribution line sat above `## Sources` instead of last. Both fixed, then the page rebuilt.
+- **SimpleBrain mirror** runs after this push through `scripts/mirror-post.sh`; the outcome is in this session's log rather than asserted here.
+
+---
+
 ### Maintenance — December 22, 2026 — Published the chiefs-weekly-report report (automated)
 
 Auto-published by `com.huffmanwrites.chiefs-weekly-report` after every gate passed.
