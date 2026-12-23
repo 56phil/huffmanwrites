@@ -147,6 +147,64 @@ def next_plate() -> int:
     return (max(numbers) + 1) if numbers else 1
 
 
+PLATE_SPEC_FIELDS = ("hero_desktop", "hero_mobile", "hero_alt", "hero_caption")
+
+
+def plate_spec_path(saturday: dt.date, pending: Path | None = None) -> Path:
+    return (pending or PENDING) / f"{saturday.isoformat()}-plate.txt"
+
+
+def plate_spec(path: Path) -> "dict[str, str]":
+    """`key=value` lines, the one machine-readable half of a hand-written plate."""
+    data = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if "=" in line:
+            key, value = line.split("=", 1)
+            data[key.strip()] = value.strip().strip('"')
+    return data
+
+
+def verify_plate(saturday: dt.date, pending: Path | None = None,
+                 static: Path | None = None) -> "list[str]":
+    """The plate Thursday makes: four hero fields and two real WebP files.
+
+    Checked here rather than in a template because a hero path that names no
+    file renders an empty box on a page that still returns 200 — the failure
+    `check-hero-paths.py` exists for, one day earlier and in the file that will
+    carry the fields.
+    """
+    problems: list[str] = []
+    path = plate_spec_path(saturday, pending)
+    if not path.is_file():
+        return [f"no plate spec at {path}"]
+    spec = plate_spec(path)
+    for key in PLATE_SPEC_FIELDS:
+        if not spec.get(key):
+            problems.append(f"the plate spec is missing {key}")
+    if (spec.get("hero_alt") and spec.get("hero_caption")
+            and spec["hero_alt"].strip() == spec["hero_caption"].strip()):
+        problems.append("hero_caption repeats hero_alt; the caption is a second layer")
+    for key, suffix in (("hero_desktop", "_16x9.webp"), ("hero_mobile", "_4x5.webp")):
+        value = spec.get(key, "")
+        if not value:
+            continue
+        if not value.startswith("img/articles/"):
+            problems.append(f"{key} is not under img/articles/: {value}")
+            continue
+        if not value.endswith(suffix):
+            problems.append(f"{key} does not end {suffix}: {value}")
+        target = (static or REPO / "static") / value
+        if not target.is_file():
+            problems.append(f"{key} names no file: {value}")
+            continue
+        head = target.open("rb").read(12)
+        if head[:4] != b"RIFF" or head[8:12] != b"WEBP":
+            problems.append(f"{key} is not a WebP file: {value}")
+        if target.stat().st_size < 4096:
+            problems.append(f"{key} is {target.stat().st_size} bytes; too small for a plate")
+    return problems
+
+
 def validate(path: Path, saturday: dt.date) -> "list[str]":
     """Every rule the letter must hold before a person is asked to read it."""
     text = path.read_text(encoding="utf-8")
@@ -231,10 +289,38 @@ def validate(path: Path, saturday: dt.date) -> "list[str]":
     return problems
 
 
+def shown(path: Path) -> str:
+    """A path as the brief should print it: repo-relative when it can be."""
+    try:
+        return path.relative_to(REPO).as_posix()
+    except ValueError:
+        return str(path)
+
+
 def prompt(saturday: dt.date, pending: Path | None = None, today: dt.date | None = None) -> str:
     letter = target_path(saturday, pending)
     reflection = reflection_path(saturday, pending)
     plate = next_plate()
+    spec = plate_spec_path(saturday, pending)
+    if spec.is_file():
+        # Thursday's job made the plate from the reflection. Regenerating one
+        # here would leave two paid images and a letter naming the one nobody
+        # chose, so the assembly copies the four fields and nothing else.
+        plate_block = (
+            f"THE HERO PLATE. Thursday already made it: read {spec} and put its four\n"
+            f"values into the frontmatter verbatim (hero_desktop, hero_mobile, hero_alt,\n"
+            f"hero_caption). The two files exist and are graded onto the house navy.\n"
+            f"Do not generate another image."
+        )
+    else:
+        plate_block = (
+            f"""THE HERO PLATE: this letter gets its own. The next free number is {plate}. Generate both sizes with
+  python3 scripts/hero-image.py --prompt-file <file> --aspect 16:9 --seed <n> --out static/img/articles/{plate}-<slug>_16x9.webp
+  python3 scripts/hero-image.py --prompt-file <file> --aspect 4:5 --seed <n> --out static/img/articles/{plate}-<slug>_4x5.webp
+then grade both onto the house navy with
+  python3 scripts/grade-hero-navy.py <source> <dest>
+The prompt follows skills/hero-image-workflow.md: Parian marble, midnight navy, gold light, conceptual rather than literal, no text."""
+        )
     items = week_items(today or saturday) or ["(this list is built at run time)"]
     series_lines = []
     for name, (section, prefix, url_prefix) in SERIES.items():
@@ -247,8 +333,8 @@ def prompt(saturday: dt.date, pending: Path | None = None, today: dt.date | None
     return f"""Assemble this week's Stoic Saturday letter. Read {SKILL} first; it is the writer's brief and every rule below comes from it.
 
 THE SATURDAY: {saturday.isoformat()}
-THE REFLECTION (already drafted and reviewed; copy it verbatim, do not rewrite it): {reflection.relative_to(REPO) if reflection.is_absolute() else reflection}
-THE FILE TO WRITE: {letter.relative_to(REPO) if letter.is_absolute() else letter}
+THE REFLECTION (already drafted and reviewed; copy it verbatim, do not rewrite it): {shown(reflection)}
+THE FILE TO WRITE: {shown(letter)}
 
 WHAT THE LETTER IS, in order:
 1. Frontmatter exactly as {SKILL} specifies: title "Stoic Saturday: <Phrase>", description, date {saturday.isoformat()}T05:53:00-06:00, lastmod now, author, sendfox_subject equal to the title, tags weekly-digest and stoicism, hero_desktop/hero_mobile/hero_alt/hero_caption, draft: false, featuredOnHome: true.
@@ -262,18 +348,13 @@ WHAT THE LETTER IS, in order:
 6. **The Practice**: one concrete exercise for the reader, drawn from the reflection's argument.
 7. The sign-off "See you next Saturday. — Phil", the sources line, the ## Sources list, and the closing attribution {ATTRIBUTION}
 
-THE HERO PLATE: this letter gets its own. The next free number is {plate}. Generate both sizes with
-  python3 scripts/hero-image.py --prompt-file <file> --aspect 16:9 --seed <n> --out static/img/articles/{plate}-<slug>_16x9.webp
-  python3 scripts/hero-image.py --prompt-file <file> --aspect 4:5 --seed <n> --out static/img/articles/{plate}-<slug>_4x5.webp
-then grade both onto the house navy with
-  python3 scripts/grade-hero-navy.py <source> <dest>
-The prompt follows skills/hero-image-workflow.md: Parian marble, midnight navy, gold light, conceptual rather than literal, no text.
+{plate_block}
 
 WRITING RULES, all enforced: never end a sentence with a preposition; no more than three em-dashes in prose you write; every direct quotation carries a resolvable link containing its wording, and a translated author names the translator and year; never construct a URL you have not fetched; link text names the thing cited, never "text" or "here".
 
-BEFORE YOU FINISH: run python3 scripts/check-emdashes.py --file {letter.relative_to(REPO) if letter.is_absolute() else letter} and python3 scripts/check-prepositions.py --file {letter.relative_to(REPO) if letter.is_absolute() else letter} and fix what they report.
+BEFORE YOU FINISH: run python3 scripts/check-emdashes.py --file {shown(letter)} and python3 scripts/check-prepositions.py --file {shown(letter)} and fix what they report.
 
-DO NOT publish, commit, push, create a campaign, or touch content/posts/digests/. The letter stays in pending/ for Philip's review on Friday evening.
+DO NOT publish, commit, push, create a campaign, or touch content/posts/digests/. The letter stays in pending/ for Philip's review.
 """
 
 
@@ -283,6 +364,8 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true", help="is a letter due?")
     ap.add_argument("--prompt", action="store_true", help="print the writer's brief")
     ap.add_argument("--validate", metavar="FILE", help="check an assembled letter")
+    ap.add_argument("--verify-plate", action="store_true",
+                    help="check the Thursday plate spec and the two files it names")
     ap.add_argument("--date", help="the letter's Saturday (YYYY-MM-DD)")
     ap.add_argument("--today", help="pin the clock (YYYY-MM-DD)")
     ap.add_argument("--pending", help="alternate pending directory")
@@ -306,6 +389,20 @@ def main(argv=None) -> int:
                 print(f"digest-assembly: {problem}", file=sys.stderr)
             return 4
         print(f"digest-assembly: {args.validate} holds the shape")
+        return 0
+
+    if args.verify_plate:
+        if not args.date:
+            print("digest-assembly: --verify-plate needs --date", file=sys.stderr)
+            return 2
+        saturday = dt.date.fromisoformat(args.date)
+        problems = verify_plate(saturday, pending)
+        if problems:
+            for problem in problems:
+                print(f"digest-assembly: {problem}", file=sys.stderr)
+            return 4
+        spec = plate_spec(plate_spec_path(saturday, pending))
+        print(f"digest-assembly: plate OK — {spec['hero_desktop']} and {spec['hero_mobile']}")
         return 0
 
     if args.date:

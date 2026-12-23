@@ -112,7 +112,13 @@ Philip, 15DEC26: schedule Friday's assembly for 15:30.
   published in the seven days before (the prompt lists them; the writer reads
   them rather than recalling them), the reports roundup with each series' newest
   installment fetched before it is linked, The Practice, the sign-off, the
-  sources, and its own hero plate. It does not publish, commit or send.
+  sources, and the hero fields from Thursday's plate. It does not publish,
+  commit or send.
+- **The plate comes from Thursday.** `digest-reflection` makes it from the
+  reflection's subject and leaves `pending/<Saturday>-plate.txt` naming the four
+  hero fields; the assembler copies them and generates nothing. A letter whose
+  plate is missing at assembly time is the one case where the brief falls back to
+  generating, because a letter cannot ship without a hero.
 - **It refuses to assemble without a reflection.** Exit 4 and an alert, because
   a letter built without its centre is the 2026-10-10 failure over again. It also
   leaves an existing letter alone (exit 5).
@@ -205,6 +211,10 @@ featuredOnHome: true
 - **Hero fields.** Each digest gets its own plate, since the image carries the week's theme;
   the report series instead reuse one fixed plate. New heroes must be **WebP** named
   `[NN]-[slug]_16x9.webp` and `[NN]-[slug]_4x5.webp` (see `skills/hero-image-workflow.md`).
+  Since 23DEC26 the plate is made by Thursday's `digest-reflection` and named in
+  `pending/<Saturday>-plate.txt`, so Friday's writing starts with the four values
+  in hand; `digest-assembly.py --verify-plate` checks that the files exist, are
+  WebP and that the caption is not the alt text repeated.
   `scripts/check-hero-paths.py` fails a path that names no file.
 
 ## The reflection

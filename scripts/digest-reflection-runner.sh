@@ -9,15 +9,29 @@
 # the file lands in pending/, which is gitignored, and a person rewrites it on
 # Friday.
 #
+# WHAT IT WRITES. The reflection, `pending/<Saturday>-reflection.md`, built from
+# the week this site published. And, since 23DEC26, the letter's hero plate:
+# two graded WebP files under static/img/articles/ plus
+# `pending/<Saturday>-plate.txt`, the four hero fields the letter needs. Philip
+# writes the letter on Friday morning; with the centre and the plate both made
+# on Thursday, Friday is writing only. Nothing here publishes, commits or sends:
+# pending/ is gitignored and the image files are untracked until the letter
+# commits them.
+#
 # THE SUBJECT. A model cannot know what Philip is thinking about, so the brief
 # points it at the week this site actually published — the SITREPs, the week's
 # essays — and asks for one idea found there. That is a subject a reviewer can
-# accept, reject or replace; it is not the reviewer's job done for them.
+# accept, reject or replace; it is not the reviewer's job done for them. The
+# plate is drawn from that same idea, which is why it is made here and not on
+# Friday from nothing.
 #
 # GATES. Shape (word floor, three paragraphs, an epigraph with a linked and dated
 # attribution), the two prose rules, and `check-quotes.py --online` — because an
 # epigraph whose wording cannot be linked is the one failure this file must never
-# carry into the letter. A red gate leaves the draft in place and alerts.
+# carry into the letter. A red gate leaves the draft in place and alerts. The
+# plate is verified afterwards (`digest-assembly.py --verify-plate`) and a
+# missing one raises a note rather than failing the run, because the reflection
+# is the centre and it is intact either way.
 #
 # SMOKE: DIGEST_REFLECTION_SMOKE=1 replaces the brief with a one-line reply.
 # DIGEST_REFLECTION_TODAY pins the clock for the date guard.
@@ -90,7 +104,7 @@ claude -p "$PROMPT" \
   -n "digest-reflection-$TARGET" \
   --permission-mode acceptEdits \
   --append-system-prompt "$WRITER_SAFETY_PROMPT" \
-  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./pending/**),Edit(./pending/**),Write(//tmp/**),Write(//var/folders/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*)" \
+  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./pending/**),Edit(./pending/**),Write(./static/img/articles/**),Write(//tmp/**),Write(//var/folders/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*),Bash(python3 scripts/hero-image.py*),Bash(python3 scripts/grade-hero-navy.py*)" \
   >> "$OUT_LOG" 2>> "$ERR_LOG"
 WRC=$?
 set -e
@@ -123,6 +137,19 @@ if [ "$VRC" -ne 0 ] || [ "$DRC" -ne 0 ] || [ "$PRC" -ne 0 ] || [ "$QRC" -ne 0 ];
   log "a gate failed; the draft stays in pending/ for repair and is not sent"
   "$ALERT" "$JOB" 1 "the $TARGET reflection failed a gate (shape $VRC, dashes $DRC, preps $PRC, quotes $QRC). It is in pending/, unsent. See $OUT_LOG" || true
   exit 1
+fi
+
+# The plate is checked, not asserted. The reflection is the letter's centre and
+# it is intact either way, so a missing plate raises a note and never fails this
+# run: Friday can still make the image, and losing the centre to protect the
+# ornament would be the wrong trade.
+set +e
+python3 scripts/digest-assembly.py --verify-plate --date "$TARGET" >> "$OUT_LOG" 2>&1
+PLATE_RC=$?
+set -e
+log "plate: exit $PLATE_RC"
+if [ "$PLATE_RC" -ne 0 ]; then
+  "$ALERT" "$JOB" 1 "PLATE MISSING (not a failure) — the $TARGET reflection is ready, but its hero plate did not pass its check, so Friday has to make the image. See $OUT_LOG" || true
 fi
 
 log "reflection ready: $REFLECTION (untracked, for review)"

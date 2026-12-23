@@ -13074,6 +13074,47 @@ class TestDigestReflection(unittest.TestCase):
         self.assertIn("2026-12-19-reflection.md", r.stdout)
         self.assertIn("Do not write the rest of the letter", r.stdout)
 
+    def test_the_prompt_asks_for_the_plate_and_its_spec(self):
+        # Philip, 23DEC26: the plate is made Thursday "so Friday is just
+        # writing". The brief names the number, both commands and the spec file,
+        # because a model left to invent a filename makes one Friday cannot use.
+        r = self.run_script("--prompt", "--date", "2026-12-19")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("THE PLATE", r.stdout)
+        self.assertIn("2026-12-19-plate.txt", r.stdout)
+        self.assertIn("2026-12-19-plate-prompt.txt", r.stdout)
+        self.assertIn("python3 scripts/hero-image.py", r.stdout)
+        self.assertIn("--aspect 16:9", r.stdout)
+        self.assertIn("--aspect 4:5", r.stdout)
+        self.assertIn("python3 scripts/grade-hero-navy.py", r.stdout)
+        for field in ("hero_desktop=", "hero_mobile=",
+                      "hero_alt=", "hero_caption="):
+            self.assertIn(field, r.stdout)
+
+    def test_the_plate_number_is_the_next_free_one(self):
+        # The number comes from digest-assembly's own counter, not a second
+        # copy of the rule; two counters drifting would overwrite a plate.
+        spec = importlib.util.spec_from_file_location(
+            "assembly_for_plate", SCRIPTS / "digest-assembly.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        r = self.run_script("--prompt", "--date", "2026-12-19")
+        self.assertIn(f"--seed {module.next_plate()}", r.stdout)
+
+    def test_the_runner_makes_the_plate_and_checks_it(self):
+        text = (SCRIPTS / "digest-reflection-runner.sh").read_text(encoding="utf-8")
+        grant = re.search(r'--allowedTools "([^"]+)"', text).group(1)
+        self.assertIn("Write(./static/img/articles/**)", grant)
+        self.assertIn("Bash(python3 scripts/hero-image.py*)", grant)
+        self.assertIn("Bash(python3 scripts/grade-hero-navy.py*)", grant)
+        code = "\n".join(ln for ln in text.splitlines()
+                         if not ln.lstrip().startswith("#"))
+        self.assertIn("digest-assembly.py --verify-plate", code)
+        self.assertLess(code.find("check-quotes.py --file"),
+                        code.find("--verify-plate"),
+                        "the plate is checked after the reflection's own gates")
+        self.assertIn("PLATE MISSING", code)
+
     def test_the_runner_gates_the_quotation_online_and_never_publishes(self):
         code = "\n".join(
             ln for ln in (SCRIPTS / "digest-reflection-runner.sh")
@@ -13257,6 +13298,20 @@ class TestDigestAssembly(unittest.TestCase):
         self.assertIn("hero-image.py", r.stdout)
         self.assertIn("DO NOT publish", r.stdout)
 
+    def test_the_assembly_uses_thursdays_plate_instead_of_buying_another(self):
+        # Philip, 23DEC26: the plate is made Thursday. With a spec present the
+        # brief copies its four fields and generates nothing, because a second
+        # generation leaves a paid image no letter names.
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "2026-12-19-plate.txt").write_text(
+                "hero_desktop=img/articles/202-x_16x9.webp\n", encoding="utf-8")
+            r = self.run_script("--prompt", "--date", "2026-12-19",
+                                "--pending", tmp)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertIn("2026-12-19-plate.txt", r.stdout)
+            self.assertIn("Do not generate another image", r.stdout)
+            self.assertNotIn("hero-image.py", r.stdout)
+
     def test_the_runner_gates_online_and_never_publishes(self):
         code = "\n".join(
             ln for ln in (SCRIPTS / "digest-assembly-runner.sh")
@@ -13272,6 +13327,71 @@ class TestDigestAssembly(unittest.TestCase):
         self.assertNotIn("git commit", code)
         self.assertNotIn("git push", code)
         self.assertNotIn("digest-campaign", code)
+
+    def assembly_module(self):
+        spec = importlib.util.spec_from_file_location(
+            "assembly_under_test", self.SCRIPT)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def plate(self, tmp, *, desktop="img/articles/202-x_16x9.webp",
+              mobile="img/articles/202-x_4x5.webp",
+              alt="A marble disc stands on a dark plinth.",
+              caption="Eleven discs, one bill.", files=True, magic=b"WEBP"):
+        pending = Path(tmp) / "pending"
+        static = Path(tmp) / "static"
+        pending.mkdir(parents=True, exist_ok=True)
+        (static / "img" / "articles").mkdir(parents=True, exist_ok=True)
+        (pending / "2026-12-19-plate.txt").write_text(
+            f"hero_desktop={desktop}\nhero_mobile={mobile}\n"
+            f"hero_alt={alt}\nhero_caption={caption}\n", encoding="utf-8")
+        if files:
+            for value in (desktop, mobile):
+                # Only the container's first twelve bytes are read, so a
+                # fabricated one is honest for this check and cheap to make.
+                (static / value).write_bytes(
+                    b"RIFF" + (6000).to_bytes(4, "little") + magic
+                    + b"\x00" * 5988)
+        return pending, static
+
+    def test_a_plate_that_names_two_real_webps_passes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pending, static = self.plate(tmp)
+            problems = self.assembly_module().verify_plate(
+                date(2026, 12, 19), pending, static)
+            self.assertEqual(problems, [])
+
+    def test_a_plate_that_names_no_file_fails(self):
+        # The empty-box failure `check-hero-paths.py` guards, one day earlier.
+        with tempfile.TemporaryDirectory() as tmp:
+            pending, static = self.plate(tmp, files=False)
+            problems = self.assembly_module().verify_plate(
+                date(2026, 12, 19), pending, static)
+            self.assertTrue(problems)
+            self.assertTrue(any("names no file" in p for p in problems), problems)
+
+    def test_a_caption_that_repeats_the_alt_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pending, static = self.plate(
+                tmp, caption="A marble disc stands on a dark plinth.")
+            problems = self.assembly_module().verify_plate(
+                date(2026, 12, 19), pending, static)
+            self.assertTrue(any("caption" in p for p in problems), problems)
+
+    def test_a_file_that_is_not_a_webp_fails(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pending, static = self.plate(tmp, magic=b"JPEG")
+            problems = self.assembly_module().verify_plate(
+                date(2026, 12, 19), pending, static)
+            self.assertTrue(any("not a WebP" in p for p in problems), problems)
+
+    def test_a_missing_spec_is_reported_rather_than_assumed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            problems = self.assembly_module().verify_plate(
+                date(2026, 12, 19), Path(tmp) / "pending", Path(tmp) / "static")
+            self.assertEqual(len(problems), 1)
+            self.assertIn("no plate spec", problems[0])
 
     def test_the_schedule_is_friday_afternoon(self):
         import plistlib

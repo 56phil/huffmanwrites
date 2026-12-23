@@ -7,9 +7,12 @@ the reflection is its centre; giving it a day of its own means Friday assembles
 a letter around a piece that already exists rather than finding one.
 
 What lands is a draft, not a letter: `pending/<Saturday>-reflection.md`, which is
-gitignored — a working file owes no commit. Philip reads and rewrites it on
-Friday, then the ordinary flow builds the letter around it, publishes the page
-and sends at 06:00. Nothing here publishes, commits or sends.
+gitignored — a working file owes no commit. Since 23DEC26 the letter's hero plate
+is made in the same run (`static/img/articles/<NN>-<slug>_{16x9,4x5}.webp`, graded
+onto the house navy, and `pending/<Saturday>-plate.txt` naming the four hero
+fields), so Philip's Friday morning is writing only. Philip reads and rewrites the
+reflection on Friday, then the ordinary flow builds the letter around it,
+publishes the page and sends at 06:00. Nothing here publishes, commits or sends.
 
 Where the subject comes from. The model cannot know what Philip is thinking
 about, so the brief points it at the week this site actually published — the
@@ -68,6 +71,21 @@ def target_path(saturday: dt.date, pending: Path | None = None) -> Path:
     """The draft's path. `pending` is injectable so a test never reads or
     writes the real pending/ directory."""
     return (pending or PENDING) / f"{saturday.isoformat()}-reflection.md"
+
+
+def _assembly_module():
+    """The sibling that owns the plate's number, its file names and its check.
+
+    Loaded by path, the pattern `digest-draft-watch.py` uses for the campaign
+    module, so "the next plate" and "what a plate must hold" each have one
+    definition rather than two that drift.
+    """
+    import importlib.util
+    path = Path(__file__).resolve().parent / "digest-assembly.py"
+    spec = importlib.util.spec_from_file_location("digest_assembly", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 def body_of(text: str) -> str:
@@ -131,6 +149,13 @@ def prompt(saturday: dt.date, pending: Path | None = None) -> str:
     sitreps = [f"{REPO}/content/posts/sitrep/sitrep-{d}.md" for d in week]
     available = [p for p in sitreps if Path(p).is_file()]
     path = target_path(saturday, pending)
+    assembly = _assembly_module()
+    plate = assembly.next_plate()
+    folder = pending or PENDING
+    prompt_file = folder / f"{saturday.isoformat()}-plate-prompt.txt"
+    spec_file = assembly.plate_spec_path(saturday, pending)
+    prompt_show = assembly.shown(prompt_file)
+    spec_show = assembly.shown(spec_file)
     return f"""Read {REPO / 'skills/weekly-digest.md'}, especially the section on the
 reflection: it is the centre of the letter, at least three well-written
 paragraphs, and the epigraph is chosen to suit it.
@@ -174,6 +199,31 @@ Rules, each of which a gate checks after you finish:
 On length: {MIN_WORDS} words is the floor, and a gate checks it. About {WORD_GOAL}
 words is the goal and not a ceiling — a longer reflection is reported for review
 and never failed, so write to the thought and not to the number.
+
+THE PLATE. The letter's hero image is made today, from this reflection, so Friday
+is writing only. This letter's number is {plate}; the slug is yours to choose from
+the reflection's own phrase. Read {REPO / 'skills/hero-image-workflow.md'} first.
+Write the image prompt to {prompt_show} — Parian marble, deep midnight navy, one
+raking shaft of warm gold light, conceptual rather than literal, no text — then
+run these four commands exactly, with the same slug in all four:
+
+    python3 scripts/hero-image.py --prompt-file {prompt_show} --aspect 16:9 --seed {plate} --out /tmp/{plate}-<slug>_16x9.webp
+    python3 scripts/hero-image.py --prompt-file {prompt_show} --aspect 4:5 --seed {plate} --out /tmp/{plate}-<slug>_4x5.webp
+    python3 scripts/grade-hero-navy.py /tmp/{plate}-<slug>_16x9.webp static/img/articles/{plate}-<slug>_16x9.webp
+    python3 scripts/grade-hero-navy.py /tmp/{plate}-<slug>_4x5.webp static/img/articles/{plate}-<slug>_4x5.webp
+
+Then write {spec_show}, exactly these four lines and nothing else:
+
+    hero_desktop=img/articles/{plate}-<slug>_16x9.webp
+    hero_mobile=img/articles/{plate}-<slug>_4x5.webp
+    hero_alt=<one sentence saying what is in the image, for a reader who cannot see it>
+    hero_caption=<the line the plate earns: a second layer of meaning, never the alt text>
+
+A gate after you finish checks that the spec names both files, that each is a real
+WebP of a sane size, and that the caption is not the alt text repeated. If a
+generation fails, say so and stop — do not write a spec naming a file that does
+not exist, because Friday would carry an empty hero onto a page that still
+returns 200.
 
 Do not write the rest of the letter. Do not choose the week's news items, the
 reports roundup or The Practice — Friday's assembly does that around this.

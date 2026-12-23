@@ -12,6 +12,19 @@
 
 ---
 
+### Ops — 23DEC26 — The letter's plate moves to Thursday, so Friday is writing only
+
+**Philip, 23DEC26: "I want to do the 26DEC letter Friday morning at 0600," and then: "Generate and grade the plate Thursday so Friday is just writing."** The plate needs the letter's subject, and the subject is decided by Thursday's reflection — so the job that drafts the centre now makes the image in the same run rather than a second job guessing at what the reflection will say.
+
+- **The brief, not the runner, does the work.** `digest-reflection.py --prompt` now names the next free plate number (taken from `digest-assembly.next_plate()`, loaded by path so there is one counter and not two), the two aspect ratios, the seed, the four exact commands, and the spec file to write. The model reads `skills/hero-image-workflow.md`, writes the prompt to `pending/<Saturday>-plate-prompt.txt`, generates into `/tmp` with `hero-image.py`, grades both onto the house navy with `grade-hero-navy.py` into `static/img/articles/`, and writes `pending/<Saturday>-plate.txt` with the four hero fields.
+- **The plate is verified, and the verification cannot cost the centre.** `digest-assembly.py --verify-plate` checks that the spec names an `_16x9` and an `_4x5` under `img/articles/`, that each file exists, carries the WebP container's magic bytes and is more than 4 KB, and that `hero_caption` is not `hero_alt` repeated. The Thursday runner runs it **after** the reflection's own gates; a red result alerts as `PLATE MISSING (not a failure)` and **exits 0**, because a lost reflection is a lost letter and a lost plate is an hour's work on Friday.
+- **Friday does not buy a second image.** With a spec present the assembly brief tells the writer to copy the four values and generates nothing; the generate branch survives only as the fallback for a letter whose plate is missing, which would otherwise ship an empty hero on a page that still returns 200.
+- **Grants grew by exactly what the work needs:** `Write(./static/img/articles/**)`, `Bash(python3 scripts/hero-image.py*)` and `Bash(python3 scripts/grade-hero-navy.py*)` on the Thursday runner. `TestRunnerSandbox` still holds every scope; `TestProseCheckersAreGranted` sees the two new script names in the brief and finds them granted.
+- **Verified after the last edit:** `bash -n` clean on the runner; the brief prints with plate 202 and four runnable commands; `hero-image.py --dry-run` shows the real fal request (1536×1024 for 16:9, seed 202); `grade-hero-navy.py` writes a valid RIFF/WEBP; `--verify-plate` exits 4 with "no plate spec at pending/2026-12-26-plate.txt" on today's tree, which is the correct empty state; **994 gate tests OK** (nine new: the brief's plate block, the number coming from the one counter, the runner's grants and ordering, four verifier cases, and the assembly's no-second-image branch).
+- **First live run: Thursday 24DEC 14:00**, ahead of the 06:00 Friday start. A missing plate that morning means Friday makes one image by hand, and nothing else about the chain changes.
+
+---
+
 ### Ops — 23DEC26 — The last Hugo deprecation warning, fixed while it was cheap
 
 **Both binaries had warned since 0.169: `layouts/ahead/list.html` read `.Params.description`, deprecated and slated for removal.** One line, `.Description`, which resolves the same value on a page that carries the field. Measured: the warning is gone, and the whole site builds **byte-identical** before and after (`diff -rq` over both build trees printed nothing), the `/ahead/` description still rendering, `check-render-integrity` OK over 946 pages and 431 ranked related blocks, `TestAheadWatch` 8/8. Found by the 0.173.0 build diff, which is the only reason it was looked at: nothing in the suite reads a warning.
