@@ -60,9 +60,9 @@ Performance gets the expected bump: faster AirDrop, faster network file browsing
 
 Strip away the features and the release has one plot. The Mac that ran the old architecture is gone, and the assistant that could not hold a conversation is gone, and both went out the same gate, in the same year, on the same software release.
 
-The comparison is the point. It took Apple only three years to move the Mac from Intel to its own silicon, and the transition worked because the software kept running through Rosetta. Now the machine is a reasoning machine. Siri AI is not a better command parser. It is the first assistant that can read your own files and act, and it is being positioned next to the same models the labs are building, with the plumbing to let them in.
+The comparison is the point. It took Apple only three years to move the Mac from Intel to its own silicon, and the transition worked because the software kept running through Rosetta. Now the machine is a reasoning machine. Siri AI is not a better command parser. It is the first assistant that can read your own files and act, and it is being positioned next to the same models the labs are building, with the plumbing to host them.
 
-The reason to think about the gate with some care is that both of its shores are moving. The hardware threshold closed yesterday, quietly, for four Mac models. The assistant threshold is still open, and Apple is still building the road to it. If you are the kind of person who holds onto a machine until it stops getting updates, this is what the end of that feels like. And if you are the kind of person who wonders where the next generation of the Mac is going, the answer is in the direction everyone can now see: the Mac is becoming the thing you talk to. The gate is not just a strait. It is the direction of travel.
+The reason to think about the gate with some care is that both of its shores are moving. The hardware threshold closed yesterday, quietly, for four Mac models. The assistant threshold is still open, and Apple is still building the road to it. If you are the kind of person who holds onto a machine until it stops getting updates, this is what the end of that feels like. And if you are the kind of person who wonders where the next generation of the Mac is going, the answer is in the direction everyone can now see: the Mac is becoming the machine that answers when you speak. The gate is not just a strait. It is the direction of travel.
 
 Think clearly. Live intentionally. Love deeply.
 
@@ -70,13 +70,13 @@ Think clearly. Live intentionally. Love deeply.
 
 ## Notes
 
-[^1]: Wikipedia. (2026). macOS Golden Gate: "It is the first version of macOS to run exclusively on Macs with Apple silicon and the last version with full Rosetta 2 functionality." Announced June 8, 2026 at WWDC 2026, released late 2026; macOS 27 released to the public September 14, 2026 per MacRumors and Apple. https://en.wikipedia.org/wiki/MacOs_Golden_Gate
+[^1]: Cunningham, A. (2026, June 8). macOS 27 requires Apple Silicon, as Apple draws down the Intel Mac era. *Ars Technica*. The release drops support for all Macs with an Intel CPU; Intel apps still run through the Rosetta 2 compatibility layer in macOS 27, and later releases "will begin to limit the technology." Announced at WWDC on June 8, 2026, and released to the public September 14, 2026. https://arstechnica.com/gadgets/2026/06/macos-27-requires-apple-silicon-as-apple-draws-down-the-intel-mac-era/
 
 [^2]: Christoffel, R. (2026, June 8). macOS Golden Gate: Here's the list of Macs compatible with the update. 9to5Mac. Four Macs that supported Tahoe are dropped: MacBook Pro (16-inch, 2019), MacBook Pro (13-inch, 2020, Four Thunderbolt 3 ports), iMac (2020), Mac Pro (2019). Apple announced at WWDC 2025 that Tahoe would be the last version supporting pre-Apple-silicon Macs. https://9to5mac.com/2026/06/08/macos-golden-gate-heres-the-list-of-macs-compatible-with-the-update/
 
-[^3]: Wikipedia. (2026). macOS Golden Gate: "It is named after the Golden Gate, a strait between the Presidio of San Francisco and the Marin Headlands, which connects the San Francisco Bay and the Pacific Ocean." https://en.wikipedia.org/wiki/MacOs_Golden_Gate
+[^3]: Read, L. (2022, March 3). Golden Gate National Recreation Area Top Sights. *AAA Via*. "The Golden Gate Strait, which connects the bay to the Pacific Ocean"; at the strait's heart are "two tips of land bounding the strait: the Marin Headlands and the city of San Francisco." https://mwg.aaa.com/via/places-visit/golden-gate-national-recreation-area-top-sights
 
-[^4]: Wikipedia. (2026). macOS Golden Gate: "The name 'Golden Gate' (specifically 'GoldenGate', no spaces) was also previously used as the internal code name for macOS Big Sur." Big Sur shipped the first Apple silicon Macs in November 2020. https://en.wikipedia.org/wiki/MacOs_Golden_Gate
+[^4]: Macworld. macOS versions in order: Complete Mac OS X and macOS history. The version table lists macOS 11 Big Sur's codename as "GoldenGate." Big Sur shipped the first Apple silicon Macs in November 2020. https://www.macworld.com/article/672681/list-of-all-macos-versions-including-the-latest-macos.html
 
 [^5]: Apple Newsroom. (2006, January 10). Apple Unveils New iMac with Intel Core Duo Processor and Apple Introduces MacBook Pro. The first Intel-based Macs were introduced at Macworld San Francisco. https://www.apple.com/newsroom/2006/01/10Apple-Unveils-New-iMac-with-Intel-Core-Duo-Processor/ ; https://www.apple.com/newsroom/2006/01/10Apple-Introduces-MacBook-Pro/
 

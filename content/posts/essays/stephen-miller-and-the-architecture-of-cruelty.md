@@ -92,7 +92,7 @@ The most accurate epitaph for his career to date is this: **Stephen Miller is a 
 
 ## References
 
-[^1]: Wikipedia contributors. (n.d.). *Stephen Miller*. In Wikipedia. Retrieved July 28, 2026, from https://en.wikipedia.org/wiki/Stephen_Miller
+[^1]: Klion, D. (2025, March 10). The cruel world according to Stephen Miller. *The Nation*. https://www.thenation.com/article/politics/stephen-miller-hatemonger-biography/: born in 1985 and raised in Santa Monica, the son of a Stanford-educated lawyer and a Columbia-trained social worker; entered Duke University in 2003, where he defended the lacrosse players accused in 2006 and appeared on national television.
 
 [^2]: Guerrero, J. (2020). *Hatemonger: Stephen Miller, Donald Trump, and the white nationalist agenda*. William Morrow.
 
@@ -104,7 +104,7 @@ The most accurate epitaph for his career to date is this: **Stephen Miller is a 
 
 [^6]: Forbes, 2026.
 
-[^7]: Wikipedia contributors, n.d.; SPLC, 2019.
+[^7]: Klion, D. (2025, March 10). The cruel world according to Stephen Miller. *The Nation* (Miller "was taking direct inspiration from Jean Raspail's novel *The Camp of the Saints*"); SPLC, 2019, for the links sent to *Breitbart* editors.
 
 [^8]: SPLC, 2019.
 

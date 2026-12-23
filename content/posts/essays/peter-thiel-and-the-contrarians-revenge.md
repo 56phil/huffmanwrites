@@ -92,7 +92,7 @@ The most accurate epitaph for his career to date is this: **Peter Thiel is a man
 
 ## References
 
-[^1]: Wikipedia contributors. (n.d.). *Peter Thiel*. In Wikipedia. Retrieved July 28, 2026, from https://en.wikipedia.org/wiki/Peter_Thiel
+[^1]: Walsh, J. (2013). Peter Thiel. *Research Starters: Biography*, EBSCO. "Born on October 11, 1967, in Frankfurt, Germany, he moved to California with his family as a child and later graduated from Stanford University with a degree in philosophy"; he "then earned a Juris Doctor from Stanford Law School in 1992." https://www.ebsco.com/research-starters/biography/peter-thiel/
 
 [^2]: Ibid.
 
@@ -100,18 +100,18 @@ The most accurate epitaph for his career to date is this: **Peter Thiel is a man
 
 [^4]: Thiel, P. (2009). The education of a libertarian. *Cato Unbound*. https://www.cato-unbound.org/2009/04/13/peter-thiel/education-libertarian
 
-[^5]: Thiel, P. (2009). The education of a libertarian. *Cato Unbound*. Cited in: Wikipedia contributors, n.d.
+[^5]: Thiel, P. (2009). The education of a libertarian. *Cato Unbound*. "I no longer believe that freedom and democracy are compatible." https://www.cato-unbound.org/2009/04/13/peter-thiel/education-libertarian
 
-[^6]: Wikipedia contributors, n.d.; Bacqué, R., Leloup, D., & Piquard, A. (2025, July 22). Peter Thiel, the libertarian billionaire waging war on government. *Le Monde*. <https://www.lemonde.fr/en/summer-reads/article/2025/07/22/peter-thiel-the-libertarian-billionaire-waging-war-on-government_6743617_183.html>; Sutton, M. A. (2025, October 13). The antichrist has long haunted American politics. Now it's rearing its head again. *The Guardian*. https://www.theguardian.com/commentisfree/2025/oct/13/antichrist-peter-thiel-michigan
+[^6]: Bacqué, R., Leloup, D., & Piquard, A. (2025, July 22). Peter Thiel, the libertarian billionaire waging war on government. *Le Monde*. <https://www.lemonde.fr/en/summer-reads/article/2025/07/22/peter-thiel-the-libertarian-billionaire-waging-war-on-government_6743617_183.html>; Sutton, M. A. (2025, October 13). The antichrist has long haunted American politics. Now it's rearing its head again. *The Guardian*. https://www.theguardian.com/commentisfree/2025/oct/13/antichrist-peter-thiel-michigan
 
 [^7]: Holiday, R. (2018). *Conspiracy: Peter Thiel, Hulk Hogan, Gawker, and the anatomy of intrigue*. Penguin Books.
 
-[^8]: Wikipedia contributors, n.d.
+[^8]: Walsh, J. (2013). Peter Thiel. *Research Starters: Biography*, EBSCO. Palantir, co-founded in 2003, "later received funding from In-Q-Tel, the Central Intelligence Agency's investment arm," and sells data-analysis software to intelligence, defense, and law-enforcement customers. https://www.ebsco.com/research-starters/biography/peter-thiel/
 
-[^9]: Wikipedia contributors. René Girard. *Wikipedia*. https://en.wikipedia.org/wiki/Ren%C3%A9_Girard ; and Wikipedia contributors. Peter Thiel. *Wikipedia*. https://en.wikipedia.org/wiki/Peter_Thiel (documenting that Thiel studied under Girard at Stanford and that mimetic theory influenced him). Note: an earlier draft cited a *New Republic* article titled "Peter Thiel on the dangers of mimetic desire"; no such article could be located, and the URL used for it resolved to an unrelated piece on campus consent laws. It has been removed rather than guessed at.
+[^9]: Walsh, J. (2013). Peter Thiel. *Research Starters: Biography*, EBSCO. "While at Stanford, Thiel met René Girard, whose mimetic theory influenced him"; the same biography describes his investments as "inspired by ... the philosophy of René Girard, whom he had met at Stanford." https://www.ebsco.com/research-starters/biography/peter-thiel/. Note: an earlier draft cited a *New Republic* article titled "Peter Thiel on the dangers of mimetic desire"; no such article could be located, and the URL used for it resolved to an unrelated piece on campus consent laws. It has been removed rather than guessed at.
 
 [^10]: Niskanen Center. (2017, August 24). Peter Thiel's plan to become CEO of America. https://www.niskanencenter.org/peter-thiels-plan-become-ceo-america/
 
-[^11]: Farooq, U., Blaw, & McDonald, M. D. (2025, February 13). A libertarian island dream in Honduras is now an $11 billion nightmare. *Bloomberg*. Cited in Wikipedia contributors, n.d.
+[^11]: Farooq, U., Blaw, & McDonald, M. D. (2025, February 13). A libertarian island dream in Honduras is now an $11 billion nightmare. *Bloomberg Businessweek*.
 
 *PRH | [huffmanwrites.org](https://www.huffmanwrites.org) | © Philip Huffman*

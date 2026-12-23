@@ -68,7 +68,7 @@ Look at what each of them paid.
 
 **George W. Norris** broke the autocratic power of Speaker Joseph Cannon in 1910 by moving to strip the Speaker of his control over the Rules Committee. The resolution carried 182 to 160 and cost him every favor the Republican leadership had extended him. "I would rather go down to my political grave with a clear conscience," he said, "than ride in the chariot of victory" ([*Profiles in Courage*, ch. VIII](#sources)).
 
-**Robert A. Taft** stood up in 1946, six days after the Nuremberg executions, and called the trials victor's justice under ex post facto law: "the hanging of the eleven men convicted will be a blot on the American record, which we shall long regret" ([Taft, 2026](#sources)).
+**Robert A. Taft** stood up in October 1946, ten days before the Nuremberg executions, and called the trials victor's justice under ex post facto law: "the hanging of the eleven men convicted will be a blot on the American record which we shall long regret" ([Kennedy, 1956](#sources)).
 
 Eight men, eight careers, six of them destroyed. Adams resigned. Webster lost his base. Benton lost his seat. Houston was removed. Norris was stripped of patronage. Ross was ruined. That is the ledger. In every case the cost is the office itself, and in every case they paid it.
 
@@ -181,6 +181,6 @@ Not at all. He is not the kind of man that building was built to remember, and t
 - U.S. Senate. (2026a). "Speech Costs Senator His Seat" (Webster, Seventh of March): [senate.gov](https://www.senate.gov/artandhistory/history/minute/Speech_Costs_Senator_His_Seat.htm).
 - U.S. Senate. (2026b). "Joseph R. McCarthy Censure Case" and the censure table, condemning McCarthy 67 to 22 on December 2, 1954: [senate.gov](https://www.senate.gov/about/powers-procedures/censure.htm).
 - U.S. Senate Historical Office. (2026c). "The Famous Five" (the 1959 committee chaired by Senator Kennedy): [senate.gov](https://www.senate.gov/about/historic-buildings-spaces/rooms/reception-room-famous-five.htm).
-- Taft, Robert A. "Equal Justice Under Law," Kenyon College, October 5, 1946. Quotation and context: [Wikipedia, *Robert A. Taft*](https://en.wikipedia.org/wiki/Robert_A._Taft).
+- Kennedy, John F. (1956). *Profiles in Courage*, the chapter on Robert A. Taft, quoting his address "Equal Justice Under Law" at Kenyon College, October 6, 1946, ten days before the Nuremberg executions: [fadedpage.com](https://www.fadedpage.com/books/20220864/20220864.txt).
 
 *PRH | [huffmanwrites.org](https://www.huffmanwrites.org) | © Philip Huffman*

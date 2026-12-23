@@ -13593,10 +13593,13 @@ class TestPrimarySources(unittest.TestCase):
         self.assertEqual(rc, 0, out)
 
     def test_every_baseline_reason_is_a_known_shape(self):
+        # The list is empty by design: all 79 pre-rule citations were re-sourced
+        # on 23DEC26. An entry is permitted only in one of the two named shapes,
+        # so this test guards the shape of a future exception rather than the
+        # emptiness of the file.
         rows = [l.split("\t") for l in
                 (SCRIPTS / "primary-source-baseline.txt").read_text(encoding="utf-8").splitlines()
                 if l.strip() and not l.startswith("#")]
-        self.assertTrue(rows, "the baseline is empty; the ratchet would fail every file")
         for row in rows:
             self.assertEqual(len(row), 3, row)
             self.assertIn(row[2].strip(), self.cps.REASONS, row)

@@ -86,7 +86,7 @@ The most accurate epitaph for his career to date is this: **Mike Johnson is a ma
 
 ## Notes
 
-[^1]: Wikipedia contributors. (n.d.). *Mike Johnson*. In Wikipedia. Retrieved July 28, 2026, from https://en.wikipedia.org/wiki/Mike_Johnson
+[^1]: Office of the Speaker, U.S. House of Representatives. (n.d.). [*About Mike Johnson*](https://mikejohnson.house.gov/about). "His Juris Doctorate from the Paul M. Hebert Law Center at Louisiana State University in 1998."
 
 [^2]: Kranish, M., & Stanley-Becker, I. (2023, November 4). How Speaker Mike Johnson's plans for a Christian law school unraveled. *The Washington Post*. <https://www.washingtonpost.com/politics/2023/11/04/mike-johnson-law-school-louisiana-college-shreveport/>; Slodysko, B. (2023, October 31). House Speaker Mike Johnson was once the dean of a Christian law school. It never opened its doors. *Associated Press*. https://apnews.com/article/mike-johnson-house-speaker-2d1a3399e8fe61bf0619d66ba29a1520
 

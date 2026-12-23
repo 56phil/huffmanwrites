@@ -15,7 +15,7 @@ tags:
   - essays
 ---
 
-The National Emergencies Act of 1976 was supposed to be a leash. Congress, alarmed by four decades of unexamined emergency powers, required that every future declaration name its statutory basis, be reported to Congress, and lapse automatically unless renewed each year.[^1] Fifty years later, the leash has stretched into something closer to a routine: as of late October 2025, 48 national emergencies were active in the United States, and President Trump was responsible for 11 of them.[^2] By the end of August 2026, the number of new declarations from his second term alone had reached twelve, with two more carried over from his first term still on the books.[^3]
+The National Emergencies Act of 1976 was supposed to be a leash. Congress, alarmed by four decades of unexamined emergency powers, required that every future declaration name its statutory basis, be reported to Congress, and lapse automatically unless renewed each year.[^1] Fifty years later, the leash has stretched into something closer to a routine: as of late October 2025, 48 national emergencies were active in the United States, and President Trump was responsible for 11 of them.[^2] By the end of August 2026, the number of new declarations from his second term alone had reached twelve, counted below by executive order.[^3]
 
 This article evaluates each of those twelve declarations: what it authorized, whether it was challenged in court, and where that challenge stands as of August 31, 2026. The record is lopsided in a revealing way. The emergencies used as vehicles for tariffs were struck down by the Supreme Court in the most significant separation-of-powers decision of the decade. The emergencies used as vehicles for sanctions, designations, and regulatory authority have mostly survived, or are still working their way through the courts. And in nearly every case, the declaration itself has outlived the action that made it controversial.
 
@@ -118,11 +118,11 @@ Fourth, the legal status of each declaration tracks its function. Tariff emergen
 
 [^2]: Mesa, J. (2025, October 27). Full list of national emergencies signed by Trump and in effect. *Newsweek*. https://www.newsweek.com/donald-trump-national-emergencies-how-many-10946698
 
-[^3]: Wikipedia contributors. (n.d.). List of national emergencies in the United States. In *Wikipedia*. Retrieved August 2026. https://en.wikipedia.org/wiki/List_of_national_emergencies_in_the_United_States
+[^3]: Brennan Center for Justice. (2019; updated 2026, December 3). *Declared national emergencies under the National Emergencies Act* [Running list]. https://www.brennancenter.org/our-work/research-reports/declared-national-emergencies-under-national-emergencies-act. The tracker keeps a running table; at its last count, dated December 3, 2026, it recorded 51 declared national emergencies in effect. The twelve declarations this article counts are enumerated below by executive order, each dated to its own issuance.
 
 [^4]: International Emergency Economic Powers Act, 50 U.S.C. §§ 1701–1706 (1977). https://www.govinfo.gov/content/pkg/USCODE-2023-title50/html/USCODE-2023-title50-chap35.htm
 
-[^5]: Wikipedia contributors. (n.d.). National Emergency Concerning the Southern Border of the United States. In *Wikipedia*. Retrieved August 2026. https://en.wikipedia.org/wiki/National_Emergency_Concerning_the_Southern_Border_of_the_United_States
+[^5]: Allyn, B. (2019, June 28). Judge rules against switching military funds to border wall construction. *NPR*. https://www.npr.org/2019/06/28/737236244/federal-judge-rules-against-border-wall-construction-with-military-funds. The suit turned on the transfer of appropriated military-construction funds, not on whether the emergency was real.
 
 [^6]: *Learning Resources, Inc. v. Trump*, 607 U.S. 229 (2026) (No. 24-1287). https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf
 

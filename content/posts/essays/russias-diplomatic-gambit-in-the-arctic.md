@@ -46,7 +46,7 @@ That's the accurate version of Russia's Arctic gambit, and it's a smaller story 
 
 [^10]: Ibid.
 
-[^11]: Wikipedia contributors. (n.d.). *Arktika 2007*. In Wikipedia. Retrieved August 2026. https://en.wikipedia.org/wiki/Arktika_2007
+[^11]: BBC News. (2007, August 2). [*Russia plants flag under N Pole*](http://news.bbc.co.uk/2/hi/europe/6927395.stm): the Mir-I and Mir-II descended 4,200 metres below the North Pole and left a titanium Russian flag on the seabed "to further Moscow's claims to the Arctic," the expedition having set out "in search of geological evidence to back up Moscow's claims to the resource-rich Arctic seabed."
 
 [^12]: War on the Rocks. (2023, May). Russia's gains in the great Arctic race. https://warontherocks.com/2023/05/russias-gains-in-the-great-arctic-race/
 

@@ -16,23 +16,23 @@ While the bulk of the “No Kings” protests unfolded across the United States,
 
  ### 🌍 Global Participation
 
- The protest coalition behind No Kings, led in the U.S. by Indivisible and the 50501 Movement, also mobilized international chapters and diaspora groups under alternate banners such as “No Tyrants” or “No Dictators” when the word “Kings” ran the risk of confusing anti-monarchic protest abroad. ([Wikipedia](https://en.wikipedia.org/wiki/No_Kings_protests_%28June_2025%29?utm_source=chatgpt.com))
+ The coalition behind No Kings, led in the United States by Indivisible and the 50501 Movement and numbering some 200 organizations, also organized abroad. Where “Kings” would have read as a jab at a constitutional monarch, the overseas chapters and Democrats Abroad staged the day under “No Tyrants” or “No Dictators” instead. ([El País](https://english.elpais.com/usa/2025-10-17/no-kings-protests-against-trump-on-october-18-what-you-need-to-know.html); [World Socialist Web Site](https://www.wsws.org/en/articles/2025/10/18/lbja-o18.html))
 
  For example:
 
  
- - In Canada, demonstrators gathered in Vancouver, and in Ottawa marched in front of the U.S. embassy under the name “No Tyrants.” ([Wikipedia](https://en.wikipedia.org/wiki/No_Kings_protests_%28June_2025%29?utm_source=chatgpt.com))
- - Mexico City saw hundreds convene at Plaza Luis Cabrera in Colonia Roma before moving to the U.S. Embassy on Paseo de la Reforma, protesting U.S. immigration and deportation policies. ([Wikipedia](https://en.wikipedia.org/wiki/No_Kings_protests_%28June_2025%29?utm_source=chatgpt.com))
- - In Europe, events took place in Brussels (Belgium), Prague (Czechia), Oslo (Norway), Lisbon (Portugal), Stockholm and Malmö (Sweden) — often under the “No Dictators” or “No Tyrants” name to avoid monarchy-related ambiguity. ([Wikipedia](https://en.wikipedia.org/wiki/No_Kings_protests_%28June_2025%29?utm_source=chatgpt.com))
- - Thousands in Japanese cities, including Shibuya in Tokyo, joined the day-of-action under the shorthand “No Crowns! No Kings!” organized by Democrats Abroad and local expatriate networks. ([Wikipedia](https://en.wikipedia.org/wiki/No_Kings_protests_%28June_2025%29?utm_source=chatgpt.com))
+ - In Canada, several thousand people rallied in Toronto, Montreal, Ottawa and Vancouver, under the “No Tyrants” name. ([World Socialist Web Site](https://www.wsws.org/en/articles/2025/10/18/lbja-o18.html))
+- In Mexico City, hundreds gathered in front of the U.S. embassy on Paseo de la Reforma, convened by Democrats Abroad and joined by Mexican and Latin American residents protesting the immigration crackdown. ([IMER Noticias](https://noticias.imer.mx/blog/miles-participan-en-la-marcha-no-kings-contra-trump-en-eu-y-cdmx/))
+- In Europe there were demonstrations in Berlin, Madrid and Rome, and several hundred people gathered outside the U.S. embassy in London. ([BBC News](https://www.bbc.co.uk/news/articles/c93xgyp1zv4o)) Events were also reported in Prague, Portugal and Sweden. ([Newsweek](https://www.newsweek.com/protesters-flood-streets-for-no-kings-demonstrations-worldwide-10900789))
+- In Tokyo, about 200 people joined a “No Tyrants” rally organized by Democrats Abroad Japan in Shinjuku. That was the October event; the “No Crowns! No Kings!” gathering in Shibuya had been the June one. ([Getty Images](https://www.gettyimages.es/detail/fotograf%C3%ADa-de-noticias/man-seen-dressed-in-an-inflatable-frog-suit-to-fotograf%C3%ADa-de-noticias/2241557900); [Democrats Abroad Japan](https://www.democratsabroad.org/sarajean/20251018))
  
  ### 🔎 Motivations Beyond Borders
 
- International participation was driven by a mix of diaspora concerns and global solidarity. Many U.S. citizens abroad joined the rallies to protest policies such as mass deportations, national guard deployments, and what they described as a slide toward executive authoritarianism in Washington. In host countries, participants connected these U.S. developments to global concerns about strongman politics, erosion of democratic checks, and the rights of migrants and minorities. ([The Guardian](https://www.theguardian.com/us-news/2025/oct/17/no-kings-protests-millions-trump?utm_source=chatgpt.com))
+ International participation was driven by a mix of diaspora concerns and global solidarity. Many U.S. citizens abroad joined the rallies to protest policies such as mass deportations, national guard deployments, and what they described as a slide toward executive authoritarianism in Washington. In host countries, participants connected these U.S. developments to global concerns about strongman politics, erosion of democratic checks, and the rights of migrants and minorities. ([IMER Noticias](https://noticias.imer.mx/blog/miles-participan-en-la-marcha-no-kings-contra-trump-en-eu-y-cdmx/); [World Socialist Web Site](https://www.wsws.org/en/articles/2025/10/18/lbja-o18.html))
 
  ### 🧭 Style and Symbolism
 
- The protests abroad mirrored the U.S. tone: mixing serious political rhetoric with creative and festive visuals. Protesters wore costumes, used banners referencing crowns, thrones and kings, and chanted slogans such as *“No kings. No Crowns. We will not bow down.”* ([PBS](https://www.pbs.org/newshour/politics/protesters-gather-across-the-u-s-at-nationwide-anti-trump-no-kings-rallies?utm_source=chatgpt.com)) In many places, the alternative naming (“No Dictators”) allowed the movement to adapt to local contexts (especially in monarchies) while preserving the core message: resistance against consolidation of power. ([Wikipedia](https://en.wikipedia.org/wiki/No_Kings_protests_%28June_2025%29?utm_source=chatgpt.com))
+ Abroad, the protests borrowed the American tone rather than copying it. Outside the U.S. embassy in London, a placard read “No Tyrants! No Kings! Democracy for all,” and in France one read “America, let’s do 1789 France.” ([World Socialist Web Site](https://www.wsws.org/en/articles/2025/10/18/lbja-o18.html))
 
  ### 🧩 The Bigger Picture
 
@@ -40,7 +40,7 @@ While the bulk of the “No Kings” protests unfolded across the United States,
 
   - **Transnational solidarity**: Even when a protest centers on U.S. politics, diasporas and global citizens see echoes of their own struggles in it.
  - **Symbolic export of protest culture**: The No Kings movement leveraged global networks to signal that concerns over democratic backsliding are not simply domestic to the U.S.
-  ### ✅ Early Outcomes &amp; Questions
+  ### ✅ Early Outcomes and Questions
 
  Though turnout abroad was smaller than in large U.S. cities, organizers believe the international presence amplifies the movement’s legitimacy and reach. One unintended benefit: media coverage abroad often depicted U.S.-style protest rather than local dissent, offering a different lens on American politics.
 
@@ -48,11 +48,9 @@ While the bulk of the “No Kings” protests unfolded across the United States,
 
  
 ---
- Would you like me to send a **sidebar table** summarizing the known international protest counts and countries (where available) for quick reference in your digest?
 
- 
- - [lemonde.fr](https://www.lemonde.fr/en/international/article/2025/10/19/joyful-and-massive-no-kings-protests-against-trump-reveal-a-sense-of-powerlessness_6746569_4.html?utm_source=chatgpt.com)
- - [vanityfair.com](https://www.vanityfair.com/news/story/second-no-kings-protest-october-donald-trump-march-demonstration?utm_source=chatgpt.com)
- - [politico.com](https://www.politico.com/news/2025/10/19/johnson-no-kings-criticism-marxism-00614921?utm_source=chatgpt.com)
+ - [Le Monde, “Joyful and massive: No Kings protests against Trump reveal a sense of powerlessness”](https://www.lemonde.fr/en/international/article/2025/10/19/joyful-and-massive-no-kings-protests-against-trump-reveal-a-sense-of-powerlessness_6746569_4.html)
+ - [Vanity Fair, “Fox Teases Trump’s ‘King’ Response After Record-Breaking No Kings Turnout”](https://www.vanityfair.com/news/story/second-no-kings-protest-october-donald-trump-march-demonstration)
+ - [Politico, “Speaker Johnson doubles down on ‘No Kings’ criticism following demonstrations nationwide”](https://www.politico.com/news/2025/10/19/johnson-no-kings-criticism-marxism-00614921)
 
 *PRH | [huffmanwrites.org](https://www.huffmanwrites.org) | © Philip Huffman*

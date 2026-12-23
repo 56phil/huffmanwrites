@@ -126,7 +126,7 @@ None of it is guaranteed by anything more than the text, and the text is thinner
 - Electoral Count Reform Act of 2022, Pub. L. No. 117-328 (div. P, tit. III). [*Sen. Collins summary*](https://www.collins.senate.gov/imo/media/doc/one_pager_on_electoral_count_reform_act_of_2022.pdf).
 - Moore v. Harper, 600 U.S. 1 (2023). [*Supreme Court opinion*](https://www.supremecourt.gov/opinions/22pdf/21-1271_3f14.pdf).
 - Powell v. McCormack, 395 U.S. 486 (1969). [*Supreme Court opinion*](https://www.law.cornell.edu/supremecourt/text/395/486).
-- Trump v. Anderson, 601 U.S. 100 (2024). [*Case summary*](https://en.wikipedia.org/wiki/Trump_v._Anderson).
+- Trump v. Anderson, 601 U.S. 100 (2024). [*Supreme Court opinion*](https://www.supremecourt.gov/opinions/23pdf/23-719_19m2.pdf).
 - U.S. Const. art. I, §§2, 3, 4, 5; art. II, §1; amends. XII, XIV, XV, XVII, XIX, XX, XXII, XXIII, XXIV, XXVI. [*National Archives*](https://www.archives.gov/founding-docs/constitution-transcript).
 - 3 U.S.C. §1; 2 U.S.C. §§1, 7. [*Uniform election day statutes*](https://uscode.house.gov/).
 

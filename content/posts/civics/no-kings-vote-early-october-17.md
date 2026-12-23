@@ -65,7 +65,7 @@ The throne stays empty only if the ballot is filled.
 
 ## Notes
 
-[^1]: Britannica, "[No Kings protests](https://www.britannica.com/event/No-Kings-protests)": three demonstrations, June 2025, October 2025, and March 28, 2026, "mainly held in the United States, opposing the actions and policies of the second Trump administration" (per [Wikipedia](https://en.wikipedia.org/wiki/No_Kings_protests), same series).
+[^1]: Britannica, "[No Kings protests](https://www.britannica.com/event/No-Kings-protests)": three demonstrations, June 14, 2025, October 18, 2025, and March 28, 2026, "mainly concentrated in the United States," organized "to protest the policies and actions of U.S. Pres. Donald Trump during his second term."
 [^2]: USA Today, "[No Kings group pivots to mass voter turnout events](https://www.usatoday.com/story/news/politics/2026/09/08/no-kings-group-pivots-to-mass-voter-turnout-events/91609205007/)", September 8, 2026: March event covered all 50 states and every congressional district; coalition list; early voting open in more than half of states by October 17; swing-state trainings; Levin quotes; White House response.
 [^3]: Public Citizen, "[No Kings Coalition Sets Nationwide Early Voting Day of Action for October 17](https://www.citizen.org/news/no-kings-coalition-sets-nationwide-early-voting-day-of-action-for-october-17/)", September 8, 2026: coalition, quotes, nonpartisan and nonviolence commitment, interactive map at NoKings.org.
 [^4]: No Kings, "[October 17: The Next No Kings Day of Action Is Here](https://nokingsnational.com/p/october-17-the-next-no-kings-day)", September 8, 2026: hyper-local event format, election protection, 866-OUR-VOTE, September 10 national kickoff call.

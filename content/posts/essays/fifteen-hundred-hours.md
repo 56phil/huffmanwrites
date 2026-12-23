@@ -57,7 +57,7 @@ It is judged here. By us. That is the whole remainder of the system.
 
 It would be satisfying to file this under stupidity and close the drawer. The frame has one problem, which is the résumé.
 
-Eric Schmitt graduated from DeSmet Jesuit High School and from Truman State University, and earned his law degree at Saint Louis University. He was admitted to the Missouri bar in 2000 and practiced as a partner at Lathrop & Gage. He served in the Missouri Senate, then as state treasurer, then as attorney general of Missouri, and in 2022 he won a Senate seat with 55.4 percent of the vote ([Wikipedia contributors, 2026](#sources)). A man who has passed a state bar examination has demonstrated more instruction in state law than the ten hours the cosmetologist must take, and has faced a harder examination for it.
+Eric Schmitt graduated from DeSmet Jesuit High School and from Truman State University, and earned his law degree at Saint Louis University. He was admitted to the Missouri bar in 2000 and practiced as a partner at Lathrop & Gage. He served in the Missouri Senate, then as state treasurer, then as attorney general of Missouri, and in 2022 he won a Senate seat with 55.4 percent of the vote ([Schmitt Senate office, 2026](#sources); [Missouri Times, 2018](#sources); [Missouri Secretary of State, 2022](#sources)). A man who has passed a state bar examination has demonstrated more instruction in state law than the ten hours the cosmetologist must take, and has faced a harder examination for it.
 
 Which means the failure was not a shortage of intelligence. It was a shortage of something cheaper, more common, and entirely within his control: verification before accusation.
 
@@ -109,6 +109,8 @@ The examination is open, and it does not run on the senator's schedule. Schmitt'
 - [*Powell v. McCormack*, 1969](https://supreme.justia.com/cases/federal/us/395/486/). *Powell v. McCormack*, 395 U.S. 486 (1969).
 - [*U.S. Term Limits, Inc. v. Thornton*, 1995](https://supreme.justia.com/cases/federal/us/514/779/). *U.S. Term Limits, Inc. v. Thornton*, 514 U.S. 779 (1995).
 - [U.S. Senate, 2026](https://www.senate.gov/about/origins-foundations/senate-and-constitution/constitution.htm). "Constitution of the United States," Art. I, § 3, cl. 3 (the qualifications for Senator). United States Senate.
-- [Wikipedia contributors, 2026](https://en.wikipedia.org/wiki/Eric_Schmitt). "Eric Schmitt," Wikipedia, retrieved September 30, 2026.
+- [Missouri Secretary of State, 2022](https://www.sos.mo.gov/CMSImages/ElectionResultsStatistics/ActualResults-November82022.pdf). *Official results, general election November 8, 2022*: Eric Schmitt, 1,146,966 votes of 2,069,130 cast for United States Senator.
+- [Missouri Times, 2018](https://themissouritimes.com/parson-appoints-schmitt-as-next-attorney-general/). "Parson appoints Schmitt as next Attorney General," The Missouri Times, November 13, 2018: admitted to the Missouri bar in 2000; partner at Lathrop & Gage in Clayton.
+- [Schmitt Senate office, 2026](https://www.schmitt.senate.gov/about/). "About," Office of U.S. Senator Eric Schmitt: De Smet Jesuit High School, Truman State University, Saint Louis University law degree, Missouri Senate, state treasurer, attorney general.
 
 *PRH | [huffmanwrites.org](https://www.huffmanwrites.org) | © Philip Huffman*

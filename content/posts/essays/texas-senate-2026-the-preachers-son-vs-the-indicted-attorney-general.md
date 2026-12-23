@@ -34,7 +34,7 @@ He won the Democratic Senate primary on March 3, 2026, defeating U.S. Representa
 
 ### Ken Paxton (R)
 
-Warren Kenneth Paxton Jr. is 63 years old, a lawyer who has spent his entire adult life in Texas politics, and the current Attorney General of Texas. He was born in Minot, North Dakota, in 1962, earned a B.A. and J.D. from Baylor University, served in the Texas House from 2003 to 2013, the Texas Senate from 2013 to 2015, and has been Attorney General since January 2015.[^10]
+Warren Kenneth Paxton Jr. is 63 years old, a lawyer who has spent his entire adult life in Texas politics, and the current Attorney General of Texas. He was born in Minot, North Dakota, in 1962, earned a B.A. from Baylor University and a law degree from the University of Virginia, served in the Texas House from 2003 to 2013, the Texas Senate from 2013 to 2015, and has been Attorney General since January 2015.[^10]
 
 Paxton's tenure as Attorney General has been defined by two things: aggressive litigation against Democratic administrations and an endless cascade of personal legal troubles.
 
@@ -70,7 +70,7 @@ Paxton is 63. His political career began before Talarico was born. He speaks the
 
 ## III. The Race: Why It's Competitive
 
-Texas hasn't elected a Democratic senator since Lloyd Bentsen in 1988. The state has trended slightly bluer in recent cycles (Beto O'Rourke came within 2.6 points of Ted Cruz in 2018, and Joe Biden lost Texas by only 5.6 points in 2020) but it remains a Republican stronghold at the statewide level.[^21] So why is this race a toss-up?
+Texas hasn't elected a Democratic senator since Lloyd Bentsen in 1988. The state has trended slightly bluer in recent cycles (Beto O'Rourke came within 2.6 points of Ted Cruz in 2018, and Joe Biden lost Texas by only 5.6 points in 2020) but it remains a Republican stronghold at the statewide level. So why is this race a toss-up?
 
 **First: Paxton's negatives are astronomical.** The July 2026 Texas Public Opinion Research poll found Talarico with a +12 net favorability rating and Paxton with a -13 rating, the worst of any figure tested.[^22] Nearly every Texas voter knows who Paxton is, and a significant portion of them do not like what they see. The impeachment, the indictment, the divorce, the plea deal: these are not obscure scandals. They are the defining features of Paxton's public persona.
 
@@ -100,7 +100,7 @@ Texas Republicans had a choice. They could have renominated John Cornyn, a conve
 
 ## References
 
-[^1]: Wikipedia contributors. (n.d.). *James Talarico*. In Wikipedia. Retrieved July 28, 2026, from https://en.wikipedia.org/wiki/James_Talarico
+[^1]: Talarico for Texas. (n.d.). Meet James Talarico. https://jamestalarico.com/meet-james-talarico/ ; Texas House of Representatives. Rep. Talarico, James (District 50). https://house.texas.gov/members/50
 
 [^2]: Talarico campaign website. (n.d.). Meet James Talarico. https://jamestalarico.com/meet-james-talarico/
 
@@ -118,7 +118,7 @@ Texas Republicans had a choice. They could have renominated John Cornyn, a conve
 
 [^9]: Birenbaum, G. (2026, April 15). James Talarico raises record-breaking $27 million in 2026. *Texas Tribune*. https://www.texastribune.org/2026/04/15/james-talarico-texas-senate-democrat-fundraising-27-million/
 
-[^10]: Wikipedia contributors. (n.d.). *Ken Paxton*. In Wikipedia. Retrieved July 28, 2026, from https://en.wikipedia.org/wiki/Ken_Paxton
+[^10]: Office of the Attorney General of Texas. (n.d.). About the Attorney General. https://www.texasattorneygeneral.gov/about-office. The office's biography gives him a B.A. in psychology and an M.B.A. from Baylor University and a law degree from the University of Virginia School of Law.
 
 [^11]: Weber, P. J., & Lozano, J. A. (2023, September 17). Texas AG Ken Paxton is back on job after acquittal but Republicans aren't done attacking each other. *AP News*. https://apnews.com/article/ken-paxton-impeachment-acquitted-texas-2b2fae98e0552b4e1da554c0752b9ddd
 
@@ -130,7 +130,7 @@ Texas Republicans had a choice. They could have renominated John Cornyn, a conve
 
 [^15]: 19th News. (2026, July). Why everyone will bring Ken Paxton's abortion record up in his Senate race. https://19thnews.org/2026/07/ken-paxton-abortion-views-texas-senate-race/
 
-[^16]: Wikipedia contributors. (n.d.). *2026 United States Senate election in Texas*. In Wikipedia. Retrieved July 28, 2026, from https://en.wikipedia.org/wiki/2026_United_States_Senate_election_in_Texas
+[^16]: Birenbaum, G. (2026, May 26). Ken Paxton defeats John Cornyn in Texas U.S. Senate GOP runoff. *The Texas Tribune*. https://www.texastribune.org/2026/05/26/texas-john-cornyn-ken-paxton-us-senate-republican-primary-runoff/
 
 [^17]: Ballotpedia. (n.d.). United States Senate election in Texas, 2026. https://ballotpedia.org/United_States_Senate_election_in_Texas,_2026
 
@@ -139,8 +139,6 @@ Texas Republicans had a choice. They could have renominated John Cornyn, a conve
 [^19]: Talarico, J. (2023, October 22). James Talarico delivers sermon against Christian nationalism [Video]. YouTube. https://www.youtube.com/watch?v=Blph_2RSBno
 
 [^20]: Schneider, M. (2026, February 18). Stephen Colbert's unaired James Talarico interview hits 7.3 million YouTube views and results in $2.5 million raised. *Variety*. https://variety.com/2026/tv/news/stephen-colbert-james-talarico-interview-youtube-views-1236666068/
-
-[^21]: Wikipedia contributors, n.d.
 
 [^22]: Texas Public Opinion Research. (2026, July 28). New poll: James Talarico's lead over Ken Paxton widens in Texas Senate general election. https://texaspublicopinionresearch.substack.com/p/new-poll-james-talaricos-lead-over
 

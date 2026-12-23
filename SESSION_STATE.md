@@ -12,6 +12,25 @@
 
 ---
 
+### Content — 23DEC26 — The Wikipedia sweep: 79 citations re-sourced, six published errors found
+
+**The debt the rule recorded was paid the same afternoon.** 28 files and 79 encyclopedia citations went to zero, and the three files carrying `?utm_source=chatgpt.com` (37 links) were cleaned and re-verified. 30 pieces changed, net +992 words: prose shrank where a claim could not be supported, and the citation apparatus grew, because a primary document is cited with its author, date and title.
+
+- **How it was done:** four parallel workers, each with a fixed rule, a slice of the inventory, and the same acceptance bar — `check-primary-sources.py --file` at zero, `check-links --online --titles --file` with no dead link and no title mismatch, em-dashes within the limit, zero sentence-final prepositions. Every URL written was fetched and the claim read in it; where nothing fetchable carried a claim, the claim went with the citation.
+- **The errors this found in published pieces, which is the argument for the rule stronger than any policy sentence:**
+  - `i-am-proud-to-have-tds.md` quoted the president misspelling "Syndrome" as "Syndrom" and built three sentences on it. Every transcription of the post reads "Syndrome". The quotation and the paragraph are gone.
+  - `what-courage-costs.md` dated Taft's Kenyon College speech "six days after the Nuremberg executions". Kennedy's own text places it ten days *before* ("In ten days the Nazi leaders were to be hanged"). Corrected.
+  - `stoic-saturday-a-different-part-to-play.md` gave Todd Blanche "a decade as a federal prosecutor". The Justice Department's biography says eight years.
+  - `what-would-carl-sagan-say.md` gave ozone recovery as "full by 2045". The UN-backed assessment says 2040 globally, 2045 over the Arctic, 2066 over the Antarctic. Restated.
+  - `the-danger-of-a-useless-president.md` and the TDS essay attributed the crown video to the March 2026 protest. It answered October 18, 2025. Dated and reattributed in both.
+  - `texas-senate-2026-…` had Paxton's law degree at Baylor. The Attorney General's own biography puts the J.D. at the University of Virginia.
+  - `giving-up-control.md` called Toni Morrison's jacket blurb a "review" of the novel. It is a blurb, and the note now says so.
+- **What was cut rather than resourced, and it is a real loss of detail:** 523 words from `the-delusion-and-the-danger.md` (the 476-applicant/4-approved vetting figures, the Taliban spokesman quotation, Mary Dyer's gallows words, the four-name execution list), the six-item TDS "patient list" down to Springsteen as the one verifiable case, the trade essay's automaker meeting, travel figures and S&P correction, and the AI essay's "more than 350 signatories". Each was a claim whose only support was an encyclopedia entry, and the rule says such a claim is not published. The arguments survive; the ornament did not.
+- **`scripts/primary-source-baseline.txt` is now empty**, with the history written into its header. The gate is unchanged and still runs in CI, `corpus-gates.sh` and the publishing tail; its one test that asserted the baseline was non-empty now guards the shape of a future exception instead, which is what a paid-off ratchet should test.
+- **Verification:** corpus `check-primary-sources --check` **0 citations over 491 files**; link sweep over all 30 changed files **0 dead, 0 wrong-title**; `check-emdashes --check` 0 over baseline; `check-prepositions --check` 114 recorded, none over; content frontmatter over 441 files; render integrity over 940 pages with 429 related blocks ranked; production build clean; **982 gate tests OK**.
+
+---
+
 ### Rules — 23DEC26 — Wikipedia is never the source a claim rests on
 
 **Philip: "Change the rules so that Wikipedia is not used as a primary source."** Written into `CLAUDE.md` beside the quotation rules, with the failure that prompted it recorded rather than summarised.

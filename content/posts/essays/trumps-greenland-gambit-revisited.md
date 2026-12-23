@@ -13,7 +13,7 @@ tags:
 
 Donald Trump didn't invent American interest in Greenland, but he did put it on billboards. In August 2019, after Denmark's prime minister called the idea of selling the island "absurd," he canceled a planned state visit and posted a meme of a gold Trump Tower Photoshopped into a Greenlandic coastal town, captioned "I promise not to do this to Greenland!"[^1] It read, at the time, as a punchline: the kind of story that gets a segment on late-night television and then quietly disappears. I wrote about it that way in the original version of this piece.
 
-It didn't disappear. Seven years later, "Greenland crisis" has its own Wikipedia entry, Denmark's prime minister has warned that an American attack on the island would mean "the end of NATO," and Trump spent a July 2026 NATO summit telling reporters the island "should be controlled by the United States, not by Denmark."[^2] What began as a meme has become the least-empty threat in American foreign policy. This is an update of the original piece: what's changed, what's held steady, and why the strategic case underneath all the noise was never really the point.
+It didn't disappear. Seven years later, Denmark's prime minister has warned that an American attack on the island would mean "the end of NATO," and Trump spent a July 2026 NATO summit telling reporters the island "should be controlled by the United States."[^2] What began as a meme has become the least-empty threat in American foreign policy. This is an update of the original piece: what's changed, what's held steady, and why the strategic case underneath all the noise was never really the point.
 
 ### The interest was always real
 
@@ -53,7 +53,7 @@ Real strategic interests (the radar at Pituffik, the minerals under Kvanefjeld, 
 
 [^1]: Togoh, I. (2019, August 21). Trump cancels Denmark visit in spat over sale of Greenland. *Forbes*. https://www.forbes.com/sites/isabeltogoh/2019/08/21/trump-cancels-denmark-visit-in-spat-over-sale-of-greenland/
 
-[^2]: Wikipedia contributors. (n.d.). *Greenland crisis*. In Wikipedia. Retrieved August 2026. <https://en.wikipedia.org/wiki/Greenland_crisis>; CNBC. (2026, July 7). Trump renews Greenland threats at NATO summit, says U.S. could remove troops from Europe. https://www.cnbc.com/2026/07/07/trump-nato-summit-greenland-us-troops-europe.html
+[^2]: CNBC. (2026, July 7). Trump renews Greenland threats at NATO summit, says U.S. could remove troops from Europe. https://www.cnbc.com/2026/07/07/trump-nato-summit-greenland-us-troops-europe.html; the island "should be controlled by the United States," Trump said on arriving at the NATO summit in Ankara.
 
 [^3]: Buckley Space Force Base. (n.d.). 12th Space Warning Squadron [Fact sheet]. https://www.buckley.spaceforce.mil/About-Us/Fact-Sheets/Article/2291701/12th-space-warning-squadron/
 
@@ -71,7 +71,7 @@ Real strategic interests (the radar at Pituffik, the minerals under Kvanefjeld, 
 
 [^10]: The Washington Post. (2026, January 8). Republicans push back on White House military threat toward Greenland. https://www.washingtonpost.com/politics/2026/01/08/republicans-trump-greenland/
 
-[^11]: Wikipedia contributors, n.d., *Greenland crisis*.
+[^11]: BBC News. (2026, January 22). [*Trump says "framework of a future deal" discussed on Greenland as he drops tariffs threat*](https://www.bbc.com/news/articles/cgezx40r7d7o): "We have formed the framework of a future deal with respect to Greenland and, in fact, the entire Arctic Region," Trump wrote, after ruling out military force.
 
 [^12]: Ibid.
 

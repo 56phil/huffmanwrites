@@ -86,7 +86,7 @@ First, Russia is not poor in the way the phrase implies. A country of 143 millio
 
 Second, the phrase understates the danger. A trailer park does not invade its neighbors, annex territory, or run influence operations across Europe and the United States. Russia does. The metaphor's condescension can become a strategic error. It encourages the belief that a declining country can be ignored, when a declining country with nuclear weapons and a grievance is the most dangerous kind there is.
 
-Third, the phrase is a Western artifact. It describes the relief of the observer, not the reality of the observed. The genre is old. In the 1980s the jibe at the Soviet Union was "Upper Volta with rockets," a poor West African country plus missiles. ([Wikipedia](https://en.wikipedia.org/wiki/Republic_of_Upper_Volta)) The family goes back further, to Alexander Herzen's nineteenth-century image of a Genghis Khan equipped with the telegraph. ([Russia in Global Affairs](https://globalaffairs.ru/articles/chingishan-s-telegrafom/)) Every generation of the phrase says the same thing: a poor country with first-rate weapons. The recurrence is the interesting fact. The gap is not new. What is new is how long it has lasted.
+Third, the phrase is a Western artifact. It describes the relief of the observer, not the reality of the observed. The genre is old. In the 1980s the jibe at the Soviet Union was "Upper Volta with rockets," a poor West African country plus missiles. The family goes back further, to Alexander Herzen's nineteenth-century image of a Genghis Khan equipped with the telegraph. ([Russia in Global Affairs](https://globalaffairs.ru/articles/chingishan-s-telegrafom/)) Every generation of the phrase says the same thing: a poor country with first-rate weapons. The recurrence is the interesting fact. The gap is not new. What is new is how long it has lasted.
 
 ## What the handover chose
 
@@ -124,7 +124,6 @@ So the phrase is not wrong. It is incomplete. Russia is a country that was hande
 - President of Russia. (2022, February 24). *Address by the President of the Russian Federation.* http://en.kremlin.ru/events/president/news/67843
 - World Bank. (2025). *Population, total, Russia.* https://data.worldbank.org/indicator/SP.POP.TOTL?locations=RU
 - BBC News. (2025, May). *Russia's oil and gas revenues.* https://www.bbc.com/news/articles/cdxk454kxz8o
-- Wikipedia. (2026). *Republic of Upper Volta.* https://en.wikipedia.org/wiki/Republic_of_Upper_Volta
 - Dushenko, K. (2021). From "Genghis Khan with the telegraph" to "Upper Volta with rockets." *Russia in Global Affairs.* https://globalaffairs.ru/articles/chingishan-s-telegrafom/
 
 *PRH | [huffmanwrites.org](https://www.huffmanwrites.org) | © Philip Huffman*

@@ -70,7 +70,7 @@ See you next Saturday. — Phil
 - The Guardian. (2026, September 24). [*EU says Trump's plan to ban US diesel exports would "negatively impact both sides"*](https://www.theguardian.com/business/2026/sep/24/eu-trump-diesel-export-ban-fuel-prices-europe).
 - Al Jazeera. (2026, September 20). [*Far left wins Berlin state election, far-right AfD in Germany's northeast*](https://www.aljazeera.com/news/2026/9/20/two-german-states-go-to-the-polls-after-far-right-gains).
 - The Guardian. (2026, September 20). [*Friedrich Merz vows to stay in office after CDU "disaster" in German state elections*](https://www.theguardian.com/world/2026/sep/20/friedrich-merz-chancellor-germany-state-elections-cdu-afd-linke-berlin).
-- Seat allocations for Mecklenburg-Vorpommern: [*2026 Mecklenburg-Vorpommern state election*](https://en.wikipedia.org/wiki/2026_Mecklenburg-Vorpommern_state_election) (71 seats; AfD 32, SPD 29, Left 5, Greens 5).
+- Seat allocations for Mecklenburg-Vorpommern: [*Landtagswahl 2026: Endgültiges amtliches Wahlergebnis steht fest*](https://www.landtag-mv.de/aktuelles/artikel/landtagswahl-2026-endgueltiges-amtliches-wahlergebnis-steht-fest), Landtag Mecklenburg-Vorpommern, October 1, 2026 (71 seats; AfD 32, SPD 29, Left 5, Greens 5).
 - CNBC. (2026, September 25). [*Trump, Xi wrap state visit spectacle over substance*](https://www.cnbc.com/2026/09/25/trump-xi-summit-takeaways.html).
 
 *PRH | [huffmanwrites.org](https://www.huffmanwrites.org) | © Philip Huffman*

@@ -22,7 +22,7 @@ tags:
 
 ## I. The "Stupid" Thesis: Why It Fails
 
-Elon Reeve Musk is, by any conventional metric, a brilliant man. Born in Pretoria, South Africa, in 1971, he emigrated to Canada in 1989 and earned bachelor's degrees in physics and economics from the University of Pennsylvania in 1997.[^1] He co-founded Zip2 in 1995, sold it for $307 million in 1999, co-founded X.com (which became PayPal), sold it for $1.5 billion in 2002, and used the proceeds to found SpaceX and invest in Tesla.[^2] He has built reusable rockets, mass-market electric vehicles, and a satellite internet constellation. He has demonstrated genuine engineering creativity and the capacity to manage technical complexity at scale.
+Elon Reeve Musk is, by any conventional metric, a brilliant man. Born in Pretoria, South Africa, in 1971, he emigrated to Canada and then to the United States, and earned bachelor's degrees in physics and economics from the University of Pennsylvania in 1997.[^1] He co-founded Zip2 in 1995, sold it for $307 million in 1999, co-founded X.com (which became PayPal), sold it for $1.5 billion in 2002, and used the proceeds to found SpaceX and invest in Tesla.[^2] He has built reusable rockets, mass-market electric vehicles, and a satellite internet constellation. He has demonstrated genuine engineering creativity and the capacity to manage technical complexity at scale.
 
 This is not the résumé of a stupid man. It is the résumé of a man who is **suffering from a catastrophic case of intellectual overreach**, who believes, apparently sincerely, that the cognitive habits that allowed him to optimize rocket trajectories and battery chemistry are directly transferable to epidemiology, constitutional law, media ecology, and democratic governance.
 
@@ -102,7 +102,7 @@ The most accurate epitaph for his political career to date is this: **Elon Musk 
 
 ## References
 
-[^1]: Wikipedia contributors. (n.d.). *Elon Musk*. In Wikipedia. Retrieved July 28, 2026, from https://en.wikipedia.org/wiki/Elon_Musk
+[^1]: BBC News. (2026, June 12). Who is Elon Musk and what is his net worth? https://www.bbc.com/news/articles/c0r1975ded7o. Born in Pretoria, he moved to Canada and then the United States, where he studied economics and physics at the University of Pennsylvania. Hartmans, A., Kay, G., & Carter, T. (2024, November 19). Tesla CEO Elon Musk: His career, life, and companies he started. *Business Insider*. https://www.businessinsider.com/tesla-ceo-elon-musk. The university awarded the degrees in 1997: Kasprak, A. (2022, December 21). Does Elon Musk have an undergraduate degree in physics? *Snopes*. https://www.snopes.com/fact-check/musk-physics-degree/
 
 [^2]: Vance, A. (2015). *Elon Musk: Tesla, SpaceX, and the quest for a fantastic future*. Ecco.
 
@@ -122,9 +122,9 @@ The most accurate epitaph for his political career to date is this: **Elon Musk 
 
 [^10]: CBS News. (2025, April 25). DOGE says it has saved $160 billion. Those cuts have cost taxpayers $135 billion, one analysis says. https://www.cbsnews.com/news/doge-cuts-cost-135-billion-analysis-elon-musk-department-of-government-efficiency/
 
-[^11]: Wikipedia contributors. (n.d.). Department of Government Efficiency. In Wikipedia. Retrieved July 28, 2026, from https://en.wikipedia.org/wiki/Department_of_Government_Efficiency
+[^11]: Fox, M. (2025, March 24). Tax revenue collected by the IRS set to plummet, report says. *CNBC*. IRS and Treasury officials expected receipts to fall more than 10 percent by April 15, 2025, and "the amount of lost federal revenue could top $500 billion," with the DOGE cuts to the agency named as the cause. https://www.cnbc.com/2025/03/24/tax-revenue-collected-by-the-irs-set-to-plummet-report-says.html
 
-[^12]: Ibid.
+[^12]: Ensor, J. (2025, May 30). Doge cuts to USAid blamed for 300,000 deaths — most of them children. *The Sunday Times*. https://www.thetimes.com/us/american-politics/article/usaid-doge-deaths-children-cuts-7nb83dfkp
 
 [^13]: MarketWatch. (2025, March 23). Social Security is on the path to privatization, experts say, led by Musk's DOGE. https://www.marketwatch.com/story/social-security-is-on-the-path-to-privatization-experts-warn-led-by-musks-doge-81b934cc
 
