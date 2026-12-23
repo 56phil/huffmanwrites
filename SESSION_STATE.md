@@ -12,6 +12,19 @@
 
 ---
 
+### Rules — 23DEC26 — Wikipedia is never the source a claim rests on
+
+**Philip: "Change the rules so that Wikipedia is not used as a primary source."** Written into `CLAUDE.md` beside the quotation rules, with the failure that prompted it recorded rather than summarised.
+
+- **The failure:** an essay published that morning ("The Road Most People Drove") carried every independent claim it made on six encyclopedia articles. Every gate reported OK, because no gate here has ever looked at what a citation points at — only that it resolves (`check-links.py`) or that a quotation's wording appears somewhere named (`check-quotes.py`). One of the six was also wrong: it gave Ericsson's reason for banning Erlang as a preference for non-proprietary languages, where Armstrong's own thesis records the company deciding it wanted to be a consumer of software technology rather than a producer.
+- **The rule, as written:** an article may be used to FIND the document a piece cites; it may not be the document. Two shapes stay legitimate and must name themselves — quoting an entry when the entry is the subject, and a table of record whose primaries refuse automated fetch, which is the Senate ratings table (`cookpolitical.com`, `centerforpolitics.org` and `realclearpolitics.com` each answer 403 to a script).
+- **The enforcement is a new gate, not a sentiment.** `scripts/check-primary-sources.py` matches `wikipedia.org` — a URL or a bare domain, never the prose word, so the Senate footnotes that name the table their script reads still pass — and ratchets against `scripts/primary-source-baseline.txt`: **28 files and 79 citations** recorded as debt at adoption, a file may shed citations but not gain one, and a file absent from the list may not cite Wikipedia at all. Verified in place: red on a probe file carrying one citation, green again after it was removed.
+- **Three places enforce it, for three different failures.** CI (`.github/workflows/hugo.yml`) so the deploy fails; `scripts/corpus-gates.sh` so the Monday sweep sees the tree as it sits on disk, including uncommitted edits; and `run_report_gates` in `scripts/publish-report.sh` with `--file`, where there is no baseline and any wikipedia.org URL aborts a runner's push. The step ran green in CI on commit `c5a1663` before this entry was written.
+- **It reaches the writers through the mechanism that already exists.** `scripts/writer-safety.sh` carries the rule in `WRITER_SAFETY_PROMPT`, which every fetching job appends to its system prompt, so a job added later inherits it without its brief being edited. `skills/daily-sitrep.md` and `skills/weekly-satire.md` restate it and name the checker, and both runners gained the grant, because a writer that can run a read-only gate fixes its own draft instead of aborting a publish.
+- **Tests: 982 OK.** Nine new cases in `TestPrimarySources` pin the boundary that matters — a bare domain is a citation and a prose mention is not, an unrecorded file fails, a grown count fails, a shed one passes — a coverage floor was added to `TestGateCoverage`, and `TestWriterSafety` pins the prompt sentence and the two briefs that name the gate.
+
+---
+
 ### Content — 23DEC26 — "The Road Most People Drove," and the thirty languages that lost
 
 **Published** `content/posts/essays/programming-languages-that-lost.md`: 1,829 words whole-file, `draft: false`, `featuredOnHome: true`, tags `essays`, `programming`, `history`, new hero plate `200-programming-languages_*`.
