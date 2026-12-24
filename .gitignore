@@ -11,6 +11,11 @@ resources/
 # only source file in here.
 pending/*.md
 !pending/TEMPLATE.md
+# The Thursday reflection and plate are working files too: `<Saturday>-plate.txt`
+# names the four hero fields and `<Saturday>-plate-prompt.txt` holds the image
+# prompt. Both were untracked but not ignored, so they showed in every status
+# listing and a `git add -A` would have committed a note about a note.
+pending/*.txt
 pending/archive/
 .hermes/
 .claude/launch.json
