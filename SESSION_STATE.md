@@ -12,6 +12,16 @@
 
 ---
 
+### Ops — 24DEC26 — The Christmas-morning assembly keeps a repo record
+
+**The one-off that had no file in the tree.** `com.huffmanwrites.digest-assembly-once` was installed in `~/Library/LaunchAgents/` alone, with the assembly, the `bootout` and the `rm` written into a single `/bin/sh -c` string, and it deletes itself after firing — so the only record of what ran would have been a file that removes itself, and no gate could see it. `scripts/com.huffmanwrites.digest-assembly-once.plist` and `scripts/digest-assembly-once-runner.sh` are that record now, in the shape every other job here uses: a plist naming a runner, the runner holding the steps.
+
+**Two defects the shape fixes.** (1) The old plist could not have passed `check-plists.py` even as a record: its command argument is a shell line rather than a path, and the gate re-roots any `/Users/...` argument and requires the file at the end of it to exist. (2) The deletion now runs **before** `launchctl bootout`, which ends the process that calls it, so the previous order could leave a plist that was meant to be gone to fire again next 25 December.
+
+**Injected, not live.** The plist path, the launcher and the assembly the runner calls are each overridable, so `TestDigestAssemblyOnce` exercises the removal against a scratch `LaunchAgents` directory and a stub launcher: a test that reached the real plist would be the `TestInstallSecret` mistake in another form. It pins the schedule (25DEC, 07:15), that the run calls the shared `digest-assembly-runner.sh` instead of a second copy of the assembly, that the removal precedes the bootout, and that a failing assembly still removes the plist while keeping its exit code. The installed copy was replaced with the repo copy; `launchctl print` shows `Month 12 / Day 25 / 07:15`, `runs = 0`, and `check-plists.py` reports 31 schedules with no drift.
+
+---
+
 ### Maintenance — December 24, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.

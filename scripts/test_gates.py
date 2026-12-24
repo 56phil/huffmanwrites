@@ -9870,6 +9870,91 @@ class TestDigestRelease(unittest.TestCase):
 
 
 # --------------------------------------------------------------------------
+class TestDigestAssemblyOnce(unittest.TestCase):
+    """The one-off Christmas-morning assembly of the Stoic Saturday letter.
+
+    It existed in ~/Library/LaunchAgents for a day and nowhere else, so
+    `check-plists.py` could not see it and the record of what ran would have
+    been a file that deletes itself. What is worth asserting is the schedule,
+    that the run is the shared assembly runner rather than a second copy of it,
+    that the plist is removed before the job is booted out (bootout ends the
+    process that calls it, so a deletion after it never runs), and that the
+    removal is reachable from a test without touching the real plist.
+    """
+
+    RUNNER = SCRIPTS / "digest-assembly-once-runner.sh"
+    PLIST = SCRIPTS / "com.huffmanwrites.digest-assembly-once.plist"
+
+    def test_the_plist_fires_at_quarter_past_seven_on_christmas(self):
+        import plistlib
+        plist = plistlib.loads(self.PLIST.read_bytes())
+        self.assertEqual(plist["Label"], "com.huffmanwrites.digest-assembly-once")
+        self.assertEqual(plist["StartCalendarInterval"],
+                         {"Month": 12, "Day": 25, "Hour": 7, "Minute": 15})
+        self.assertTrue(
+            plist["ProgramArguments"][1].endswith("scripts/digest-assembly-once-runner.sh"))
+        self.assertIn("digest-assembly-once.out.log", plist["StandardOutPath"])
+
+    def test_it_calls_the_shared_assembly_runner_rather_than_a_second_copy(self):
+        # A second copy of the letter's assembly is how the two drift, and the
+        # drift is silent until a letter ships wrong.
+        text = "\n".join(l for l in self.RUNNER.read_text().splitlines()
+                         if not l.lstrip().startswith("#"))
+        self.assertIn("scripts/digest-assembly-runner.sh", text)
+        # It assembles a draft for a person to read; it never publishes.
+        self.assertNotIn("git commit", text)
+        self.assertNotIn("git push", text)
+        self.assertNotIn("claude ", text)
+
+    def test_the_plist_is_removed_before_the_job_is_booted_out(self):
+        # bootout terminates the caller, so the reverse order would leave a
+        # plist that was meant to be gone, to fire again next 25 December.
+        text = "\n".join(l for l in self.RUNNER.read_text().splitlines()
+                         if not l.lstrip().startswith("#"))
+        self.assertLess(text.index('rm -f "$PLIST"'), text.index("bootout"))
+
+    def run_runner(self, child_exit: int = 0):
+        home = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, home, True)
+        plist = home / "LaunchAgents" / self.PLIST.name
+        plist.parent.mkdir(parents=True)
+        plist.write_text("installed copy\n")
+        child = home / "child.sh"
+        child.write_text(f'#!/bin/bash\necho "stub assembly"\nexit {child_exit}\n')
+        child.chmod(0o755)
+        calls = home / "launchctl.calls"
+        stub = home / "launchctl.sh"
+        stub.write_text(f'#!/bin/bash\necho "$*" >> {calls}\n')
+        stub.chmod(0o755)
+        env = {k: v for k, v in os.environ.items() if k != "PATH"}
+        env.update(HOME=str(home),
+                   DIGEST_ASSEMBLY_ONCE_PLIST=str(plist),
+                   DIGEST_ASSEMBLY_ONCE_CHILD=str(child),
+                   DIGEST_ASSEMBLY_ONCE_LAUNCHCTL=str(stub),
+                   DIGEST_ASSEMBLY_ONCE_LOG_DIR=str(home / "Logs"))
+        done = subprocess.run(["/bin/bash", str(self.RUNNER)], env=env,
+                              capture_output=True, text=True, timeout=120)
+        log = home / "Logs" / "digest-assembly-once.out.log"
+        return done.returncode, (log.read_text() if log.exists() else ""), plist, calls
+
+    def test_a_run_removes_the_plist_and_keeps_the_child_exit_code(self):
+        rc, log, plist, calls = self.run_runner()
+        self.assertEqual(rc, 0)
+        self.assertFalse(plist.exists(), "the one-off plist must not survive its run")
+        self.assertIn("removed", log)
+        self.assertIn("assembly finished (exit 0)", log)
+        self.assertIn("bootout gui/", calls.read_text())
+
+    def test_a_failed_assembly_still_removes_the_plist(self):
+        # A failure must not leave the job armed for next December: the run
+        # already happened, and its outcome is in the log and the alert.
+        rc, log, plist, _ = self.run_runner(child_exit=4)
+        self.assertEqual(rc, 4)
+        self.assertFalse(plist.exists())
+        self.assertIn("assembly finished (exit 4)", log)
+
+
+# --------------------------------------------------------------------------
 class TestSaganRelease(unittest.TestCase):
     """The one-off midnight release for the Carl Sagan birthday reflection.
 
