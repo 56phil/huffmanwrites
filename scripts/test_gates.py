@@ -13196,9 +13196,38 @@ class TestDigestReflection(unittest.TestCase):
                          if not ln.lstrip().startswith("#"))
         self.assertIn("digest-assembly.py --verify-plate", code)
         self.assertLess(code.find("check-quotes.py --file"),
-                        code.find("--verify-plate"),
+                        code.rfind("--verify-plate"),
                         "the plate is checked after the reflection's own gates")
         self.assertIn("PLATE MISSING", code)
+
+    def test_the_runner_makes_a_missing_plate_when_the_reflection_exists(self):
+        # The full run exited on "drafted" and left the plate unmade whenever a
+        # reflection had been written early — 2027-01-02's was in place from
+        # 23DEC, so the 31DEC fire would have skipped the image and pushed it
+        # into the Friday morning Philip keeps for writing. The plate check now
+        # comes first, and a missing plate gets a brief of its own.
+        code = "\n".join(
+            ln for ln in (SCRIPTS / "digest-reflection-runner.sh")
+            .read_text(encoding="utf-8").splitlines()
+            if not ln.lstrip().startswith("#"))
+        self.assertIn("--plate-prompt", code)
+        self.assertIn("PLATE_ONLY=1", code)
+        self.assertLess(code.find("--verify-plate"),
+                        code.find("drafting the reflection"),
+                        "whether a plate exists is asked before a brief is chosen")
+        self.assertIn("PLATE READY", code)
+
+    def test_the_plate_only_brief_touches_only_the_plate(self):
+        r = self.run_script("--plate-prompt", "--date", "2026-12-19")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("2026-12-19-reflection.md", r.stdout)
+        self.assertIn("2026-12-19-plate.txt", r.stdout)
+        self.assertIn("python3 scripts/hero-image.py", r.stdout)
+        self.assertIn("--aspect 16:9", r.stdout)
+        self.assertIn("--aspect 4:5", r.stdout)
+        self.assertIn("python3 scripts/grade-hero-navy.py", r.stdout)
+        self.assertIn("Do not touch the reflection", r.stdout)
+        self.assertNotIn("skills/weekly-digest.md", r.stdout)
 
     def test_the_runner_gates_the_quotation_online_and_never_publishes(self):
         code = "\n".join(

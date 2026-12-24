@@ -18,6 +18,15 @@
 # pending/ is gitignored and the image files are untracked until the letter
 # commits them.
 #
+# WHEN THE REFLECTION IS ALREADY THERE. The full run exits on "drafted", which
+# left the plate unmade whenever a reflection had been written early — measured
+# 24DEC26, when 2027-01-02's reflection was in place from 23DEC and the 31DEC
+# fire would have exited before the image step, sending the plate into Friday
+# morning. That case now asks the plate check first: a plate that passes exits 0
+# and touches nothing, and a plate that is missing runs a plate-only brief
+# against the reflection that exists. A plate missed to protect a file nobody
+# asked to change would be the wrong trade in either direction.
+#
 # THE SUBJECT. A model cannot know what Philip is thinking about, so the brief
 # points it at the week this site actually published — the SITREPs, the week's
 # essays — and asks for one idea found there. That is a subject a reviewer can
@@ -71,12 +80,27 @@ CHECK="$(python3 scripts/digest-reflection.py --check ${TODAY_ARGS[@]+"${TODAY_A
 RC=$?
 set -e
 log "date check (exit $RC): $CHECK"
+
+TARGET="$(printf '%s\n' "$CHECK" | awk '{print $2}')"
+REFLECTION="$(printf '%s\n' "$CHECK" | awk '{print $3}')"
+
+PLATE_ONLY=0
 case "$RC" in
   0) ;;
   3) exit 0 ;;
   5)
-    log "a reflection already exists for that Saturday; leaving it alone"
-    exit 0
+    # A reflection is already there, so the centre needs nothing. The plate may
+    # still be missing — a person wrote the reflection early, or an earlier run
+    # closed before its plate step — and Friday is meant to be writing only, so
+    # the plate is made here from the reflection that exists. Both halves are
+    # checked rather than assumed: 2027-01-02's reflection was written on 23DEC
+    # and this run would otherwise have left the image to Friday.
+    if python3 scripts/digest-assembly.py --verify-plate --date "$TARGET" >> "$OUT_LOG" 2>&1; then
+      log "a reflection and its plate already exist for $TARGET; leaving both alone"
+      exit 0
+    fi
+    log "a reflection already exists for $TARGET and its plate does not; making the plate only"
+    PLATE_ONLY=1
     ;;
   *)
     log "the date check failed; see $ERR_LOG"
@@ -85,15 +109,21 @@ case "$RC" in
     ;;
 esac
 
-TARGET="$(printf '%s\n' "$CHECK" | awk '{print $2}')"
-REFLECTION="$(printf '%s\n' "$CHECK" | awk '{print $3}')"
-log "drafting the reflection for $TARGET at $REFLECTION"
+if [ "$PLATE_ONLY" = "1" ]; then
+  log "making the plate for $TARGET; the reflection at $REFLECTION is left untouched"
+else
+  log "drafting the reflection for $TARGET at $REFLECTION"
+fi
 
 # The model is the dependency every AI job here has.
 . "$REPO/scripts/ollama-probe.sh"
 ollama_require "$JOB" "$OUT_LOG" || exit 1
 
-PROMPT="$(python3 scripts/digest-reflection.py --prompt --date "$TARGET")"
+if [ "$PLATE_ONLY" = "1" ]; then
+  PROMPT="$(python3 scripts/digest-reflection.py --plate-prompt --date "$TARGET")"
+else
+  PROMPT="$(python3 scripts/digest-reflection.py --prompt --date "$TARGET")"
+fi
 if [ "${DIGEST_REFLECTION_SMOKE:-0}" = "1" ]; then
   PROMPT="Reply with exactly: SMOKE-OK"
 fi
@@ -115,28 +145,41 @@ if [ "${DIGEST_REFLECTION_SMOKE:-0}" = "1" ]; then
   exit 0
 fi
 
-if [ "$WRC" -ne 0 ] || [ ! -f "$REFLECTION" ]; then
+if [ "$WRC" -ne 0 ]; then
+  if [ "$PLATE_ONLY" = "1" ]; then
+    log "the plate writer failed (exit $WRC); no plate was made"
+    "$ALERT" "$JOB" 1 "the plate for the $TARGET letter could not be made. See $OUT_LOG" || true
+  else
+    log "the writer failed (exit $WRC)"
+    "$ALERT" "$JOB" 1 "no reflection was written for the $TARGET letter. See $OUT_LOG" || true
+  fi
+  exit 1
+fi
+
+if [ "$PLATE_ONLY" != "1" ] && [ ! -f "$REFLECTION" ]; then
   log "the writer produced no reflection at $REFLECTION"
   "$ALERT" "$JOB" 1 "no reflection was written for the $TARGET letter. See $OUT_LOG" || true
   exit 1
 fi
 
-set +e
-python3 scripts/digest-reflection.py --validate "$REFLECTION" --date "$TARGET" >> "$OUT_LOG" 2>&1
-VRC=$?
-python3 scripts/check-emdashes.py --file "$REFLECTION" >> "$OUT_LOG" 2>&1
-DRC=$?
-python3 scripts/check-prepositions.py --file "$REFLECTION" >> "$OUT_LOG" 2>&1
-PRC=$?
-python3 scripts/check-quotes.py --file "$REFLECTION" --online >> "$OUT_LOG" 2>&1
-QRC=$?
-set -e
-log "gates: shape $VRC, em-dashes $DRC, prepositions $PRC, quotes(online) $QRC"
+if [ "$PLATE_ONLY" != "1" ]; then
+  set +e
+  python3 scripts/digest-reflection.py --validate "$REFLECTION" --date "$TARGET" >> "$OUT_LOG" 2>&1
+  VRC=$?
+  python3 scripts/check-emdashes.py --file "$REFLECTION" >> "$OUT_LOG" 2>&1
+  DRC=$?
+  python3 scripts/check-prepositions.py --file "$REFLECTION" >> "$OUT_LOG" 2>&1
+  PRC=$?
+  python3 scripts/check-quotes.py --file "$REFLECTION" --online >> "$OUT_LOG" 2>&1
+  QRC=$?
+  set -e
+  log "gates: shape $VRC, em-dashes $DRC, prepositions $PRC, quotes(online) $QRC"
 
-if [ "$VRC" -ne 0 ] || [ "$DRC" -ne 0 ] || [ "$PRC" -ne 0 ] || [ "$QRC" -ne 0 ]; then
-  log "a gate failed; the draft stays in pending/ for repair and is not sent"
-  "$ALERT" "$JOB" 1 "the $TARGET reflection failed a gate (shape $VRC, dashes $DRC, preps $PRC, quotes $QRC). It is in pending/, unsent. See $OUT_LOG" || true
-  exit 1
+  if [ "$VRC" -ne 0 ] || [ "$DRC" -ne 0 ] || [ "$PRC" -ne 0 ] || [ "$QRC" -ne 0 ]; then
+    log "a gate failed; the draft stays in pending/ for repair and is not sent"
+    "$ALERT" "$JOB" 1 "the $TARGET reflection failed a gate (shape $VRC, dashes $DRC, preps $PRC, quotes $QRC). It is in pending/, unsent. See $OUT_LOG" || true
+    exit 1
+  fi
 fi
 
 # The plate is checked, not asserted. The reflection is the letter's centre and
@@ -150,6 +193,16 @@ set -e
 log "plate: exit $PLATE_RC"
 if [ "$PLATE_RC" -ne 0 ]; then
   "$ALERT" "$JOB" 1 "PLATE MISSING (not a failure) — the $TARGET reflection is ready, but its hero plate did not pass its check, so Friday has to make the image. See $OUT_LOG" || true
+fi
+
+if [ "$PLATE_ONLY" = "1" ]; then
+  if [ "$PLATE_RC" -eq 0 ]; then
+    log "plate ready for $TARGET; the reflection was left untouched"
+    "$ALERT" "$JOB" 1 "PLATE READY (not a failure) — the $TARGET reflection was already written, so its hero plate was the only outstanding piece; it is made and checked, and Friday is writing only." || true
+  else
+    log "the plate-only run made no plate for $TARGET; Friday has to make the image"
+  fi
+  exit 0
 fi
 
 log "reflection ready: $REFLECTION (untracked, for review)"

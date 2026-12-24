@@ -12,6 +12,17 @@
 
 ---
 
+### Ops — 24DEC26 — The 02JAN plate, and the case that would have skipped it
+
+**Philip, 24DEC26: "Handle the 02JAN plates."** `pending/2027-01-02-reflection.md` had been in place since 23DEC with no plate, and Thursday's job could not have made one: `digest-reflection.py --check` returns 5 ("drafted") and the runner exited there, before the image step. The plate is made and the path that skipped it is closed.
+
+- **Plate 203.** `203-the-frame_16x9.webp` and `_4x5.webp`, drawn from `pending/2027-01-02-plate-prompt.txt` (a Parian slab standing in a navy hall with a rectangular opening cut through it, one amber shaft laying a hard-edged pane of light on the black floor; seed 203), each graded onto the house navy — shadow mean (2.8, 2.7, 3.2) → (18.0, 28.3, 53.7) against the (19, 30, 57) target. The spec at `pending/2027-01-02-plate.txt` names both files and `digest-assembly.py --verify-plate --date 2027-01-02` exits 0. The image is a cut rather than a skull because the reflection's argument is that finitude is the frame and the frame is what tells you where to look: "Nothing was added. A shape was cut away, and the light did the rest."
+- **The gap closed at the runner, not in a note.** On exit 5 the runner now asks `--verify-plate` first: both halves present exits 0 and touches nothing; a missing plate runs a plate-only brief (`digest-reflection.py --plate-prompt`) against the reflection that exists, and reports PLATE READY instead of DRAFT READY. Both branches exercised today against a stub alert — 26DEC logs "a reflection and its plate already exist … leaving both alone", and 31DEC with the spec moved aside logs "making the plate only" before the brief is chosen. The full run's gate block is unchanged; plate-only mode skips it because the reflection is not touched.
+- **The check that guarded the check.** `test_the_runner_makes_the_plate_and_checks_it` compared `check-quotes.py --file` against `code.find("--verify-plate")`, and the new early probe would have satisfied it three lines too early; it now compares against the **last** occurrence, which is the one after the gates. `test_the_runner_makes_a_missing_plate_when_the_reflection_exists` and `test_the_plate_only_brief_touches_only_the_plate` pin the new path. Suite: 1001 tests, OK.
+- **Untracked on purpose.** Both plates (202 for 26DEC, 203 for 02JAN) sit in `static/img/articles/` with no letter yet. `publish-report.sh` stages selectively, so no runner sweeps them into a SITREP commit — and the commit that publishes each letter must `git add` its two files, or the page ships two empty boxes on a URL that returns 200.
+
+---
+
 ### Ops — 24DEC26 — The Christmas-morning assembly keeps a repo record
 
 **The one-off that had no file in the tree.** `com.huffmanwrites.digest-assembly-once` was installed in `~/Library/LaunchAgents/` alone, with the assembly, the `bootout` and the `rm` written into a single `/bin/sh -c` string, and it deletes itself after firing — so the only record of what ran would have been a file that removes itself, and no gate could see it. `scripts/com.huffmanwrites.digest-assembly-once.plist` and `scripts/digest-assembly-once-runner.sh` are that record now, in the shape every other job here uses: a plist naming a runner, the runner holding the steps.

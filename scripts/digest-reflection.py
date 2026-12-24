@@ -143,12 +143,13 @@ def validate(path: Path, saturday: dt.date) -> "tuple[list[str], list[str]]":
     return problems, notes
 
 
-def prompt(saturday: dt.date, pending: Path | None = None) -> str:
-    """The writer's brief. It names the week's material and the shape, no more."""
-    week = [(saturday - dt.timedelta(days=n)).isoformat() for n in range(1, 8)]
-    sitreps = [f"{REPO}/content/posts/sitrep/sitrep-{d}.md" for d in week]
-    available = [p for p in sitreps if Path(p).is_file()]
-    path = target_path(saturday, pending)
+def plate_brief(saturday: dt.date, pending: Path | None = None) -> str:
+    """The plate half of a brief: one paragraph, four commands, four spec lines.
+
+    One definition, used by the full brief and by the plate-only one, because two
+    copies of a command line drift and the drift shows up as an image nobody can
+    find.
+    """
     assembly = _assembly_module()
     plate = assembly.next_plate()
     folder = pending or PENDING
@@ -156,6 +157,63 @@ def prompt(saturday: dt.date, pending: Path | None = None) -> str:
     spec_file = assembly.plate_spec_path(saturday, pending)
     prompt_show = assembly.shown(prompt_file)
     spec_show = assembly.shown(spec_file)
+    return (f"""THE PLATE. The letter's hero image is made today, so Friday is writing
+only. This letter's number is {plate}; the slug is yours to choose from the
+reflection's own phrase. Read {REPO / 'skills/hero-image-workflow.md'} first.
+Write the image prompt to {prompt_show} — Parian marble, deep midnight navy, one
+raking shaft of warm gold light, conceptual rather than literal, no text — then
+run these four commands exactly, with the same slug in all four:
+
+    python3 scripts/hero-image.py --prompt-file {prompt_show} --aspect 16:9 --seed {plate} --out /tmp/{plate}-<slug>_16x9.webp
+    python3 scripts/hero-image.py --prompt-file {prompt_show} --aspect 4:5 --seed {plate} --out /tmp/{plate}-<slug>_4x5.webp
+    python3 scripts/grade-hero-navy.py /tmp/{plate}-<slug>_16x9.webp static/img/articles/{plate}-<slug>_16x9.webp
+    python3 scripts/grade-hero-navy.py /tmp/{plate}-<slug>_4x5.webp static/img/articles/{plate}-<slug>_4x5.webp
+
+Then write {spec_show}, exactly these four lines and nothing else:
+
+    hero_desktop=img/articles/{plate}-<slug>_16x9.webp
+    hero_mobile=img/articles/{plate}-<slug>_4x5.webp
+    hero_alt=<one sentence saying what is in the image, for a reader who cannot see it>
+    hero_caption=<the line the plate earns: a second layer of meaning, never the alt text>
+
+A gate after you finish checks that the spec names both files, that each is a real
+WebP of a sane size, and that the caption is not the alt text repeated. If a
+generation fails, say so and stop — do not write a spec naming a file that does
+not exist, because Friday would carry an empty hero onto a page that still
+returns 200.""")
+
+
+def plate_prompt(saturday: dt.date, pending: Path | None = None) -> str:
+    """The brief for the plate alone, when the reflection already exists.
+
+    The full run exits before the plate step once a reflection is in place, and
+    that left a plate unmade for the 2027-01-02 letter: the reflection was written
+    early, so Thursday had nothing to do and Friday would have carried image work
+    into the morning Philip asked to keep for writing. Nothing in this brief
+    touches the reflection.
+    """
+    reflection = target_path(saturday, pending)
+    shown_reflection = _assembly_module().shown(reflection)
+    return f"""Read {shown_reflection}: it is the reflection this letter is built around,
+already written and reviewed. Do not edit it, and do not rewrite any part of it.
+
+Read {REPO / 'skills/hero-image-workflow.md'}, then make this letter's hero plate
+from the reflection's own idea rather than from its topic — one image, the way a
+plate works, not a collage of the argument.
+
+{plate_brief(saturday, pending)}
+
+Do not write the letter, the week's items, the reports roundup or The Practice.
+Do not touch the reflection."""
+
+
+def prompt(saturday: dt.date, pending: Path | None = None) -> str:
+    """The writer's brief. It names the week's material and the shape, no more."""
+    week = [(saturday - dt.timedelta(days=n)).isoformat() for n in range(1, 8)]
+    sitreps = [f"{REPO}/content/posts/sitrep/sitrep-{d}.md" for d in week]
+    available = [p for p in sitreps if Path(p).is_file()]
+    path = target_path(saturday, pending)
+    plate_text = plate_brief(saturday, pending)
     return f"""Read {REPO / 'skills/weekly-digest.md'}, especially the section on the
 reflection: it is the centre of the letter, at least three well-written
 paragraphs, and the epigraph is chosen to suit it.
@@ -200,30 +258,7 @@ On length: {MIN_WORDS} words is the floor, and a gate checks it. About {WORD_GOA
 words is the goal and not a ceiling — a longer reflection is reported for review
 and never failed, so write to the thought and not to the number.
 
-THE PLATE. The letter's hero image is made today, from this reflection, so Friday
-is writing only. This letter's number is {plate}; the slug is yours to choose from
-the reflection's own phrase. Read {REPO / 'skills/hero-image-workflow.md'} first.
-Write the image prompt to {prompt_show} — Parian marble, deep midnight navy, one
-raking shaft of warm gold light, conceptual rather than literal, no text — then
-run these four commands exactly, with the same slug in all four:
-
-    python3 scripts/hero-image.py --prompt-file {prompt_show} --aspect 16:9 --seed {plate} --out /tmp/{plate}-<slug>_16x9.webp
-    python3 scripts/hero-image.py --prompt-file {prompt_show} --aspect 4:5 --seed {plate} --out /tmp/{plate}-<slug>_4x5.webp
-    python3 scripts/grade-hero-navy.py /tmp/{plate}-<slug>_16x9.webp static/img/articles/{plate}-<slug>_16x9.webp
-    python3 scripts/grade-hero-navy.py /tmp/{plate}-<slug>_4x5.webp static/img/articles/{plate}-<slug>_4x5.webp
-
-Then write {spec_show}, exactly these four lines and nothing else:
-
-    hero_desktop=img/articles/{plate}-<slug>_16x9.webp
-    hero_mobile=img/articles/{plate}-<slug>_4x5.webp
-    hero_alt=<one sentence saying what is in the image, for a reader who cannot see it>
-    hero_caption=<the line the plate earns: a second layer of meaning, never the alt text>
-
-A gate after you finish checks that the spec names both files, that each is a real
-WebP of a sane size, and that the caption is not the alt text repeated. If a
-generation fails, say so and stop — do not write a spec naming a file that does
-not exist, because Friday would carry an empty hero onto a page that still
-returns 200.
+{plate_text}
 
 Do not write the rest of the letter. Do not choose the week's news items, the
 reports roundup or The Practice — Friday's assembly does that around this.
@@ -236,6 +271,9 @@ def main(argv=None) -> int:
     ap.add_argument("--check", action="store_true",
                     help="report whether the reflection is due (and absent)")
     ap.add_argument("--prompt", action="store_true", help="print the writer's brief")
+    ap.add_argument("--plate-prompt", action="store_true",
+                    help="print the brief for the plate alone, when the reflection "
+                         "already exists")
     ap.add_argument("--validate", metavar="FILE", help="validate a finished draft")
     ap.add_argument("--date", metavar="YYYY-MM-DD",
                     help="the Saturday the reflection is for")
@@ -281,6 +319,10 @@ def main(argv=None) -> int:
             print("digest-reflection: --date is required outside Thursday/Friday",
                   file=sys.stderr)
             return 2
+
+    if args.plate_prompt:
+        print(plate_prompt(saturday, pending))
+        return 0
 
     if args.prompt:
         print(prompt(saturday, pending))
