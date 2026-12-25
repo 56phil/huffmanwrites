@@ -12,6 +12,21 @@
 
 ---
 
+### Content — 25DEC26 — The Stoic Saturday letter, assembled on Christmas morning and published
+
+**Philip, 25DEC26: "I've reviewed the reflection. I like it," then "Publish it."** The 26DEC26 letter is `content/posts/digests/stoic-saturday-the-wrong-unit.md` — "Stoic Saturday: The Wrong Unit", 3,544 words whole-file (about 2,100 in the letter's own count), dated `2026-12-26T05:53:00-06:00`.
+
+- **The one-off assembly fired on schedule.** `com.huffmanwrites.digest-assembly-once` started at 07:15 and left `pending/2026-12-26.md` at 07:20:10, 25,292 bytes. Its gate block read shape 0, em-dashes 0, prepositions 0, quotes(online) 0, links(online) 0, hero paths 0. The plist it was built to remove is gone and `launchctl print` answers "Could not find service".
+- **The reflection is the file's, not a paraphrase of it.** All five paragraphs of `pending/2026-12-26-reflection.md` appear byte-identical in the letter; a paragraph-by-paragraph diff found nothing missing. The epigraph (Seneca, *Moral Letters* 1, trans. Richard Mott Gummere, 1917) verifies online against the linked Wikisource page.
+- **Checked on the published path, before the commit.** Both prose gates 0; all 30 URLs fetched 200 with the page's own `<title>` carrying the anchor text; the gallery gains item 202 and reports 17 pages with every stub present; hero paths resolve. Two builds: the production build (793 pages) excludes the page because it is dated tomorrow, and a `--buildFuture` build renders it with its own title, its hero and the attribution line. `check-content-frontmatter.py --file` returns 1 on R5 — the date is 1,234 minutes ahead of the clock — which is the embargo by design; `--corpus`, what CI runs, exempts a future date.
+- **The send is scheduled at the campaign, not at a person.** Campaign 3189725 is set for 2026-12-26 12:00 UTC (06:00 CT), 26,958 characters of HTML to list 639865, and `digest-campaign.py --check --date 2026-12-26` exits 0. `digest-release` dispatches the Pages build at 05:53 and mirrors the letter once it answers; `vault-sync` is the backstop if that mirror misses.
+- **Plate 202** (`202-the-day-you-stand-in_*`) was made on Thursday with the reflection and is committed here; plate 203 stays untracked until the 02JAN letter publishes.
+
+### Ops — 25DEC26 — The Christmas column released, and its one-off job came out
+
+- **`christmas-release` ran clean.** It fired at 07:02:05, found `running-bill-2026-12-25` 404 as designed (the column is dated 1300Z), dispatched a Pages build for `a9100d0`, confirmed the page's own title on check 8 at 07:02:09, mirrored the piece into the vault, and exited 0 at 07:03:59.
+- **The runner does not remove its own plist, so a person does.** Its header says the job is uninstalled after the run and gives the two commands; both were run the same morning, and `launchctl print` now answers "Could not find service". The repo's plist and runner stay as the record, like the Senate, Sagan and veterans runners.
+
 ### Maintenance — December 25, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
