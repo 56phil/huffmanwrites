@@ -164,6 +164,28 @@ def plate_spec(path: Path) -> "dict[str, str]":
     return data
 
 
+def title_path(saturday: dt.date, pending: Path | None = None) -> Path:
+    return (pending or PENDING) / f"{saturday.isoformat()}-title.txt"
+
+
+def given_title(saturday: dt.date, pending: Path | None = None) -> str:
+    """The title Philip chose, from one line of `pending/<Saturday>-title.txt`.
+
+    A file rather than an argument because the plist runs the runner with no
+    arguments: a title that only a hand-run could pass would never reach the
+    scheduled assembly, and the writer would invent one instead. One line, with
+    blanks and `#` comments ignored, so the file can say why as well as what.
+    """
+    path = title_path(saturday, pending)
+    if not path.is_file():
+        return ""
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if line and not line.startswith("#"):
+            return line
+    return ""
+
+
 def verify_plate(saturday: dt.date, pending: Path | None = None,
                  static: Path | None = None) -> "list[str]":
     """The plate Thursday makes: four hero fields and two real WebP files.
@@ -205,7 +227,7 @@ def verify_plate(saturday: dt.date, pending: Path | None = None,
     return problems
 
 
-def validate(path: Path, saturday: dt.date) -> "list[str]":
+def validate(path: Path, saturday: dt.date, pending: Path | None = None) -> "list[str]":
     """Every rule the letter must hold before a person is asked to read it."""
     text = path.read_text(encoding="utf-8")
     problems: list[str] = []
@@ -226,6 +248,9 @@ def validate(path: Path, saturday: dt.date) -> "list[str]":
         problems.append("title is not 'Stoic Saturday: <Phrase>'")
     if fm.get("sendfox_subject") != title:
         problems.append("sendfox_subject does not equal the title")
+    chosen = given_title(saturday, pending)
+    if chosen and title != chosen:
+        problems.append(f"title is {title!r}, not the one Philip chose: {chosen!r}")
     if fm.get("draft", "").lower() != "false":
         problems.append("draft is not false")
     if fm.get("featuredOnHome", "").lower() != "true":
@@ -321,6 +346,24 @@ then grade both onto the house navy with
   python3 scripts/grade-hero-navy.py <source> <dest>
 The prompt follows skills/hero-image-workflow.md: Parian marble, midnight navy, gold light, conceptual rather than literal, no text."""
         )
+    chosen = given_title(saturday, pending)
+    if chosen:
+        title_line = (
+            f"1. Frontmatter exactly as {SKILL} specifies: title {chosen!r}. Philip chose "
+            f"that phrase and it is not yours to change, so copy it character for "
+            f"character into `title` and `sendfox_subject`; then description, date "
+            f"{saturday.isoformat()}T05:53:00-06:00, lastmod now, author, tags "
+            f"weekly-digest and stoicism, hero_desktop/hero_mobile/hero_alt/hero_caption, "
+            f"draft: false, featuredOnHome: true."
+        )
+    else:
+        title_line = (
+            f'1. Frontmatter exactly as {SKILL} specifies: title "Stoic Saturday: <Phrase>", '
+            f"description, date {saturday.isoformat()}T05:53:00-06:00, lastmod now, author, "
+            f"sendfox_subject equal to the title, tags weekly-digest and stoicism, "
+            f"hero_desktop/hero_mobile/hero_alt/hero_caption, draft: false, "
+            f"featuredOnHome: true."
+        )
     items = week_items(today or saturday) or ["(this list is built at run time)"]
     series_lines = []
     for name, (section, prefix, url_prefix) in SERIES.items():
@@ -337,7 +380,7 @@ THE REFLECTION (already drafted and reviewed; copy it verbatim, do not rewrite i
 THE FILE TO WRITE: {shown(letter)}
 
 WHAT THE LETTER IS, in order:
-1. Frontmatter exactly as {SKILL} specifies: title "Stoic Saturday: <Phrase>", description, date {saturday.isoformat()}T05:53:00-06:00, lastmod now, author, sendfox_subject equal to the title, tags weekly-digest and stoicism, hero_desktop/hero_mobile/hero_alt/hero_caption, draft: false, featuredOnHome: true.
+{title_line}
 2. The epigraph: the reflection file's first two lines, copied verbatim, attribution and link included.
 3. **The reflection** as a bold heading, then the reflection file's prose paragraphs, unchanged.
 4. The week's items, each a bold lead-in followed by what happened. Source them from the posts published this week:
@@ -380,7 +423,7 @@ def main(argv=None) -> int:
             return 2
         saturday = dt.date.fromisoformat(args.date)
         try:
-            problems = validate(Path(args.validate), saturday)
+            problems = validate(Path(args.validate), saturday, pending)
         except (Invalid, OSError) as exc:
             print(f"digest-assembly: {exc}", file=sys.stderr)
             return 4

@@ -202,6 +202,11 @@ featuredOnHome: true
 
 - **`sendfox_subject`** is the inbox line, `title` the page line; a missing field sends a
   blank subject.
+- **A chosen title lives in `pending/<Saturday>-title.txt`**, one line, read by
+  `scripts/digest-assembly.py`: when that file exists the assembly copies the phrase
+  into `title` and `sendfox_subject` rather than inventing one, and `--validate`
+  refuses a letter that carries a different phrase. Philip chose 02JAN27's phrase
+  this way on 26DEC26, so the line in the inbox is his and not the writer's.
 - **`featuredOnHome: true`** is required: the home feed fills its Recent Posts from flagged
   posts and more than five carry the flag, so an unflagged post reaches no reader from the
   home page. `scripts/check-series-posts.py` covers the recurring series.

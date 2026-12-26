@@ -13318,6 +13318,38 @@ class TestDigestAssembly(unittest.TestCase):
             path.write_text(text, encoding="utf-8")
             return self.run_script("--validate", str(path), "--date", date)
 
+    def test_a_chosen_title_is_carried_through_and_not_reinvented(self):
+        # Philip chooses the phrase; the writer does not. The title lives in
+        # `pending/<Saturday>-title.txt` because the plist runs the runner with no
+        # arguments, so a title only a hand-run could pass would never reach the
+        # scheduled assembly. 02JAN27's was chosen this way on 26DEC26, and both
+        # directions are pinned: the brief carries it, and a letter that invents
+        # another phrase is refused.
+        chosen = "Stoic Saturday: All the Time in the World"
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "2026-12-19-title.txt").write_text(
+                f"# chosen 26DEC26\n\n{chosen}\n", encoding="utf-8")
+            Path(tmp, "2026-12-19-reflection.md").write_text(
+                '> "A quotation."\n> — Marcus Aurelius, *Meditations* 8.16 '
+                "(trans. George Long, 1862)\n", encoding="utf-8")
+            brief = self.run_script("--prompt", "--date", "2026-12-19", "--pending", tmp)
+            self.assertEqual(brief.returncode, 0, brief.stderr)
+            self.assertIn(chosen, brief.stdout)
+            self.assertIn("not yours to change", brief.stdout)
+
+            letter = Path(tmp, "letter.md")
+            letter.write_text(self.letter(), encoding="utf-8")
+            invented = self.run_script("--validate", str(letter), "--date", "2026-12-19",
+                                       "--pending", tmp)
+            self.assertEqual(invented.returncode, 4, invented.stdout)
+            self.assertIn("not the one Philip chose", invented.stderr)
+
+            letter.write_text(self.letter().replace("The Test", "All the Time in the World"),
+                              encoding="utf-8")
+            honoured = self.run_script("--validate", str(letter), "--date", "2026-12-19",
+                                       "--pending", tmp)
+            self.assertEqual(honoured.returncode, 0, honoured.stderr)
+
     def test_friday_is_due_for_saturdays_letter(self):
         with tempfile.TemporaryDirectory() as tmp:
             Path(tmp, "2026-12-19-reflection.md").write_text("x", encoding="utf-8")
