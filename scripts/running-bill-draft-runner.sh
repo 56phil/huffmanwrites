@@ -161,5 +161,5 @@ if [ "$VRC" -ne 0 ] || [ "$DRC" -ne 0 ] || [ "$PRC" -ne 0 ] \
 fi
 
 log "draft ready: $ARTICLE (uncommitted, for review)"
-"$ALERT" "$JOB" 1 "DRAFT READY (not a failure) — $TARGET is drafted and every gate is green. It is uncommitted in the working tree; read it, then publish on Friday." || true
+"$ALERT" "$JOB" 0 "DRAFT READY (not a failure) — $TARGET is drafted and every gate is green. It is uncommitted in the working tree; read it, then publish on Friday." note || true
 exit 0

@@ -240,5 +240,5 @@ if [ "$DELIVERED" -ne 1 ]; then
 fi
 
 log "published: $TARGET is $CONCEPT"
-"$ALERT" "$JOB" 1 "FINDING (not a failure) — the reading list now reads $TARGET · $CONCEPT. The page is live and the PDF has answered." || true
+"$ALERT" "$JOB" 0 "FINDING (not a failure) — the reading list now reads $TARGET · $CONCEPT. The page is live and the PDF has answered." note || true
 exit 0

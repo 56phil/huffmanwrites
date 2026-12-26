@@ -13561,9 +13561,16 @@ class TestAlertNotesAreNotFailures(unittest.TestCase):
     """
 
     ALERT = SCRIPTS / "alert-failure.sh"
-    # The two drafting jobs whose success is a draft a person still has to read.
+    # The drafting jobs whose success is a draft or a live artifact a person
+    # still has to read, so neither may name itself a failure. Measured 26DEC26:
+    # this list held the two letter runners and omitted the two that fire every
+    # Thursday and at every month end, so the class read green while
+    # running-bill-draft and reading-list-cycle still raised a failure banner
+    # over green work — the blind spot was the list, not the assertion.
     NON_FAILURE_RUNNERS = ("digest-assembly-runner.sh",
-                           "digest-reflection-runner.sh")
+                           "digest-reflection-runner.sh",
+                           "running-bill-draft-runner.sh",
+                           "reading-list-cycle-runner.sh")
 
     def run_alert(self, tmp, job, rc, detail, kind=None):
         """Run the real script with its log and notifier pointed at the temp dir.
