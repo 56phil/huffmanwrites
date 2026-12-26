@@ -3,7 +3,7 @@ title: "Mike Johnson and the Problem of Bad Faith"
 description: "A scholarly assessment of the 56th Speaker of the House: Is he stupid, evil, both, or something worse?"
 date: 2026-07-28T00:00:00Z
 author: Philip Huffman
-lastmod: 2026-10-12T00:00:00Z
+lastmod: 2026-12-26T10:27:54Z
 draft: false
 tags:
   - politics
@@ -86,7 +86,7 @@ The most accurate epitaph for his career to date is this: **Mike Johnson is a ma
 
 ## Notes
 
-[^1]: Office of the Speaker, U.S. House of Representatives. (n.d.). [*About Mike Johnson*](https://mikejohnson.house.gov/about). "His Juris Doctorate from the Paul M. Hebert Law Center at Louisiana State University in 1998."
+[^1]: Office of the Speaker, U.S. House of Representatives. (n.d.). [*About Mike Johnson*](https://mikejohnson.house.gov/about). "Juris Doctorate from the Paul M. Hebert Law Center at Louisiana State University in 1998."
 
 [^2]: Kranish, M., & Stanley-Becker, I. (2023, November 4). How Speaker Mike Johnson's plans for a Christian law school unraveled. *The Washington Post*. <https://www.washingtonpost.com/politics/2023/11/04/mike-johnson-law-school-louisiana-college-shreveport/>; Slodysko, B. (2023, October 31). House Speaker Mike Johnson was once the dean of a Christian law school. It never opened its doors. *Associated Press*. https://apnews.com/article/mike-johnson-house-speaker-2d1a3399e8fe61bf0619d66ba29a1520
 
