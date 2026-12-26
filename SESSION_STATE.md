@@ -12,6 +12,14 @@
 
 ---
 
+### Ops — 25DEC26 — A green draft was announced as a failed job
+
+**Found by reading the alert log today.** Line 91 of `huffmanwrites-alerts.log` reads `FAILED digest-assembly (exit 1) — DRAFT READY (not a failure)`, raised at 07:20:40 on a run whose every gate was green — and the desktop banner said "huffmanwrites job failed" with a Basso sound. The path that raised it passed exit 1 to `alert-failure.sh` deliberately, so the alert fired on the success branch. The same shape sits in the Thursday reflection runner, which fires twice a week.
+
+- **`alert-failure.sh` takes a fourth argument, `note`.** A note writes `NOTE <job> — <detail>` with no exit code in the line, and posts with a neutral title and a different sound; a failure is unchanged, and a caller that ends on 0 still asks for nothing. `ALERT_LOG` and `ALERT_OSASCRIPT` became overridable for one reason: a test that reaches the real notifier posts a banner nobody can dismiss, which is the mistake `TestRunnerAlertsAreInjectable` exists for, made against the harness. The durable directory is now `mkdir -p`'d before the redirect, because a `printf >> path` with no parent prints an error and records nothing.
+- **Three call sites moved.** `digest-assembly-runner.sh` (draft ready), `digest-reflection-runner.sh` (draft ready, plate ready, plate missing). The two `PLATE MISSING`/`PLATE READY` lines already said "not a failure" in their detail; only the label was wrong.
+- **`TestAlertNotesAreNotFailures` pins both directions.** Five tests: the failure line keeps its shape and its sound, a note names the job without an exit code, success is still silent, an unparseable code still alerts, and the two drafting runners carry no line that calls a success a failure. Suite 1006 OK.
+
 ### Content — 25DEC26 — The Stoic Saturday letter, assembled on Christmas morning and published
 
 **Philip, 25DEC26: "I've reviewed the reflection. I like it," then "Publish it."** The 26DEC26 letter is `content/posts/digests/stoic-saturday-the-wrong-unit.md` — "Stoic Saturday: The Wrong Unit", 3,544 words whole-file (about 2,100 in the letter's own count), dated `2026-12-26T05:53:00-06:00`.

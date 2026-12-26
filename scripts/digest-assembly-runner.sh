@@ -135,5 +135,5 @@ if [ "$VRC" -ne 0 ] || [ "$DRC" -ne 0 ] || [ "$PRC" -ne 0 ] || [ "$QRC" -ne 0 ] 
 fi
 
 log "letter ready: $LETTER (untracked, for review)"
-"$ALERT" "$JOB" 1 "DRAFT READY (not a failure) — the $TARGET letter is in pending/, every gate green. Read it, edit it, then publish; the send follows automatically." || true
+"$ALERT" "$JOB" 0 "DRAFT READY (not a failure) — the $TARGET letter is in pending/, every gate green. Read it, edit it, then publish; the send follows automatically." note || true
 exit 0

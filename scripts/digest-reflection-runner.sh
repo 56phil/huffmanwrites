@@ -192,13 +192,13 @@ PLATE_RC=$?
 set -e
 log "plate: exit $PLATE_RC"
 if [ "$PLATE_RC" -ne 0 ]; then
-  "$ALERT" "$JOB" 1 "PLATE MISSING (not a failure) — the $TARGET reflection is ready, but its hero plate did not pass its check, so Friday has to make the image. See $OUT_LOG" || true
+  "$ALERT" "$JOB" 0 "PLATE MISSING (not a failure) — the $TARGET reflection is ready, but its hero plate did not pass its check, so Friday has to make the image. See $OUT_LOG" note || true
 fi
 
 if [ "$PLATE_ONLY" = "1" ]; then
   if [ "$PLATE_RC" -eq 0 ]; then
     log "plate ready for $TARGET; the reflection was left untouched"
-    "$ALERT" "$JOB" 1 "PLATE READY (not a failure) — the $TARGET reflection was already written, so its hero plate was the only outstanding piece; it is made and checked, and Friday is writing only." || true
+    "$ALERT" "$JOB" 0 "PLATE READY (not a failure) — the $TARGET reflection was already written, so its hero plate was the only outstanding piece; it is made and checked, and Friday is writing only." note || true
   else
     log "the plate-only run made no plate for $TARGET; Friday has to make the image"
   fi
@@ -206,5 +206,5 @@ if [ "$PLATE_ONLY" = "1" ]; then
 fi
 
 log "reflection ready: $REFLECTION (untracked, for review)"
-"$ALERT" "$JOB" 1 "DRAFT READY (not a failure) — the $TARGET reflection is in pending/, every gate green. Friday's letter is assembled around it." || true
+"$ALERT" "$JOB" 0 "DRAFT READY (not a failure) — the $TARGET reflection is in pending/, every gate green. Friday's letter is assembled around it." note || true
 exit 0

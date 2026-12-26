@@ -13547,6 +13547,106 @@ class TestRunnerAlertsAreInjectable(unittest.TestCase):
                 f"{name} hardcodes the real alert in its alert()")
 
 
+class TestAlertNotesAreNotFailures(unittest.TestCase):
+    """The shared alert names the event it is about, not merely that a job ran.
+
+    Measured 25DEC26: the draft-ready path of a drafting runner passed exit 1
+    to `alert-failure.sh`, so the record read "FAILED digest-assembly (exit 1) —
+    DRAFT READY (not a failure)" and the desktop banner said "huffmanwrites job
+    failed" with a Basso sound, over a letter whose every gate was green. The
+    same path fires every Thursday for the reflection. A banner that cries
+    failure for a success is the defect the watchers avoid by opening their
+    detail with "FINDING (not a failure)", and it costs the same thing: the
+    reader learns to dismiss the banner, including the day it is true.
+    """
+
+    ALERT = SCRIPTS / "alert-failure.sh"
+    # The two drafting jobs whose success is a draft a person still has to read.
+    NON_FAILURE_RUNNERS = ("digest-assembly-runner.sh",
+                           "digest-reflection-runner.sh")
+
+    def run_alert(self, tmp, job, rc, detail, kind=None):
+        """Run the real script with its log and notifier pointed at the temp dir.
+
+        A stub for `osascript` is not optional: the real one posts a banner no
+        test can dismiss, which is the mistake `TestRunnerAlertsAreInjectable`
+        exists for, made against the harness itself.
+        """
+        # The durable record is written to $HOME/Library/Logs, which is exactly
+        # where a test's own HOME points it, so the file exists or it does not.
+        log = Path(tmp) / "Library" / "Logs" / "huffmanwrites-alerts.log"
+        banner = Path(tmp) / "banner.txt"
+        stub = Path(tmp) / "osascript"
+        # argv[1..3] are the `-e` and `end run` bodies; the four fields the
+        # AppleScript reads are argv[4..7], the last four this script passes.
+        # The stub is a banner nobody can dismiss, which is the mistake this
+        # class exists for, made against the harness itself.
+        stub.write_text(
+            '#!/bin/bash\nprintf \'%s\\n\' "${@: -4}" > ' + str(banner) + "\n",
+            encoding="utf-8")
+        stub.chmod(0o755)
+        cmd = ["bash", str(self.ALERT), job, rc, detail] + ([kind] if kind else [])
+        env = {"HOME": tmp, "ALERT_OSASCRIPT": str(stub)}
+        r = subprocess.run(cmd, env=env, capture_output=True, text=True,
+                           timeout=30)
+        lines = log.read_text(encoding="utf-8").splitlines() \
+            if log.exists() else []
+        return r, lines, banner.read_text(encoding="utf-8").splitlines() \
+            if banner.exists() else []
+
+    def test_a_failure_line_keeps_its_shape(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _, lines, banner = self.run_alert(tmp, "daily-sitrep", "3", "see log")
+            self.assertEqual(len(lines), 1)
+            self.assertIn("FAILED daily-sitrep (exit 3) — see log", lines[0])
+            self.assertNotIn("NOTE", lines[0])
+            # The banner's title is the part a person actually reads.
+            self.assertEqual(banner[1], "huffmanwrites job failed")
+            self.assertEqual(banner[3], "Basso")
+
+    def test_a_note_names_the_job_without_an_exit_code(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _, lines, banner = self.run_alert(
+                tmp, "digest-assembly", "0", "the letter is ready", "note")
+            self.assertEqual(len(lines), 1)
+            self.assertIn("NOTE digest-assembly — the letter is ready", lines[0])
+            self.assertNotIn("FAILED", lines[0])
+            self.assertNotIn("(exit 0)", lines[0])
+            self.assertEqual(banner[1], "huffmanwrites")
+            self.assertEqual(banner[3], "Glass")
+
+    def test_success_is_still_silent(self):
+        # A caller that ends on 0 asks for no alert, and a note is the only
+        # thing that may fire on one.
+        with tempfile.TemporaryDirectory() as tmp:
+            _, lines, banner = self.run_alert(tmp, "daily-sitrep", "0", "see log")
+            self.assertEqual(lines, [])
+            self.assertEqual(banner, [])
+
+    def test_a_note_with_an_unparseable_code_still_alerts(self):
+        # "Unparseable is treated as a failure" must not stop working on the one
+        # path that is allowed to pass 0.
+        with tempfile.TemporaryDirectory() as tmp:
+            _, lines, _ = self.run_alert(
+                tmp, "digest-assembly", "abc", "the letter is ready", "note")
+            self.assertIn("NOTE digest-assembly — the letter is ready", lines[0])
+
+    def test_the_drafting_runners_raise_notes_and_not_failures(self):
+        # A success carries no exit code at all, so a note says so by shape:
+        # code 0, the `note` argument, and no "(not a failure)" hedge inside a
+        # line that the script itself no longer calls a failure.
+        for name in self.NON_FAILURE_RUNNERS:
+            code = (SCRIPTS / name).read_text(encoding="utf-8")
+            hits = 0
+            for line in code.splitlines():
+                if "(not a failure)" not in line and "note || true" not in line:
+                    continue
+                hits += 1
+                self.assertRegex(line, r'"\$ALERT" "\$JOB" 0 .* note \|\| true',
+                                 f"{name} still calls a success a failure: {line}")
+            self.assertGreaterEqual(hits, 1, f"{name} raises no note at all")
+
+
 # --------------------------------------------------------------------------
 # The downloadable reading list.
 # --------------------------------------------------------------------------
