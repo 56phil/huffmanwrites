@@ -1,9 +1,9 @@
 ---
 title: "Now"
 description: "What I'm working on right now."
-teaser: "***The Excuse and the Wall***, ***Profiles in Compliance***, ***Raise 'Em Right***, and **By What Standard?** are out now. *The Long Look* begins in January."
+teaser: "***The Excuse and the Wall***, ***Profiles in Compliance***, ***Raise 'Em Right***, and **By What Standard?** are out now. I am writing a memoir, ***Full Disclosure***."
 date: 2026-07-25T00:00:00Z
-lastmod: 2026-12-15T05:10:00-06:00
+lastmod: 2026-12-26T05:15:00-06:00
 ---
 
 *New: [The Machine in the Likeness of a Man's Mind](/posts/essays/the-machine-in-the-likeness-of-a-mans-mind/), on Herbert's warning for the race to AGI, and [The Bill and the Blood](/posts/essays/open-letter-to-donald-trump/), an open letter to the president on the debt, the diesel, and the ammunition that was not in Kyiv.*
@@ -30,6 +30,10 @@ lastmod: 2026-12-15T05:10:00-06:00
 
 The argument is institutional, not electoral. The tools of the presidency have changed little across administrations. What changed is whether a standard exists that an office-holder can be held to, and whether it is stated out loud. The evidence is the primary record: court filings, executive orders, the Federal Register, the docket. I keep those documents close, because a claim about what a government did should be checkable against what the government wrote.
 
-## Beginning in January
+## Writing now: *Full Disclosure*
 
-***The Long Look*** is a book about how someone with ADHD-I manages attention. The repository is empty and the argument is not yet written down; I begin in the second week of January.
+***Full Disclosure: My Whole Story*** is the current project, and it is a memoir — the whole of a life rather than one thread of it used to make an argument. Every book before this one takes a subject and tests it; this one takes the record and tells it in order, which is the harder thing to do honestly, because a memoir has no thesis to hide behind. The front matter and the cover are done. The chapters are what I am working on now.
+
+## Not beginning in January: *The Long Look*
+
+***The Long Look*** was announced here as a book that would begin in January, about how someone with ADHD-I manages attention. It is set aside. The book depends on a year of observation, the observation year did not start, and no new start date has been set. The research and the toolchain remain; the January start does not.

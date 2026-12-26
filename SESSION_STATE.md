@@ -12,6 +12,16 @@
 
 ---
 
+### Content — 26DEC26 — The Now page stops promising a January start
+
+**Philip, 26DEC26: "Update Now to reflect the fact that work on tll won't begin in January. My current project, fd, is a complete memoir."** `content/now.md`, 648 words whole-file, `lastmod: 2026-12-26T05:15:00-06:00`; `date` stays `2026-07-25` because the now page's date is its first publication.
+
+- **The January claim was true when it was written and is not true now.** `AllMyBooks/tll/README.md` records the project **paused 2026-12-24**: the observation year did not start, the dry run measured attendance rather than perception, and "the 2026-12-26 start date and the Q1 2028 publication target are void." The Now page said "I begin in the second week of January," so it was corrected at the source rather than softened.
+- **The section is a deferral, not a deletion.** The reader who saw the announcement is owed the reversal in the open: *Not beginning in January: The Long Look* says it is set aside, that the book depends on a year of observation, that the observation year did not start, and that no new start date has been set. The research and the toolchain remain.
+- **The replacement is the book that exists: a memoir.** *Full Disclosure: My Whole Story* is named as the current project, "the whole of a life rather than one thread of it used to make an argument." The teaser carries it too, because the home page's `.now-card` reads the teaser and not the body — the January sentence was in the teaser and would have outlived the section.
+- **Still contradicts one published page, deliberately.** `content/posts/essays/christmas-letter-2026.md` says "I intend to start a new book in January 2027. The title is *The Long Look*." A dated letter is a record of what was believed on its date; it is not corrected retroactively.
+- **Verified after the last edit:** frontmatter gate OK on the file; `check-book-count.py` 3 claims, 12 books, OK; em-dash gate 1 counted, under the limit; sentence-final prepositions 0; production build 794 pages with both new `<h2>`s, the new teaser in the home card, and no surviving "I begin in the second week of January".
+
 ### Content — 26DEC26 — The 119th Congress, measured rather than summarized
 
 **Philip, 26DEC26: "Publish a piece summarizing its accomplishments and failures … Of those issues, what should the 120th prioritize?"** The piece is `content/posts/essays/one-hundred-twenty-two-days.md` — "One Hundred Twenty-Two Days", 2,312 words whole-file, dated `2026-12-26T04:58:00-06:00`.
