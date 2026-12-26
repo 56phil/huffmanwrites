@@ -12,6 +12,19 @@
 
 ---
 
+### Content — 26DEC26 — The 119th Congress, measured rather than summarized
+
+**Philip, 26DEC26: "Publish a piece summarizing its accomplishments and failures … Of those issues, what should the 120th prioritize?"** The piece is `content/posts/essays/one-hundred-twenty-two-days.md` — "One Hundred Twenty-Two Days", 2,312 words whole-file, dated `2026-12-26T04:58:00-06:00`.
+
+- **The premise was corrected before a word was written, as he asked.** The 119th is not over: its term ends at noon on 3JAN27 ([20th Amendment](https://www.law.cornell.edu/constitution/amendmentxx)). What ended early is the legislating — the Senate's last business finished at 4:24 a.m. on Sunday 20DEC26 and the House followed the next day ([The Fiscal Times](https://www.thefiscaltimes.com/2026/12/21/119th-Congress-Closes-Out-Messy-Lame-Duck-Session)). The piece says both, in that order.
+- **The spine is a count nobody had made: 160 public laws and 122 days of lapsed funding.** GPO's Public Laws collection for the 119th lists 160 public laws (119-1 to 119-162, two numbers unused), 69 in 2025 and 89 in 2026, the newest dated 9DEC26; the same page gives 274 for the 118th and 365 for the 117th. The House Historian's table gives three funding gaps — 43 days from 30SEP25, 3 days from 31JAN26, 76 days from 14FEB26 — the two longest on a fifty-year table whose previous record was 34.
+- **Both findings came from fetchable primaries, which is why this piece exists at all.** congress.gov is 403 to this client and was 403 to the earlier session; govinfo's MODS metadata (`/metadata/pkg/PLAW-119publN/mods.xml`) serves every public law's title, date and bill number, and the law's own HTML confirms its number, so the statute list is measured rather than recalled. Every cited law page was opened and checked to carry its own `Public Law 119-N` string before linking.
+- **The argument, and where it departs from the reporting.** The 120th convenes with 260 House seats and 56 in the Senate ([MS NOW](https://www.ms.now/news/congress-65-year-streak-annual-pentagon-bill)); two thirds is 290 and 67 ([Article I, § 7](https://www.law.cornell.edu/constitution/articlei)), so the president's signature is not optional. The piece ranks the work by what cannot be undone: the 19MAR27 cliff, the debt limit, an authorization carrying the Iran restriction, and the purse itself.
+- **Verified after the last edit:** frontmatter OK; em-dashes 0 counted; sentence-final prepositions 0 (two were fixed — one in `hero_alt`, one in the caption); `check-quotes` 0 attributions; `check-links --online --titles` 21 links, 20 ok, 0 dead, 1 blocked (GAO answers 403 to this client, a fact about the checker); `check-primary-sources` 0 Wikipedia citations across 509 files; hero paths 698 OK; gallery 203 items on 17 pages; `check-render-integrity` 967 pages, 447 ranked related blocks; production build 794 pages; the attribution gate finds all 447 published posts carrying the closing line, this one included, which it did not until the line was added.
+- **Plate 204** (`204-one-hundred-twenty-two-days_*`), an open marble ledger with three slots cut through the pages and amber light rising through each: shadow mean (3.0, 3.4, 4.6) → (17.8, 28.0, 53.0) and (2.1, 3.8, 7.1) → (17.6, 27.9, 52.9) against the (19, 30, 57) house navy, seed 204. Both files are committed with the piece; gallery card added at the top of the essay run.
+
+---
+
 ### Ops — 25DEC26 — A green draft was announced as a failed job
 
 **Found by reading the alert log today.** Line 91 of `huffmanwrites-alerts.log` reads `FAILED digest-assembly (exit 1) — DRAFT READY (not a failure)`, raised at 07:20:40 on a run whose every gate was green — and the desktop banner said "huffmanwrites job failed" with a Basso sound. The path that raised it passed exit 1 to `alert-failure.sh` deliberately, so the alert fired on the success branch. The same shape sits in the Thursday reflection runner, which fires twice a week.
