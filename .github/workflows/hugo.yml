@@ -351,6 +351,10 @@ jobs:
       - name: Check render integrity
         run: python3 scripts/check-render-integrity.py
 
+      # upload-pages-artifact archives with `gtar`, and macOS ships only BSD tar:
+      # `brew install gnu-tar` is a requirement of this runner, or the first
+      # publish dies below with "gtar: command not found" (exit 127) while every
+      # pull request stays green, because a pull request never reaches this step.
       - name: Upload artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5

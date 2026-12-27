@@ -12450,12 +12450,15 @@ class TestRunningBillWatch(unittest.TestCase):
 class TestPythonPin(unittest.TestCase):
     """CI runs the suite on the interpreter this machine runs it on.
 
-    The suite is the gate for every push, and it ran in two places on two
+    The suite is the gate for every push, and it once ran in two places on two
     interpreters: 3.15.x here, whatever `ubuntu-latest` shipped there. A test
     that used newer syntax passed locally and failed the deploy — the same shape
     as the Hugo version drift the repo already pins, and the same remedy: one
-    version, written in both places, with a comparison that turns red when they
-    part.
+    version, compared rather than restated.
+
+    Since 27DEC26 the build runs on this Mac, so the pin is asserted against the
+    interpreter already here instead of downloading one with setup-python; the
+    workflow, this test and scripts/pinned-python.sh read the same PYTHON_VERSION.
 
     The message names both numbers and both files, because the reader's next
     step differs by which side moved.
