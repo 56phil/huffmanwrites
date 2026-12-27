@@ -24,10 +24,10 @@ WORKFLOW="$REPO/.github/workflows/hugo.yml"
 
 pin="${1:-}"
 if [ -z "$pin" ]; then
-  pin="$(sed -n "s/.*python-version: '\([0-9][0-9.]*\)'.*/\1/p" "$WORKFLOW" | head -1)"
+  pin="$(sed -n "s/.*PYTHON_VERSION: '\([0-9][0-9.]*\)'.*/\1/p" "$WORKFLOW" | head -1)"
 fi
 if [ -z "$pin" ]; then
-  echo "pinned-python: no python-version pin in $WORKFLOW, so there is nothing to match" >&2
+  echo "pinned-python: no PYTHON_VERSION pin in $WORKFLOW, so there is nothing to match" >&2
   exit 1
 fi
 
