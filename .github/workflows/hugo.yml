@@ -70,27 +70,37 @@ defaults:
     shell: bash
 
 jobs:
+  # The build runs on the Mac itself — the machine the gate suite's Python pin
+  # and the report jobs already treat as the reference environment — so a pull
+  # request is gated without waiting for a hosted runner. Deploy stays on hosted
+  # Ubuntu: it is a thirty-second job, and the step that publishes is the wrong
+  # place to introduce a dependency on a laptop being awake.
+  #
+  # Consequence worth knowing: the schedule fires below now queue until this
+  # machine's runner is online. A fire at 05:00Z on a sleeping Mac builds when it
+  # wakes rather than at the hour, so a future-dated page is published by the
+  # next push, as the schedule comment already assumes.
   build:
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, macOS, huffmanwrites]
     env:
       HUGO_VERSION: 0.173.0
+      # Parsed by scripts/test_gates.py (TestPythonPin) and by
+      # scripts/pinned-python.sh, which the pre-push hook runs. The build asserts
+      # the interpreter on this runner matches it, instead of downloading one.
+      PYTHON_VERSION: '3.15.3'
     steps:
-      - name: Install Hugo CLI
+      - name: Use the Hugo installed on this runner
         run: |
-          # The package keeps the release's own filename, because `sha256sum -c`
-          # looks up the name the checksums file lists; saving it as `hugo.deb`
-          # made the first version of this step fail with "No such file or
-          # directory" on 17DEC26, before the check could pass. The checksum is
-          # fetched from the same release and verified before install: it catches
-          # a truncated or swapped asset in transit, which `wget` alone reports as
-          # success, though not a compromised release.
-          deb="hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
-          base="https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}"
-          wget -O "${{ runner.temp }}/${deb}" "${base}/${deb}"
-          wget -O "${{ runner.temp }}/hugo_checksums.txt" "${base}/hugo_${HUGO_VERSION}_checksums.txt"
-          cd "${{ runner.temp }}"
-          grep " ${deb}$" hugo_checksums.txt | sha256sum -c -
-          sudo dpkg -i "${{ runner.temp }}/${deb}"
+          # This runner is the Mac, and Homebrew already supplies the version
+          # HUGO_VERSION pins. Assert rather than download: Hugo 0.173.0 ships
+          # macOS as a .pkg installer, which needs sudo on a machine that already
+          # has the binary. A mismatch fails here with both numbers in the
+          # message — the same contract the Python pin keeps below.
+          hugo version
+          hugo version | grep -q "v${HUGO_VERSION}" || {
+            echo "this runner has the wrong Hugo; want v${HUGO_VERSION}" >&2
+            exit 1
+          }
 
       # Pinned, because `npm install -g sass` resolves to whatever is latest on
       # the morning of the run: a major release changes CSS output with no commit
@@ -122,9 +132,15 @@ jobs:
       # line with `platform.python_version()`, so either side moving turns the
       # suite red with the edit to make. Change both together, like HUGO_VERSION.
       - name: Use the same Python the suite is tested on locally
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
-        with:
-          python-version: '3.15.3'
+        run: |
+          # The runner is the Mac the suite is written on, so the interpreter is
+          # already here and setup-python would only download a second one.
+          # Assert the pin instead; TestPythonPin compares the same number from
+          # inside the suite, so either side moving turns the build red with the
+          # edit to make.
+          python3 --version
+          python3 -c "import os, sys; want = os.environ['PYTHON_VERSION']; have = '.'.join(map(str, sys.version_info[:3])); sys.exit(0 if have == want else f'python {have} != {want}')"
+
 
       # Fail the build before deploy if the gallery pagination contract is
       # broken. The layout derives its page count from data/gallery.yml while
@@ -285,7 +301,20 @@ jobs:
       # correct behavior on a machine that holds no secrets. The liveness probe
       # is `--online`, run by the weekly integrity job, not on every push.
       - name: Check credential drift
-        run: python3 scripts/check-secrets.py
+        run: |
+          # The keychain's secret data cannot be read from a launchd agent:
+          # `security find-generic-password -w` fails there with "User interaction
+          # is not allowed", while the same call succeeds in a terminal (measured
+          # 27DEC26 on this runner, whose metadata lookups do work — only the
+          # secret read is refused). The gate compares ~/.secrets against the
+          # keychain, so on the runner it would report all six items as missing.
+          # It runs where it can see them instead: scripts/hooks/pre-push.
+          if ! security find-generic-password -a "$(id -un)" -s huffmanwrites-fal -w >/dev/null 2>&1
+          then
+            echo "keychain secrets are not readable in this session — skipping credential drift"
+            exit 0
+          fi
+          python3 scripts/check-secrets.py
 
       # Fail if a scheduled job's plist cannot be loaded. The weekly integrity
       # check shipped with "--" inside an XML comment, which is illegal, so

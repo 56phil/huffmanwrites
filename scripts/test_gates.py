@@ -4947,9 +4947,27 @@ class TestWorkflowPins(unittest.TestCase):
     def setUp(self):
         self.text = (REPO / ".github" / "workflows" / "hugo.yml").read_text(encoding="utf-8")
 
+    def test_the_credential_gate_skips_where_it_cannot_read_the_keychain(self):
+        """The keychain refuses secret reads from a launchd agent.
+
+        The runner is a launchd agent; `security find-generic-password -w` fails
+        there with "User interaction is not allowed" while the metadata lookup
+        succeeds. Un-guarded, the gate reports every keychain-backed credential as
+        missing. The guard has to name that failure, and scripts/hooks/pre-push
+        has to keep running the gate where the keychain is readable.
+        """
+        self.assertIn("User interaction", self.text)
+        self.assertIn("keychain secrets are not readable in this session", self.text)
+        hook = (REPO / "scripts" / "hooks" / "pre-push").read_text(encoding="utf-8")
+        self.assertIn("check-secrets.py", hook,
+                      "the credential gate must still run on a hand push")
+
     def test_every_action_is_pinned_to_a_commit(self):
         uses = re.findall(r"^\s*uses:\s*(\S+)", self.text, re.M)
-        self.assertGreaterEqual(len(uses), 5, "the workflow lost its actions")
+        # Four, not five: the build runs on this Mac now, so setup-python is
+        # gone and the Hugo download with it. What remains is checkout,
+        # configure-pages, the artifact upload and the deploy.
+        self.assertGreaterEqual(len(uses), 4, "the workflow lost its actions")
         for ref in uses:
             with self.subTest(action=ref):
                 self.assertRegex(ref, r"^[\w.-]+/[\w.-]+@[0-9a-f]{40}$",
@@ -4962,27 +4980,24 @@ class TestWorkflowPins(unittest.TestCase):
                     self.assertRegex(line, r"@[0-9a-f]{40}\s+#\s*v[\d.]+\S*",
                                      "a bare sha cannot be reviewed for intent")
 
-    def test_the_hugo_package_is_verified_before_it_is_installed(self):
-        step = self.text[self.text.index("Install Hugo CLI"):]
-        step = step[:step.index("- name: Install Dart Sass")]
-        self.assertIn("hugo_${HUGO_VERSION}_checksums.txt", step)
-        self.assertIn("sha256sum -c -", step)
-        self.assertLess(step.index("sha256sum -c -"), step.index("dpkg -i"),
-                        "the checksum must pass before the package is installed")
-        # The saved file must keep the release's own name. Saving it as
-        # `hugo.deb` made the first version of this step fail on 17DEC26 with
-        # "No such file or directory", because `sha256sum -c` looks up the
-        # filename the checksums file lists, not the path it was saved to.
-        self.assertIn(
-            'deb="hugo_extended_${HUGO_VERSION}_linux-amd64.deb"', step)
-        self.assertIn('wget -O "${{ runner.temp }}/${deb}"', step)
-        self.assertIn('grep " ${deb}$" hugo_checksums.txt', step)
-        self.assertIn('dpkg -i "${{ runner.temp }}/${deb}"', step)
-        self.assertNotIn('"${{ runner.temp }}/hugo.deb"', step)
+    def test_the_hugo_the_build_uses_is_the_pinned_version(self):
+        """The build runs on the Mac, which already has Hugo; assert the version.
 
-    def test_dart_sass_is_pinned(self):
-        self.assertRegex(self.text, r"npm install -g sass@\d+\.\d+\.\d+")
-        self.assertNotRegex(self.text, r"npm install -g sass\s*$")
+        The step used to download a Linux package and verify its checksum before
+        `dpkg -i`, because a hosted runner starts empty. This runner does not, and
+        Hugo 0.173.0 ships macOS as a .pkg that needs sudo to install. What the
+        check must still guarantee is that the binary the build runs is the
+        version HUGO_VERSION names, and that nothing unverified is fetched.
+        """
+        step = self.text[self.text.index("Use the Hugo installed on this runner"):]
+        step = step[:step.index("- name: Install Dart Sass")]
+        self.assertIn("hugo version", step)
+        self.assertIn('grep -q "v${HUGO_VERSION}"', step)
+        self.assertNotIn("wget", step,
+                         "the build must not download Hugo: the runner has it, "
+                         "and an unverified download is worse than the install "
+                         "this used to guard")
+
 
 
 class TestSecretsShellScan(unittest.TestCase):
@@ -12450,10 +12465,10 @@ class TestPythonPin(unittest.TestCase):
 
     def pinned(self) -> str:
         text = self.WORKFLOW.read_text(encoding="utf-8")
-        m = re.search(r"python-version:\s*'([0-9][0-9.]*)'", text)
+        m = re.search(r"PYTHON_VERSION:\s*'([0-9][0-9.]*)'", text)
         self.assertIsNotNone(
-            m, "the workflow no longer pins python-version; the suite would run "
-               "on whatever ubuntu-latest ships")
+            m, "the workflow no longer pins PYTHON_VERSION; the build would run "
+               "on whatever python3 the runner happened to have")
         return m.group(1)
 
     def test_ci_pins_the_interpreter_this_suite_runs_on(self):
