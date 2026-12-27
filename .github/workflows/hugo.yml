@@ -300,6 +300,14 @@ jobs:
       # (absent in CI) with ~/.secrets (also absent), so it no-ops, which is the
       # correct behavior on a machine that holds no secrets. The liveness probe
       # is `--online`, run by the weekly integrity job, not on every push.
+      - name: Diagnose keychain access
+        run: |
+          echo "USER=${USER:-<unset>}  id=$(id -un)  HOME=$HOME"
+          echo "list-keychains: $(security list-keychains -d user 2>&1 | tr '\n' ' ')"
+          security find-generic-password -a "$(id -un)" -s huffmanwrites-fal >/dev/null 2>&1
+          echo "find-generic-password exit: $?"
+          echo "show-keychain-info: $(security show-keychain-info ~/Library/Keychains/login.keychain-db 2>&1 | head -1)"
+
       - name: Check credential drift
         run: |
           # The runner is a launchd agent, and launchd exports no USER. The
