@@ -77,4 +77,7 @@ A man who counts days is making a small promise every morning. The count will no
 
 That is a lower and more durable achievement than being right.
 
+> **Update, 27 December 2026.** The war this count belongs to appears to be over: "EA on LBC News: Ukraine — Russia Resumes Killing After Christmas Ceasefire" ([EA WorldView, 27 December 2026](https://eaworldview.com/2026/12/ukraine-russia-resumes-killing-after-christmas-ceasefire/)). The number above therefore records where the counting stopped.
+<!-- essay-watch:tally-ukraine -->
+
 *PRH | [huffmanwrites.org](https://www.huffmanwrites.org) | © Philip Huffman*

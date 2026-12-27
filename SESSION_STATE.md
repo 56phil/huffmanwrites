@@ -25,6 +25,33 @@
 
 ---
 
+
+### Maintenance — December 27, 2026 — Amended a published essay (automated)
+
+Written by `com.huffmanwrites.essay-watch` after every gate passed.
+- **Amended:** content/posts/essays/the-tally.md 
+- **Triggers:** tally-ukraine
+[
+  {
+    "id": "floor-ak",
+    "race": "Alaska Senate",
+    "headline": "Alaska Natives powered Peltola\u2019s Senate win. Now they want to be heard.",
+    "url": "https://alaskabeacon.com/2026/12/04/alaska-natives-powered-peltolas-senate-win-now-they-want-to-be-heard/",
+    "date": "2026-12-04 20:20:57+00:00"
+  },
+  {
+    "id": "tally-ukraine",
+    "race": "the Ukraine day count",
+    "headline": "EA on LBC News: Ukraine \u2014 Russia Resumes Killing After Christmas Ceasefire",
+    "url": "https://eaworldview.com/2026/12/ukraine-russia-resumes-killing-after-christmas-ceasefire/",
+    "date": "2026-12-27 12:44:30+00:00",
+    "reason": "ended"
+  }
+]
+- The note is appended below the essay and above the closing attribution, quoting the headline that carries the news.
+
+---
+
 ### Maintenance — December 27, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
