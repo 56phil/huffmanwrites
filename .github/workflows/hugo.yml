@@ -300,22 +300,20 @@ jobs:
       # (absent in CI) with ~/.secrets (also absent), so it no-ops, which is the
       # correct behavior on a machine that holds no secrets. The liveness probe
       # is `--online`, run by the weekly integrity job, not on every push.
-      - name: Diagnose keychain access
-        run: |
-          echo "USER=${USER:-<unset>}  id=$(id -un)  HOME=$HOME"
-          echo "list-keychains: $(security list-keychains -d user 2>&1 | tr '\n' ' ')"
-          security find-generic-password -a "$(id -un)" -s huffmanwrites-fal >/dev/null 2>&1
-          echo "find-generic-password exit: $?"
-          echo "show-keychain-info: $(security show-keychain-info ~/Library/Keychains/login.keychain-db 2>&1 | head -1)"
-
       - name: Check credential drift
         run: |
-          # The runner is a launchd agent, and launchd exports no USER. The
-          # keychain lookup is keyed by account (`security find-generic-password
-          # -a "$USER"`), so without this the gate reads all six keychain items as
-          # missing and reports drift that does not exist — which is exactly what
-          # the first self-hosted run did on 27DEC26.
-          export USER="$(id -un)"
+          # The keychain's secret data cannot be read from a launchd agent:
+          # `security find-generic-password -w` fails there with "User interaction
+          # is not allowed", while the same call succeeds in a terminal (measured
+          # 27DEC26 on this runner, whose metadata lookups do work — only the
+          # secret read is refused). The gate compares ~/.secrets against the
+          # keychain, so on the runner it would report all six items as missing.
+          # It runs where it can see them instead: scripts/hooks/pre-push.
+          if ! security find-generic-password -a "$(id -un)" -s huffmanwrites-fal -w >/dev/null 2>&1
+          then
+            echo "keychain secrets are not readable in this session — skipping credential drift"
+            exit 0
+          fi
           python3 scripts/check-secrets.py
 
       # Fail if a scheduled job's plist cannot be loaded. The weekly integrity

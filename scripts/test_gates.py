@@ -4947,6 +4947,21 @@ class TestWorkflowPins(unittest.TestCase):
     def setUp(self):
         self.text = (REPO / ".github" / "workflows" / "hugo.yml").read_text(encoding="utf-8")
 
+    def test_the_credential_gate_skips_where_it_cannot_read_the_keychain(self):
+        """The keychain refuses secret reads from a launchd agent.
+
+        The runner is a launchd agent; `security find-generic-password -w` fails
+        there with "User interaction is not allowed" while the metadata lookup
+        succeeds. Un-guarded, the gate reports every keychain-backed credential as
+        missing. The guard has to name that failure, and scripts/hooks/pre-push
+        has to keep running the gate where the keychain is readable.
+        """
+        self.assertIn("User interaction", self.text)
+        self.assertIn("keychain secrets are not readable in this session", self.text)
+        hook = (REPO / "scripts" / "hooks" / "pre-push").read_text(encoding="utf-8")
+        self.assertIn("check-secrets.py", hook,
+                      "the credential gate must still run on a hand push")
+
     def test_every_action_is_pinned_to_a_commit(self):
         uses = re.findall(r"^\s*uses:\s*(\S+)", self.text, re.M)
         # Four, not five: the build runs on this Mac now, so setup-python is

@@ -51,4 +51,8 @@ if ! PY="$(scripts/pinned-python.sh)"; then
 fi
 
 echo "pre-push: running the gate suite on $PY before this push (about a minute)…" >&2
+# The credential gate belongs here: it compares ~/.secrets with the login
+# keychain, and the keychain refuses secret reads from a launchd agent, so CI
+# skips it on the self-hosted runner. A hand push is the session that can see it.
+"$PY" scripts/check-secrets.py || exit 1
 exec "$PY" scripts/test_gates.py
