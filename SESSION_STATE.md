@@ -12,6 +12,19 @@
 
 ---
 
+### Infrastructure — 27DEC26 — The site's CI runs on this Mac
+
+**Philip, 27DEC26: "Make the CI operations local for Huffmanwrites too."** The build job of `.github/workflows/hugo.yml` now runs on `huffmanwrites-mac`, a self-hosted runner (labels `self-hosted, macOS, huffmanwrites`) registered against this repository; `deploy` stays on hosted `ubuntu-latest`, because the step that publishes should not depend on this laptop being awake. It is a launchd agent (`./svc.sh install`), like the SudokuDLX runner, and starts at login.
+
+- **The tool steps assert instead of install.** Hugo 0.173.0's macOS release is a `.pkg` that needs sudo, so the step asserts `hugo version` matches `HUGO_VERSION`; `setup-python` would download a second interpreter beside the one the suite is written on, so the step asserts `python3` matches `PYTHON_VERSION` — now the single pin read by the workflow, `TestPythonPin` and `scripts/pinned-python.sh`.
+- **Four pinned actions, not five**: checkout, configure-pages, the artifact upload, the deploy. `test_gates.py` says so where it counts them.
+- **`gtar` is a requirement of this runner.** `upload-pages-artifact` archives with GNU tar and macOS ships BSD tar, so the first publish after the move died in that step with `gtar: command not found` (exit 127) while every pull request stayed green — a pull request never reaches it. `brew install gnu-tar` fixed it, and the step now says why it needs it.
+- **The credential gate cannot run on the runner, and says so.** `security find-generic-password -w` fails from a launchd agent with "User interaction is not allowed" while the metadata lookup succeeds, so the gate read all six keychain items as missing and reported drift that did not exist. It now skips there with that sentence in the log and runs in `scripts/hooks/pre-push` instead, which had only run `test_gates.py`; a hand push is the session that can read the keychain. A gate test pins both halves.
+- **Measured, not assumed:** run 52108526995 — `build` success on `huffmanwrites-mac` (Hugo 0.173.0, the gates, render integrity), `deploy` success on hosted Pages. The scheduled fires at 05:00Z, 06:00Z, 11:00Z, 12:00Z and 13:00Z now queue until this Mac's runner is online, so a future-dated page publishes on the next push — which the workflow's schedule comment already assumes.
+- **A milestone tag, not a version.** `v2026.12.27T1234Z` is annotated and points at `9f90c87`, the commit that was live at 12:34Z; the colon of a literal timestamp is illegal in a git ref, which is why the name is compact. It carries the first release page this repository has had, with no asset: `git checkout v2026.12.27T1234Z && hugo` reproduces that site, and a zip would go stale with the next post.
+
+---
+
 ### Maintenance — December 27, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
