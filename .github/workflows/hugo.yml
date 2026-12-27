@@ -301,7 +301,14 @@ jobs:
       # correct behavior on a machine that holds no secrets. The liveness probe
       # is `--online`, run by the weekly integrity job, not on every push.
       - name: Check credential drift
-        run: python3 scripts/check-secrets.py
+        run: |
+          # The runner is a launchd agent, and launchd exports no USER. The
+          # keychain lookup is keyed by account (`security find-generic-password
+          # -a "$USER"`), so without this the gate reads all six keychain items as
+          # missing and reports drift that does not exist — which is exactly what
+          # the first self-hosted run did on 27DEC26.
+          export USER="$(id -un)"
+          python3 scripts/check-secrets.py
 
       # Fail if a scheduled job's plist cannot be loaded. The weekly integrity
       # check shipped with "--" inside an XML comment, which is illegal, so
