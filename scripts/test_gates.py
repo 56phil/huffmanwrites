@@ -355,6 +355,34 @@ class TestQuoteRules(unittest.TestCase):
         finally:
             cq.fetch_text = orig
 
+    def test_a_bot_challenge_shell_is_unverified_not_accused(self):
+        # Measured 28DEC26: The Times answered with HTTP 200, 1,337 bytes and
+        # the title "Verifying Device" — no JSON-LD paywall marker either — and
+        # the gate failed a correct citation as "does not contain". A challenge
+        # shell is a statement about the checker, never about the source. The
+        # second half is the guard: a served page that really lacks the words
+        # still fails.
+        orig = cq.fetch_text
+        try:
+            shell = ("<html><head><title>Verifying Device</title></head><body>"
+                     "<p>Checking your browser before accessing.</p>"
+                     "</body></html>")
+            cq.fetch_text = lambda url: ("200", shell)
+            self.assertEqual(
+                cq.check_online("https://www.thetimes.com/article/x",
+                                "It was like feeding the monster", True),
+                [])
+            served = ("<html><head><title>The Big Short review</title></head><body>"
+                      + "<p>unrelated content that is served in full</p>" * 20 +
+                      "</body></html>")
+            cq.fetch_text = lambda url: ("200", served)
+            fails = cq.check_online("https://www.thetimes.com/article/x",
+                                    "It was like feeding the monster", True)
+            self.assertEqual(len(fails), 1, fails)
+            self.assertIn("does not contain", fails[0])
+        finally:
+            cq.fetch_text = orig
+
     def test_a_paywalled_page_is_unverified_not_accused(self):
         # Measured 18DEC26: The Times sets `"isAccessibleForFree": false` in its
         # JSON-LD and withholds the body. An absent quotation there is a fact

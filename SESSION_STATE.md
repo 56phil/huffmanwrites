@@ -35,6 +35,25 @@ Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
 
 ---
 
+### Ops — 28DEC26 — the online sweep's one red was a bot wall read as a fabrication
+
+**Philip asked for the 14:00 sweep early, and running it by hand found the one red the scheduled run would have reported at 14:00.** `check-quotes.py --online` failed a single citation:
+
+```
+content/posts/summaries/the-big-short-summary.md:71:
+  https://www.thetimes.com/world/us-world/article/...-38zcl9d52fr
+  does not contain 'It was like feeding the monster. We fed the monster until it'
+```
+
+**It is a false accusation, and the page proves it.** The Times answered this fetch with **HTTP 200, 1,337 bytes, and `<title>Verifying Device</title>`** — a bot challenge, with no article and no `"isAccessibleForFree"` JSON-LD either, so neither existing exemption applied and the citation fell through to the mismatch branch. A browser given the same URL serves the 256,934-byte article (the body sits behind the wall; the marker is on the page a person sees, not on the shell a client gets).
+
+- **The gate gained a third unreadable-source shape: a wall.** `check-quotes.py` now recognises a challenge shell by its title (`verifying device`, `just a moment`, `human verification`, `attention required`, … — the same vocabulary as `check-links.py`'s `_WALL_TITLE`, because it is the same failure) and reports `unverified`, never `does not contain`. It runs only in the branch where the wording is absent, so a page that does carry the words is checked as before.
+- **Both directions are pinned** by `test_a_bot_challenge_shell_is_unverified_not_accused`: the shell returns no failure, and a fully served page that really lacks the words still fails with `does not contain`.
+- **The citation is kept, not edited.** This is the second time The Times has produced this exact false accusation (18DEC26 was the paywall JSON-LD, now the wall), which is why the exemption list grows by evidence rather than by suspicion.
+- **The rest of the sweep, measured:** reading-list artifacts agree; links offline OK over 8,326; links online **0 dead** of 3,905 (2,954 ok, 106 redirecting, 714 blocked, 131 unverified); quoted name details OK, 48 checked, 0 absent; the `--titles` pass reported 53 mismatches, all the known heuristic noise; both credential gates OK, 6 credentials. After the fix the corpus quote sweep exits 0 over 128 attributions, and the suite runs 1,009 tests OK.
+
+---
+
 ### Infrastructure — 27DEC26 — The site's CI runs on this Mac
 
 **Philip, 27DEC26: "Make the CI operations local for Huffmanwrites too."** The build job of `.github/workflows/hugo.yml` now runs on `huffmanwrites-mac`, a self-hosted runner (labels `self-hosted, macOS, huffmanwrites`) registered against this repository; `deploy` stays on hosted `ubuntu-latest`, because the step that publishes should not depend on this laptop being awake. It is a launchd agent (`./svc.sh install`), like the SudokuDLX runner, and starts at login.

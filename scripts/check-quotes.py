@@ -157,6 +157,30 @@ _ANY_TAG = re.compile(r"<[^>]+>")
 # is a fact about the paywall and not about the citation.
 PAYWALL_JSON = re.compile(r'"isAccessibleForFree"\s*:\s*false', re.I)
 
+# A bot challenge served with HTTP 200 and no article in it. Measured 28DEC26:
+# The Times answered this fetch with 1,337 bytes and the title "Verifying
+# Device", so the JSON-LD paywall marker was absent as well and the gate
+# reported a correct citation as "does not contain the words it is cited for".
+# That is the same false accusation the paywall and client-rendered exemptions
+# exist to prevent, reached through a third shape: a wall, not a page. The
+# vocabulary matches `check-links.py`'s `_WALL_TITLE`, because it is the same
+# failure and a second spelling of it would drift.
+WALL_TITLE = re.compile(
+    r"just a moment|attention required|are you a robot|human verification|"
+    r"access denied|verify you are human|checking your browser|"
+    r"one more step|enable javascript|verifying device",
+    re.I,
+)
+
+
+def is_wall_page(body: str) -> bool:
+    """True when the response is a challenge shell rather than the page asked for."""
+    m = re.search(r"<title[^>]*>(.*?)</title>", body, re.S | re.I)
+    if not m:
+        return False
+    title = re.sub(r"\s+", " ", html.unescape(m.group(1))).strip()
+    return bool(WALL_TITLE.search(title))
+
 
 def html_to_text(body: str) -> str:
     """Reduce HTML to comparable text: entities decoded, inline markup removed.
@@ -697,6 +721,11 @@ def check_online(url: str, needle: str, quiet: bool) -> "list[str]":
             if not quiet:
                 print(f"quotes:   unverified — {url} (paywalled: the article "
                       "body is not served to this fetch)")
+            return []
+        if is_wall_page(body):
+            if not quiet:
+                print(f"quotes:   unverified — {url} (bot challenge: the host "
+                      "served a verification shell, not the page)")
             return []
 
     # Compare on folded text: apostrophes straightened, case dropped, entity
