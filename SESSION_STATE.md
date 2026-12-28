@@ -37,6 +37,17 @@ Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
 ---
 
 
+### Content — 28DEC26 — Published "What We Have Become"
+
+**Philip, 28DEC26: "In light of the bombing of Cuba, I grieve for what my nation has become, dangerously evil and selfish. Publish an essay that says so."** The piece is `content/posts/essays/what-we-have-become.md`, 1,884 words whole-file, plate 205 (`205-havana-strike_{16x9,4x5}`), tags essays / civics / politics / foreign-policy.
+
+- **The event, read rather than recalled.** U.S. F-35s struck four warehouse units at the Port of Havana at 02:00 EST on 28DEC26 with thirty-two guided bombs, launched from outside Cuban airspace; Díaz-Canel reported one person injured and denied the drone program's existence. Sources fetched and quoted verbatim: CBS News (timing, bomb count, Mike Lee on the absent AUMF, Jeffries, the 23 dead and 871 wounded in the Iran war), BBC News (the oil blockade, Rubio, "flew right over the island"), Local 10 of Miami (the Versailles celebration, and the strike as the most direct confrontation since the Bay of Pigs in 1961), the National Archives (the Platt Amendment "virtually made Cuba a U.S. protectorate", Guantánamo retained after 1934), and the Office of the Historian (the 1962 pledge not to invade, and 1959).
+- **AP and AFP were dropped, not cited from memory.** Both answer curl with a wall (AP 5,499 bytes, AFP 456), so their copy was not used; every quotation in the piece is one the gate refetched.
+- **Gates, after the last edit:** `check-links --online --titles` 6/6 ok (two title-mismatch notes, both the known heuristic: history.state.gov serves a generic `<title>`, and the Local 10 anchor names the outlet), `check-quotes --online` OK, `check-quote-names --online` OK, `check-emdashes` 0, `check-prepositions` 0, frontmatter OK, hero paths OK, `check-taxonomy-titles` OK after adding `content/tags/foreign-policy/_index.md`, `check-credo` OK across 569 files, and `hugo --gc --minify` clean.
+- **Both prose rules met with room to spare:** zero em-dashes, zero stranded prepositions.
+
+---
+
 ### Ops — 28DEC26 — essay-watch published a false ending; the trigger and the note are both fixed
 
 **The 27DEC26 09:30 run of `com.huffmanwrites.essay-watch` appended a note to `content/posts/essays/the-tally.md` asserting the Ukraine war "appears to be over" and that "the number above therefore records where the counting stopped." Both halves were false.** The trigger was the headline "EA on LBC News: Ukraine — Russia Resumes Killing After Christmas Ceasefire" (EA WorldView, 27DEC26 12:44Z), which fired on the bare `ceasefire` alternative in `ENDED`. A ceasefire is a pause, and this one had already broken the morning before: EA WorldView published "Russia Fires Missiles On Kyiv Immediately After End of Christmas Ceasefire" (Day 1,766) on 26DEC26 and Day 1,767 on 27DEC26, and the count is at **Day 1,768** on 28DEC26; Iran is at Day 304. Every gate passed, because no gate reads a note's argument.
