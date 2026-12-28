@@ -54,14 +54,21 @@ def send_date(fields: dict) -> str:
     return dt.datetime.fromisoformat(stamp).strftime("%B %-d, %Y")
 
 
-def masthead(date_line: str) -> str:
+def masthead(date_line: str, series: str = "Stoic Saturday") -> str:
+    """The inbox masthead: monogram, the series name, and the send date.
+
+    `series` is a parameter, defaulted, because 28DEC26 sent an essay to the
+    same list and a masthead reading "Stoic Saturday" over a piece about the
+    bombing of Havana would have been a false label on the one line every
+    reader sees first. A draft overrides it with `sendfox_series`.
+    """
     return (
         '<div style="text-align:center;padding:4px 0 16px;'
         'border-bottom:1px solid #D4820A;margin-bottom:26px;">'
         f'<img src="{MONOGRAM}" width="120" height="120" alt="PRH" '
         'style="display:block;margin:0 auto 12px;border:0;outline:none;text-decoration:none;">'
         '<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:15px;'
-        'letter-spacing:4px;text-transform:uppercase;color:#131E39;">Stoic Saturday</div>'
+        f'letter-spacing:4px;text-transform:uppercase;color:#131E39;">{html.escape(series)}</div>'
         '<div style="font-family:Georgia,\'Times New Roman\',serif;font-size:13px;'
         f'color:#6E6E6E;margin-top:6px;">{html.escape(date_line)}</div>'
         "</div>"
@@ -81,11 +88,22 @@ def body_html(markdown: str) -> str:
     return done.stdout
 
 
-def footer(slug: str) -> str:
+def footer(slug: str, page: "str | None" = None) -> str:
+    """The link home and the unsubscribe line.
+
+    `page` is the published path when the draft is not a digest: the Stoic
+    Saturday footer points at /posts/digests/<slug>/, and an essay sent to the
+    same list must point at its own page rather than at a letter that does not
+    exist.
+    """
+    if page:
+        link = f'<p><a href="{SITE}{page}">Read this on the site</a></p>\n'
+    else:
+        link = f'<p><a href="{SITE}/posts/digests/{slug}/">Read this letter on the site</a></p>\n'
     return (
         "\n<hr>\n"
-        f'<p><a href="{SITE}/posts/digests/{slug}/">Read this letter on the site</a></p>\n'
-        '<p><a href="{{unsubscribe_url}}">Unsubscribe</a></p>\n'
+        + link
+        + '<p><a href="{{unsubscribe_url}}">Unsubscribe</a></p>\n'
     )
 
 
@@ -101,7 +119,10 @@ def main() -> int:
         raise SystemExit(f"digest-email: no such draft: {path}")
     fields, body = frontmatter(path.read_text())
     slug = args.slug or path.stem
-    page = CHARSET + masthead(send_date(fields)) + body_html(body) + footer(slug)
+    series = fields.get("sendfox_series") or "Stoic Saturday"
+    page_path = fields.get("sendfox_page") or None
+    page = (CHARSET + masthead(send_date(fields), series) + body_html(body)
+            + footer(slug, page_path))
     if args.out:
         pathlib.Path(args.out).write_text(page)
     else:

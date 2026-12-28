@@ -9481,6 +9481,26 @@ class TestDigestEmail(unittest.TestCase):
         self.assertIn("https://www.huffmanwrites.org/", head)
         self.assertNotIn("https://huffmanwrites.org/", head)
 
+    def test_a_non_digest_sent_to_the_list_names_its_own_series_and_page(self):
+        # 28DEC26 sent an essay to the same list. Two labels travel with every
+        # message and both would have been false: a masthead reading "Stoic
+        # Saturday" over a piece about the bombing of Havana, and a footer link
+        # pointing at /posts/digests/<slug>/ for a page that is not a letter.
+        # The defaults are the digest's, so a letter that sets neither field
+        # renders exactly as it did before.
+        self.assertIn("Stoic Saturday", de.masthead("October 31, 2026"))
+        self.assertIn("Foreign Policy", de.masthead("December 28, 2026", "Foreign Policy"))
+        self.assertNotIn("Stoic Saturday", de.masthead("December 28, 2026", "Foreign Policy"))
+
+        letter = de.footer("stoic-saturday-x")
+        self.assertIn("/posts/digests/stoic-saturday-x/", letter)
+        self.assertIn("Read this letter on the site", letter)
+
+        essay = de.footer("what-we-have-become", "/posts/essays/what-we-have-become/")
+        self.assertIn("/posts/essays/what-we-have-become/", essay)
+        self.assertNotIn("/posts/digests/", essay)
+        self.assertIn("Read this on the site", essay)
+
     def test_frontmatter_is_split_from_a_body_that_may_contain_rules(self):
         text = ('---\ntitle: "Stoic Saturday: X"\ndate: 2026-10-31T06:00:00-05:00\n---\n'
                 "Body line.\n\n---\n\nAfter a horizontal rule.\n")

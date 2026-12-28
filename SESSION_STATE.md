@@ -58,6 +58,11 @@ Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.
 - **Gates, after the last edit:** `check-links --online --titles` 6/6 ok (two title-mismatch notes, both the known heuristic: history.state.gov serves a generic `<title>`, and the Local 10 anchor names the outlet), `check-quotes --online` OK, `check-quote-names --online` OK, `check-emdashes` 0, `check-prepositions` 0, frontmatter OK, hero paths OK, `check-taxonomy-titles` OK after adding `content/tags/foreign-policy/_index.md`, `check-credo` OK across 569 files, and `hugo --gc --minify` clean.
 - **Both prose rules met with room to spare:** zero em-dashes, zero stranded prepositions.
 
+**Philip, 28DEC26, an hour after publication: "Send it to the digest list as well."** Sent to the primary list (639865) as campaign **3194220**, `sent_at 2026-12-28T15:09:01Z` (09:09 CST), subject "What We Have Become". The draft was `pending/2026-12-28-what-we-have-become.md` (gitignored, moved to `pending/archive/` after the send), rendered by `scripts/digest-email.py` and created by `scripts/digest-campaign.py --schedule`, which turned a past send hour into the next available minute rather than refusing.
+
+- **The renderer had two labels hardcoded to the digest, and both would have been false on this message.** `masthead()` printed "Stoic Saturday" over a piece about the bombing of Havana, and `footer()` linked `/posts/digests/<slug>/` for a page that is not a letter. Both are now optional frontmatter fields with the digest's own values as defaults, `sendfox_series` and `sendfox_page`, so a letter that sets neither renders exactly as before (measured: `TestDigestEmail` passes unchanged, plus one new test pinning both directions).
+- **The whole essay went in the body, 1,787 words of draft, with one sentence of explanation at the top** ("This is an essay rather than the Saturday letter"), because a list that receives a 1,500-word letter every Saturday should not be handed a link and no text. The footer carries the page link and the unsubscribe placeholder.
+
 ---
 
 ### Ops — 28DEC26 — essay-watch published a false ending; the trigger and the note are both fixed
