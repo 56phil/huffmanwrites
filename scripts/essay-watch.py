@@ -127,18 +127,32 @@ NOT_YET = re.compile(
 # matched `end`; "Kyiv's Surrender of Territory" matched `surrender` — an object
 # ceded, not a war over. A war ends in a clause about the war, so the verb has to
 # be attached to one, and `surrenders` must not be followed by `of`.
+#
+# A bare ceasefire is not the war ending, and the third false amendment came
+# from treating it as one (27DEC26): "Ukraine — Russia Resumes Killing After
+# Christmas Ceasefire" fired on the token, and the note it wrote asserted the
+# war "appears to be over" while the count published Day 1,767 that morning and
+# Day 1,768 the next. A ceasefire is a pause that can break — this one did, on
+# 26DEC26 — so the token alternative is gone; only a clause about the war, or a
+# surrender, counts. The same morning's "Russia Fires Missiles On Kyiv
+# Immediately After End of Christmas Ceasefire" would have fired on the token
+# too.
 ENDED = re.compile(
-    r"\b(?:war|conflict)\b[^.!?]{0,40}?\b(?:is|are|has|now)?\s*"
-    r"(?:over|ends?|ended|finished)\b"
-    r"|\b(?:ceasefire|cease-fire|peace deal|truce|armistice|capitulat\w*)\b"
+    r"\b(?:war|conflict)\b[^.!?]{0,30}?\b(?:is|are|was|has|now)\s+"
+    r"(?:over|finished|done)\b"
+    r"|\b(?:war|conflict)\b[^.!?]{0,30}?\b(?:ends?|ended|finished)\b"
+    r"|\bcapitulat\w*\b"
     r"|\bsurrenders?\b(?!\s+of\b)",
     re.I,
 )
 # A headline that mentions an end in order to deny one. Vetoes the match: a
 # missed finding is a silent no-op, while a false one edits a published page.
+# The resumption verbs are the ceasefire lesson applied to the war clause: a
+# headline reading "War Resumes" or "Ceasefire Collapses" is not an ending.
 NOT_ENDED = re.compile(
     r"\b(?:not|no|without|yet to|denies|denied|rejects?|rejected|"
-    r"fails?|failed|unlikely)\b",
+    r"fails?|failed|unlikely|resum(?:es|ed|ing)|broke|breaks|breaking|"
+    r"collaps(?:es|ed|ing)|violat(?:ed|es|ion|ions))\b",
     re.I,
 )
 

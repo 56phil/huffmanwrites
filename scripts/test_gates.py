@@ -10581,10 +10581,13 @@ class TestEssayWatch(unittest.TestCase):
     def _is_ended(self, title):
         return bool(ew.ENDED.search(title)) and not ew.NOT_ENDED.search(title)
 
-    def test_the_two_amendments_that_asserted_a_false_ending_do_not_fire(self):
+    def test_the_amendments_that_asserted_a_false_ending_do_not_fire(self):
         # Both of these edited a live page to say a war "appears to be over"
         # while the count was publishing daily (20NOV26: Ukraine Day 1,730,
-        # Iran Day 267). The trigger, not the note, was the defect.
+        # Iran Day 267). The trigger, not the note, was the defect. The three
+        # December headlines are the same defect through the ceasefire token,
+        # which asserted the ending on 27DEC26 while the count ran to Day
+        # 1,767 then Day 1,768.
         for title in (
             "EA on Pakistan TV: After US Elections, A Chance to End War on Iran?",
             "EA-Ukraine VideoCast: How Putin and Trump Are Pursuing "
@@ -10592,16 +10595,29 @@ class TestEssayWatch(unittest.TestCase):
             "Trump\u2019s Taco Over US Strikes on Iran",
             "War on Iran Has Not Ended",
             "Ukraine War Ends Without a Deal",
+            "EA on LBC News: Ukraine \u2014 Russia Resumes Killing After "
+            "Christmas Ceasefire",
+            "Ukraine War, Day 1,766: Russia Fires Missiles On Kyiv "
+            "Immediately After End of Christmas Ceasefire",
+            "Ukraine War, Day 1,767: Zelensky Warns of Russia\u2019s "
+            "\u201cMassive Attack\u201d Before New Year\u2019s Ceasefire",
+            "EA on Pakistan TV: No, Russia Does Not Want A Ceasefire In Ukraine",
+            "Ukraine War Ends, Fighting Resumes Near Kharkiv",
+            "Ukraine War Is Over as Ceasefire Collapses",
+            "Ukraine War, Day 1,755: G20 Leaders Challenge Putin Over His "
+            "Invasion of Ukraine",
         ):
             self.assertFalse(self._is_ended(title), title)
 
     def test_a_war_actually_ending_is_still_detected(self):
-        # The narrowing must not make the watcher inert.
+        # The narrowing must not make the watcher inert. "Ceasefire Reached in
+        # Ukraine" used to be here and was removed on 27DEC26: the note it
+        # licensed was published over a count that was still running, and a
+        # ceasefire is a pause, not an ending.
         for title in (
             "Ukraine War Ends After Four Years",
             "US War on Iran Is Over",
             "War in Ukraine Is Over",
-            "Ceasefire Reached in Ukraine",
             "Russia Capitulates in Kharkiv",
             "Ukrainian Forces Surrender in Mariupol",
         ):

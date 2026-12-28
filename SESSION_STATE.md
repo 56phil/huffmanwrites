@@ -26,7 +26,20 @@
 ---
 
 
+### Ops — 28DEC26 — essay-watch published a false ending; the trigger and the note are both fixed
+
+**The 27DEC26 09:30 run of `com.huffmanwrites.essay-watch` appended a note to `content/posts/essays/the-tally.md` asserting the Ukraine war "appears to be over" and that "the number above therefore records where the counting stopped." Both halves were false.** The trigger was the headline "EA on LBC News: Ukraine — Russia Resumes Killing After Christmas Ceasefire" (EA WorldView, 27DEC26 12:44Z), which fired on the bare `ceasefire` alternative in `ENDED`. A ceasefire is a pause, and this one had already broken the morning before: EA WorldView published "Russia Fires Missiles On Kyiv Immediately After End of Christmas Ceasefire" (Day 1,766) on 26DEC26 and Day 1,767 on 27DEC26, and the count is at **Day 1,768** on 28DEC26; Iran is at Day 304. Every gate passed, because no gate reads a note's argument.
+
+- **The trigger is narrowed, not deleted.** The bare `ceasefire|cease-fire|peace deal|truce|armistice` alternative is gone from `ENDED` — only a clause about the war, a capitulation, or a surrender counts now. The war clause also required tightening: `war … Over` matched the preposition in "G20 Leaders Challenge Putin **Over** His Invasion of Ukraine", so it now needs an auxiliary (`is/are/was/has/now`) or an `ends/ended/finished` verb within thirty characters. Resumption verbs (`resumes/resumed`, `broke/breaks`, `collapses`, `violations`) veto, in `NOT_ENDED`.
+- **The tests moved with it.** `test_a_war_actually_ending_is_still_detected` lost the row "Ceasefire Reached in Ukraine", which was the exact licence this defect used, and five false-positive rows were added: the three 27DEC26 headlines, the "No, Russia Does Not Want A Ceasefire" headline, "War Ends, Fighting Resumes", "War Is Over as Ceasefire Collapses", and the prepositional "Over" one.
+- **The artifact is corrected, not annotated.** The false note and its `essay-watch:tally-ukraine` marker were removed from the essay (a marker left behind would have suppressed a genuine future finding), so the page reads as it did before the amendment. `lastmod` moved to `2026-12-28T04:30:00-06:00`.
+- **Verified after the edits:** `python3 scripts/test_gates.py` — 1007 tests, OK; `check-emdashes` and `check-prepositions` on the file, 0 each; `check-report-frontmatter.py --anchors-corpus` OK, 450 posts; `hugo --gc --minify` clean, and the rendered page carries no note. Re-scanning the live EA WorldView author feed (100 items) with the fixed classifier: 0 would fire for either series.
+
+---
+
 ### Maintenance — December 27, 2026 — Amended a published essay (automated)
+
+*(Correction, 28DEC26: the `tally-ukraine` amendment this entry records was false and has been reverted; see the Ops entry above. The `floor-ak` finding in the same run was an already-amended no-op.)*
 
 Written by `com.huffmanwrites.essay-watch` after every gate passed.
 - **Amended:** content/posts/essays/the-tally.md 
