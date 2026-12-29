@@ -5013,7 +5013,7 @@ class TestWorkflowPins(unittest.TestCase):
 
         The step used to download a Linux package and verify its checksum before
         `dpkg -i`, because a hosted runner starts empty. This runner does not, and
-        Hugo 0.173.0 ships macOS as a .pkg that needs sudo to install. What the
+        Hugo 0.173.2 ships macOS as a .pkg that needs sudo to install. What the
         check must still guarantee is that the binary the build runs is the
         version HUGO_VERSION names, and that nothing unverified is fetched.
         """

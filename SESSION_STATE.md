@@ -12,6 +12,16 @@
 
 ---
 
+### Ops — 29DEC26 — Re-pinned Hugo to 0.173.2, which had been failing every deploy
+
+Homebrew relinked `hugo` to v0.173.2 at 11:44 CST on 28DEC26 (Cellar birth 27DEC 08:59, BuildDate 2026-12-27). The workflow asserts the runner's own binary against `HUGO_VERSION`, which still said 0.173.0, so every deploy from 17:44Z on 28DEC26 failed at that step — measured on run 52516943438, with no green run between — and the 29DEC26 SITREP, the next push, reached `main` with no page a reader could open. The daily-sitrep run exited 1 at 06:12 for that reason and its log records the deploy's failure rather than a gate's; its mirror step had already succeeded, so the vault has the piece.
+
+The re-pin was reviewed before it moved, per the rule. Both binaries built this tree at `--gc --minify --baseURL https://www.huffmanwrites.org/` — 0.173.0 from the official `hugo_withdeploy_0.173.0_darwin-universal.pkg`, extracted with `pkgutil --expand-full` and checksum-verified against the release's own list, and Homebrew's 0.173.2 — into separate destinations, and `diff -rq` reported nothing across **1,792 files each** (index.html 25,410 bytes on both). No page, URL, summary or attribute differs, so there was no diff to accept, unlike the 0.172.4 → 0.173.0 move that changed 232 summaries.
+
+Moved together, as `TestHugoVersionPin` requires: `HUGO_VERSION` in `.github/workflows/hugo.yml`, both prose copies in `CLAUDE.md`, and the step's own comment. The Deployment paragraph's `.deb`-and-`dpkg` sentence was corrected while it was open — it described a download the workflow stopped doing when the build moved to this Mac — and its "five actions" is four now, so the count was fixed with it. A stray `.publish-sitrep.sh`, the one-off the SITREP writer wrote when its tail call was refused at the permission prompt, was deleted untracked.
+
+---
+
 ### Maintenance — December 29, 2026 — Published the daily-sitrep report (automated)
 
 Auto-published by `com.huffmanwrites.daily-sitrep` after every gate passed.

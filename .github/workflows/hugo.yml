@@ -83,7 +83,7 @@ jobs:
   build:
     runs-on: [self-hosted, macOS, huffmanwrites]
     env:
-      HUGO_VERSION: 0.173.0
+      HUGO_VERSION: 0.173.2
       # Parsed by scripts/test_gates.py (TestPythonPin) and by
       # scripts/pinned-python.sh, which the pre-push hook runs. The build asserts
       # the interpreter on this runner matches it, instead of downloading one.
@@ -92,7 +92,7 @@ jobs:
       - name: Use the Hugo installed on this runner
         run: |
           # This runner is the Mac, and Homebrew already supplies the version
-          # HUGO_VERSION pins. Assert rather than download: Hugo 0.173.0 ships
+          # HUGO_VERSION pins. Assert rather than download: Hugo 0.173.2 ships
           # macOS as a .pkg installer, which needs sudo on a machine that already
           # has the binary. A mismatch fails here with both numbers in the
           # message — the same contract the Python pin keeps below.
