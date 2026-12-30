@@ -12,6 +12,20 @@
 
 ---
 
+### Ops — 30DEC26 — The 04DEC26 SITREP gap is permanent
+
+Philip, 30DEC26: "That gap is permanent." The Global SITREP has no edition for 4 December 2026 — the writer exited 1 at 06:17 on a 502 from `ollama.com` before the retry loop existed, and a manual re-run at 18:35 timed out against the same host — and it never will. The date is closed, not missing.
+
+What that settles, since it changes what a check is allowed to say:
+
+- **No backfill.** A December 4 edition written later would be a fabricated contemporaneous document: its figures are that morning's and cannot be reconstructed from later reporting, and the writer may not recall a figure. Nothing in the archive is owed this file.
+- **The absence is not a defect.** `sitrep-watchdog.py` only ever asks about today, so it has never flagged it; a sweep, a stocktake, or a session that lists missing editions should carry 04DEC26 as explained and permanent rather than as a gap to close. This supersedes the "known gap" framing used in the 30DEC status reply.
+- **The mechanism that failed is already fixed and tested:** `SITREP_WRITER_ATTEMPTS` retries the writer and deletes `$ARTICLE` before each attempt. The gap is the argument for that loop, not an argument for a repair.
+
+Recorded in `CLAUDE.md` under the daily SITREP section in the same change, so the skill and the state file cannot disagree.
+
+---
+
 ### Maintenance — December 29, 2026 — Published the chiefs-weekly-report report (automated)
 
 Auto-published by `com.huffmanwrites.chiefs-weekly-report` after every gate passed.
