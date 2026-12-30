@@ -2057,6 +2057,77 @@ class TestChiefsReport(unittest.TestCase):
         self.assertIn("Eastern time", out)
         self.assertNotIn("4:25 p.m. Central", out)
 
+    def test_a_streaming_only_broadcast_is_flagged_and_a_linear_one_is_not(self):
+        # Measured 29DEC26: ESPN's record for Chiefs at Chargers carried one
+        # broadcast object, Streaming / National / Peacock, while the game also
+        # aired on KSHB in Kansas City and KNBC in Los Angeles. "Broadcast:
+        # Peacock" is true nationally and incomplete for a reader in the two
+        # home markets, so the shape is detected rather than left to the writer
+        # to notice.
+        def game(bcasts):
+            return {
+                "id": "1", "date": "2027-01-03T01:00Z", "week": {"number": 17},
+                "competitions": [{
+                    "status": {"type": {"completed": False, "state": "pre",
+                                        "description": "Scheduled"}},
+                    "competitors": [
+                        {"homeAway": "home", "team": {"abbreviation": "LAC"}},
+                        {"homeAway": "away", "team": {"abbreviation": "KC"}},
+                    ],
+                    "broadcasts": bcasts,
+                }],
+            }
+        streaming = game([{"media": {"shortName": "Peacock"},
+                           "type": {"shortName": "Streaming"},
+                           "market": {"type": "National"}, "isNational": True}])
+        self.assertTrue(ck.describe_game(streaming, "KC")["streaming_only"])
+        linear = game([{"media": {"shortName": "CBS"},
+                        "type": {"shortName": "TV"},
+                        "market": {"type": "National"}, "isNational": True}])
+        self.assertFalse(ck.describe_game(linear, "KC")["streaming_only"])
+        both = game([{"media": {"shortName": "Peacock"},
+                      "type": {"shortName": "Streaming"},
+                      "market": {"type": "National"}, "isNational": True},
+                     {"media": {"shortName": "NBC"},
+                      "type": {"shortName": "TV"},
+                      "market": {"type": "National"}, "isNational": True}])
+        self.assertFalse(ck.describe_game(both, "KC")["streaming_only"],
+                         "a game carried both ways is not an exclusive")
+        self.assertFalse(ck.describe_game(game([]), "KC")["streaming_only"])
+
+    def test_the_pack_says_which_half_of_the_broadcast_answer_it_does_not_carry(self):
+        # The collector cannot see a local simulcast: the league feed has no
+        # field for one. A pack that stops at "Broadcast: Peacock" leaves the
+        # writer to assume there is no free option, which is the error that
+        # published on 29DEC26 and had to be amended the same evening. The note
+        # must appear for the streaming shape and stay silent for an ordinary
+        # national broadcast, where it would be noise.
+        def render(streaming_only):
+            return ck.render({
+                "today": "2026-12-29", "generated": "x",
+                "team": {"name": "KC", "abbreviation": "KC"},
+                "season": {"phase": "Regular Season", "period": "Week 17",
+                           "period_detail": "", "starts": "a", "ends": "b"},
+                "games_played": 15, "news": [],
+                "next_game": {
+                    "opponent": "LAC", "opponent_name": "Los Angeles Chargers",
+                    "week": 17, "date": "2027-01-03T01:00Z", "home": False,
+                    "venue": "SoFi Stadium", "broadcasts": ["Peacock"],
+                    "streaming_only": streaming_only, "links": [],
+                    "opponent_record": "3-12 (0-7 home)",
+                    "kickoff": ck.kickoff("2027-01-03T01:00Z", "LAC"),
+                },
+                "next_summary": {},
+                "markets": {"kalshi": [], "polymarket": [], "kalshi_win_total": [],
+                            "failures": []},
+            })
+        out = render(True)
+        self.assertIn("**Local carriage:**", out)
+        self.assertIn("no over-the-air channel", out)
+        self.assertIn(ck.CHIEFS_OTA, out)
+        self.assertIn("name no channel the page", out)
+        self.assertNotIn("**Local carriage:**", render(False))
+
     def test_the_predictor_resolves_names_only_from_observed_ids(self):
         # The projection identifies teams by numeric id, and printing the raw id
         # leaves the writer guessing which side is which. Guessing a NAME is

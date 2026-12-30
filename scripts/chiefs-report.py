@@ -102,6 +102,14 @@ _TZ_LABEL = {"CST": "Central", "CDT": "Central", "MST": "Mountain", "MDT": "Moun
 NEWS_WINDOW_DAYS = 14
 NEWS_LIMIT = 25
 
+# The Chiefs' over-the-air affiliate, which is the free path to a game the
+# national carrier streams. A pointer for the writer, never a claim the pack
+# makes on its own: measured 29DEC26, ESPN's broadcast record for Chiefs at
+# Chargers named `Peacock` alone and said nothing about the NBC stations in the
+# two home markets, so the pack states what it does not carry and the writer
+# fetches the club's own page before naming a channel.
+CHIEFS_OTA = "KSHB 41 (NBC), Kansas City"
+
 
 class FetchError(RuntimeError):
     """The feed could not be read. Never conflated with 'nothing to report'."""
@@ -559,6 +567,25 @@ def pick_games(events: "list[dict]", abbr: str, today: date) -> "dict":
     }
 
 
+def _streaming_only(broadcasts: "list[dict]") -> bool:
+    """True when every listed carrier is a national streaming service.
+
+    A game in this shape has no over-the-air channel anywhere in the feed, so
+    "Broadcast: Peacock" is true nationally and incomplete for a reader in
+    either home market. Measured 29DEC26: Chiefs at Chargers carried exactly
+    one broadcast object, type Streaming, market National, media Peacock, while
+    the game also aired on KSHB in Kansas City and KNBC in Los Angeles.
+    """
+    entries = [b for b in broadcasts if (b.get("media") or {}).get("shortName")]
+    if not entries:
+        return False
+    return all(
+        ((b.get("type") or {}).get("shortName") or "").lower() == "streaming"
+        and ((b.get("market") or {}).get("type") or "").lower() == "national"
+        for b in entries
+    )
+
+
 def describe_game(event: dict, abbr: str) -> "dict | None":
     """Flatten one game into the facts a writer needs, all from the payload."""
     side = event_side(event, abbr)
@@ -595,6 +622,7 @@ def describe_game(event: dict, abbr: str) -> "dict | None":
             for b in (comp.get("broadcasts") or [])
             if (b.get("media") or {}).get("shortName")
         ],
+        "streaming_only": _streaming_only(comp.get("broadcasts") or []),
         "links": game_links(event),
     }
 
@@ -1905,6 +1933,15 @@ def render(pack: dict) -> str:
         L.append(f"- **Venue:** {ng['venue']}")
         if ng["broadcasts"]:
             L.append(f"- **Broadcast:** {', '.join(ng['broadcasts'])}")
+        if ng.get("streaming_only"):
+            L.append(f"- **Local carriage:** the feed names only a national streaming "
+                     f"carrier, so it carries no over-the-air channel and that "
+                     f"Broadcast line is not the whole answer for a reader in either "
+                     f"home market. A station that airs the game appears on that "
+                     f"station's page or on the club's own where-to-watch page, never "
+                     f"in this feed: fetch it, cite it, and name no channel the page "
+                     f"does not. The Chiefs' over-the-air affiliate as of December "
+                     f"2026 is {CHIEFS_OTA}.")
         if ng["opponent_record"]:
             L.append(f"- **Opponent record:** {ng['opponent_record']}")
         if ng["links"]:

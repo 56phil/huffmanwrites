@@ -53,7 +53,7 @@ Xavier Worthy missed practice on December 29 with a shoulder injury, and the fee
 
 ## The next game
 
-Kansas City plays at the Los Angeles Chargers on Saturday, January 2, at 7:00 p.m. Central, 5:00 p.m. Pacific at the venue, at SoFi Stadium. The game is on Peacock ([ESPN game page](https://www.espn.com/nfl/game/_/gameId/401873158/chiefs-chargers)).
+Kansas City plays at the Los Angeles Chargers on Saturday, January 2, at 7:00 p.m. Central, 5:00 p.m. Pacific at the venue, at SoFi Stadium. The game streams on Peacock nationally and airs over the air on KSHB 41 in Kansas City and KNBC 4 in Los Angeles, so a Kansas City reader with an antenna needs no subscription ([ESPN game page](https://www.espn.com/nfl/game/_/gameId/401873158/chiefs-chargers); [Where to Watch: Chargers vs. Chiefs Week 17](https://www.chargers.com/news/chiefs-week-17-peacock-where-to-watch-listen-livestream)).
 
 The Chargers are 3-12 and 0-7 at home. Their last five: a 35-10 loss to New England, a 20-12 loss at Tampa Bay, a 41-18 win at Las Vegas, a 31-21 loss to San Francisco, and a 22-20 win at Miami. Left tackle Rashawn Slater, cornerback Deane Leonard and defensive tackle Teair Tart are on injured reserve.
 
@@ -87,6 +87,8 @@ Those are the venues' prices and not a forecast this site makes. What they say p
 - [Chiefs DE Ashton Gillotte emerging as newest star on defense](https://www.espn.com/nfl/story/_/id/50913760/chiefs-defense-gillotte-stars-sacks-win-49ers), Nate Taylor, ESPN, December 29, 2026.
 - [Chiefs bring back S Justin Reid, add veteran to practice squad](https://www.espn.com/nfl/story/_/id/50911893/chiefs-bring-back-s-justin-reid-add-veteran-practice-squad), ESPN, December 29, 2026.
 - [Chiefs vs. Chargers (Jan 2, 2027)](https://www.espn.com/nfl/game/_/gameId/401873158/chiefs-chargers), ESPN.
+- [Where to Watch: Chargers vs. Chiefs Week 17](https://www.chargers.com/news/chiefs-week-17-peacock-where-to-watch-listen-livestream), Los Angeles Chargers, December 28, 2026.
+- [Chiefs vs Chargers Week 17 game flexed to Saturday, Jan. 2](https://www.kshb.com/sports/football/chiefs/chiefs-vs-chargers-week-17-game-flexed-to-saturday-jan-2), KSHB 41 Kansas City.
 - [Seven things Solak thinks entering NFL Week 17](https://www.espn.com/nfl/story/_/id/50902966/week-17-seven-things-solak-thinks-bowers-chiefs-bears), ESPN, December 29, 2026.
 - Standings, schedules, season statistics, injury reports and odds from the ESPN NFL API. Market prices from Kalshi's public trade API, read December 29, 2026.
 

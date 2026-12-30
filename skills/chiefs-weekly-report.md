@@ -75,6 +75,14 @@ dated sections** — ESPN's phase calendar from today forward, and the NFL's own
 key-dates list with each date, its label and its detail — which are the dated
 material the off-season format is built on.
 
+**When the feed carries only a national streaming service** the pack prints a
+`Local carriage` line saying exactly that, because the league feed has no field
+for the over-the-air station that airs a streaming exclusive in the two clubs'
+home markets. Measured 29DEC26: the record for Chiefs at Chargers named
+`Peacock` alone, and the game also aired on KSHB 41 in Kansas City and KNBC 4
+in Los Angeles. Fetch the club's own where-to-watch page, cite it beside the
+pack's carrier, and name no channel a fetched page does not.
+
 - `--json` for the same data structured, if you want to pull specific fields.
 - `--season-state` prints only the league phase.
 - `--today YYYY-MM-DD` evaluates a past date (for testing).
