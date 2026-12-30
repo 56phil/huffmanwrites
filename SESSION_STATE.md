@@ -12,6 +12,19 @@
 
 ---
 
+### Content — 29DEC26 — Published the December ninety-days installments
+
+Both halves of the December window, written by `com.huffmanwrites.ninety-days-report` at 07:14 and published by hand the same afternoon once every gate had been run over them rather than reported by the writer.
+
+- **Published** `content/posts/investing/bond-market-ninety-days-2026-12-29.md` — "The Bond Market's Next Ninety Days: March 29, and the Frame Lifted Whole", 4374 words whole-file, and `content/posts/investing/sp500-next-ninety-days-2026-12-29.md` — "The S&P 500's Next Ninety Days: March 29, and the Bridge on Borrowed Gold", 3526 words whole-file. Both `draft: false`, dated `2026-12-29T07:00:00-06:00`, with plates 206 and 207.
+- **The finding, in one line each:** the curve lifted whole (every maturity from one year out up eleven to thirteen basis points, 2s10s unchanged at 19) because the December hike repriced the level and not the shape; and the index made a 7.8% run in seven sessions with Nvidia at a yearly low, cutting its earnings-yield cushion over the ten-year from 94 to about 70 basis points.
+- **The gallery rows were in the wrong place and were moved.** The runner appended both cards after the November pair, mid-file, which is where the series' older cards sit. `data/gallery.yml` is insertion-ordered and `layouts/_default/gallery.html` reverses it, so a card in the middle renders in the middle: the pair now sits at the end of the file, which is where the newest card belongs and where 1179cae put the one before it. The file holds 205 entries, so `content/gallery/page/18.md` was needed and is committed with them.
+- **Verified after the last edit, not by the writer:** six offline gates over both files (`check-emdashes`, `check-prepositions`, `check-hero-paths`, `check-quotes`), the corpus gates (`check-content-frontmatter`, `check-report-frontmatter --corpus`, `check-series-posts`, `check-taxonomy-titles`, `check-primary-sources --check`, `check-gallery-pages`), both builds, and `check-render-integrity` over 984 built pages. Every one passed. **The online sweep was read, not assumed green:** the bond piece cited 24 links, of which 19 resolved and 5 returned 403 from `bls.gov`, which refuses an automated client; the S&P piece cited 22, of which 17 resolved, 4 the same BLS wall, and `fred.stlouisfed.org/series/VIXCLS` timed out. A wall and a timeout are claims about the checker, so both are recorded as unverified here rather than as passed, and nothing was published on the strength of a page that could not be read.
+- **One source worth naming because it looks invented and is not:** the coupon-size paragraph cites `gov.house`, which answers 200 with the article's own title, "Treasury holds coupon sizes, moves the 7-year note to a quarterly cycle". It is fetched, and the Treasury's own `sb0678` statement is cited beside it.
+- **SimpleBrain mirror:** `scripts/mirror-post.sh` on both pieces after the pages answered.
+
+---
+
 ### Ops — 29DEC26 — Re-pinned Hugo to 0.173.2, which had been failing every deploy
 
 Homebrew relinked `hugo` to v0.173.2 at 11:44 CST on 28DEC26 (Cellar birth 27DEC 08:59, BuildDate 2026-12-27). The workflow asserts the runner's own binary against `HUGO_VERSION`, which still said 0.173.0, so every deploy from 17:44Z on 28DEC26 failed at that step — measured on run 52516943438, with no green run between — and the 29DEC26 SITREP, the next push, reached `main` with no page a reader could open. The daily-sitrep run exited 1 at 06:12 for that reason and its log records the deploy's failure rather than a gate's; its mirror step had already succeeded, so the vault has the piece.
