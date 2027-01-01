@@ -12,6 +12,18 @@
 
 ---
 
+### Essays — 01JAN27 — Published the Running Bill, "The Remittance"
+
+Thursday's draft, `content/posts/essays/running-bill-2027-01-01.md`, read against its sources and published by hand at 13:15 CT, four hours after its own dateline. 1,414 words, series plate `178-running-bill`.
+
+- **The piece.** The executive order of 30DEC26 prohibiting every payment and transfer to Somalia by any United States person, wherever located; the general license that keeps the commercial channel open until 12:01 a.m. Eastern on 3 March, which is 63 days; the `$3.13bn` in remittances against 24 percent of GDP; and the IEEPA narrowness the Court established in February now reaching a wire between two private people rather than a duty on a shipment.
+- **Two corrections were made at publication, and both are the kind a gate cannot catch.** The draft carried "Most of that money comes from the Gulf and Europe," which no cited page says; the central bank's report gives the total and Al Jazeera records that the American share was unclearly known, so the sentence was cut and the next one left to carry the point. And the Mogadishu quotation was attributed to Al Jazeera when the page attributes it to Mohamed Said speaking to The Associated Press, which the agency carries; the byline is now AP's, the citation still Al Jazeera's, and the Sources entry says so.
+- **One clause was tightened for accuracy.** The draft said Kenya traced the thirteen accounts "with Interpol"; the order says Kenya acted "in partnership with Interpol and United States financial crime enforcement agencies," and the sentence now says both. The rhetorical point it serves — that the government had a narrower instrument available and reached for the wider one — survives unchanged.
+- **What was checked, and by what.** `check-column-quotes.py` 5 of 5 quotations read back against their cited pages, 0 unverifiable; `check-draft-freshness.py` 8 source lines, 10 inline markers, 2 date-bound figures re-derived from Treasury, 8 of 8 links live with matching titles, FRESH; `check-report-frontmatter.py --file --hero-plate 178-running-bill` publishable; em-dashes 0; sentence-final prepositions 0; production build clean at 813 pages. The two White House documents and the Al Jazeera report were read in full here rather than trusted to the draft, which is where the two corrections came from.
+- **The bill.** Debt `$36.218tn` on 21JAN25 against `$40.899tn` on 29DEC26, or `$4.68tn` added; duties refunded under the struck-down tariff `$86.3bn` as of 31JUL26. Next installment Friday 08JAN27, drafted Thursday 07JAN27 at 08:00.
+
+---
+
 ### Essays — 01JAN27 — Published "The Effective Date"
 
 Philip, 01JAN27: "Publish an essay about what we can expect from 2027." Published `content/posts/essays/the-effective-date.md`, 2,430 words whole-file, plate `208-the-effective-date_*`.
