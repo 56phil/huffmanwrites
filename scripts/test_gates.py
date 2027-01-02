@@ -9302,6 +9302,39 @@ class TestPullRequestsAreChecked(unittest.TestCase):
                       "every run shares one group, so a PR push can cancel a live deploy")
         self.assertIn("cancel-in-progress: true", block)
 
+    def test_a_fork_pull_request_never_runs_on_the_mac_itself(self):
+        """The build runs as this machine's user, so a fork cannot reach it.
+
+        Measured 02JAN27: the repository is public, the runner is this Mac, and
+        the first code executed after checkout is `scripts/test_gates.py` from
+        the pull request's own head. GitHub's default approval policy releases a
+        returning contributor's second pull request without a prompt, so anyone
+        who had once had a harmless PR approved could run arbitrary Python as
+        the user that owns `~/.secrets` and the login keychain. Nothing had
+        happened — zero forks, and all 124 pull requests opened by `56phil` —
+        which is the state this test holds in place.
+        """
+        split = self.text.find("\n  deploy:")
+        self.assertGreater(split, 0, "the deploy job is gone")
+        i = self.text.find("\n  build:")
+        self.assertGreater(i, 0, "the build job is gone")
+        block = " ".join(self.text[i:split].split())
+        self.assertIn("self-hosted", block)
+        self.assertIn(
+            "github.event.pull_request.head.repo.full_name == github.repository",
+            block,
+            "a fork's pull request would run its own scripts/test_gates.py on the "
+            "runner machine, as the user that owns ~/.secrets and the keychain",
+        )
+
+    def test_no_trigger_hands_a_fork_the_base_repository(self):
+        # `pull_request_target` is the tempting repair for the guard above and
+        # the worse failure: it runs in the base repository's context, with its
+        # secrets and a write token, on code the fork wrote. `workflow_run` has
+        # the same shape one level removed.
+        self.assertNotRegex(self.text, r"(?m)^\s*(pull_request_target|workflow_run):",
+                            "a trigger runs untrusted code with this repository's secrets")
+
 
 # --------------------------------------------------------------------------
 # Fork hygiene: the switches are off by default, so the job has to be right.

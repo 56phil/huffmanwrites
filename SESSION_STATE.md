@@ -12,6 +12,17 @@
 
 ---
 
+### Ops — 02JAN27 — Closed the public repository's self-hosted runner to fork pull requests
+
+An audit of this machine for spyware found none, and found something worse than the module it was looking for: `hugo.yml` built pull requests on `[self-hosted, macOS, huffmanwrites]` in a **public** repository. Checkout takes the PR head, and the first thing executed there is `scripts/test_gates.py` from that head, so a fork's pull request was remote code execution as `prh`, with `~/.secrets` (0600, same user) and the unlocked login keychain in reach. GitHub's default approval policy, `first_time_contributors`, releases a returning contributor's second PR without a prompt, so one approved harmless PR was the whole barrier. `56phil/SudokuDLX` had the identical shape, and its comment claimed the settings held forks for approval while the setting said otherwise.
+
+- **The guard is in the job, not the settings.** `if:` admits only `github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository`, in both repositories. The setting was raised to `all_external_contributors` in both as a second layer, read back to confirm rather than assumed. A fork PR now reports a skipped job and gets no gate; the alternative is what GitHub says not to do with a public repo and a self-hosted runner.
+- **Measured before changing anything:** `forks_count` 0, and all 124 pull requests in this repository opened by `56phil`. The exposure was latent, which is why the fix costs nothing today.
+- **Pinned by test:** `test_a_fork_pull_request_never_runs_on_the_mac_itself` and `test_no_trigger_hands_a_fork_the_base_repository` in `TestPullRequestsAreChecked`, because `pull_request_target` is the repair that looks right and is worse.
+- **Not fixed here, and named so it is not lost:** `rtk` 1.4.0 sits on the PreToolUse hook and returns `permissionDecision: allow` for anything it rewrites, including `cat ~/.secrets` and a `--data-binary @~/.secrets` POST; Ollama listens on `*:11434`; a stale `ai.openclaw.gateway.plist` and a failing `homebrew.mxcl.omlx` remain installed.
+
+---
+
 ### Essays — 01JAN27 — Published the Running Bill, "The Remittance"
 
 Thursday's draft, `content/posts/essays/running-bill-2027-01-01.md`, read against its sources and published by hand at 13:15 CT, four hours after its own dateline. 1,414 words, series plate `178-running-bill`.

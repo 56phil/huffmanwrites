@@ -81,6 +81,21 @@ jobs:
   # wakes rather than at the hour, so a future-dated page is published by the
   # next push, as the schedule comment already assumes.
   build:
+    # Untrusted code never reaches this machine. The job runs on the Mac itself,
+    # as the account that owns `~/.secrets`, the login keychain and the vault,
+    # and its first act after checkout is to execute `scripts/test_gates.py`
+    # from whatever ref the event carries. For a fork's pull request that is
+    # remote code execution wearing a check's clothes. Measured 02JAN27: the
+    # repository is public, the fork count is 0, and every pull request ever
+    # opened came from `56phil`, so nothing had happened yet and this guard
+    # costs nothing today. A fork PR now gets a skipped job and no gate at all;
+    # the alternative is what GitHub tells you not to do with a public
+    # repository and a self-hosted runner. Do not "fix" this with
+    # `pull_request_target`, which hands a fork the base repository's secrets
+    # and its write token — the worst of the three options.
+    if: >-
+      github.event_name != 'pull_request' ||
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: [self-hosted, macOS, huffmanwrites]
     env:
       HUGO_VERSION: 0.173.2
