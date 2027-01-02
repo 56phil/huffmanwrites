@@ -90,7 +90,7 @@ claude -p "$PROMPT" \
   -n "repair-plan-$(date '+%Y-%m-%d')" \
   --permission-mode acceptEdits \
   --append-system-prompt "$WRITER_SAFETY_PROMPT" \
-  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./future-pieces/**),Edit(./future-pieces/**),Write(//tmp/**),Write(//var/folders/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(pdftotext *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*),Bash(python3 scripts/check-links.py*),Bash(git -C $REPO status *),Bash(git -C $REPO diff *)" \
+  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Edit(./future-pieces/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(pdftotext *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*),Bash(python3 scripts/check-links.py*),Bash(git -C $REPO status *),Bash(git -C $REPO diff *)" \
   >> "$OUT_LOG" 2>> "$ERR_LOG"
 RC=$?
 set -e

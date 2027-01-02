@@ -119,7 +119,7 @@ claude -p "$PROMPT" \
   -n "ninety-days-report-$(date '+%Y-%m-%d')" \
   --permission-mode acceptEdits \
   --append-system-prompt "$WRITER_SAFETY_PROMPT" \
-  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./content/posts/investing/**),Edit(./content/posts/investing/**),Write(//tmp/**),Write(//var/folders/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/hero-image.py*),Bash(python3 scripts/grade-hero-navy.py*),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*)" \
+  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Edit(./content/posts/investing/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/hero-image.py*),Bash(python3 scripts/grade-hero-navy.py*),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*)" \
   >> "$OUT_LOG" 2>> "$ERR_LOG"
 RC=$?
 set -e

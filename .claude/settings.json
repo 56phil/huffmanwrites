@@ -42,6 +42,7 @@
       "Edit(~/.gnupg/**)",
       "Edit(~/.config/**)",
       "Edit(~/.claude/**)",
+      "Edit(~/.ollama/**)",
       "Edit(~/.local/bin/**)",
       "Edit(~/bin/**)",
       "Edit(~/Library/LaunchAgents/**)",
@@ -49,7 +50,8 @@
       "Edit(~/.zshrc)",
       "Edit(~/.zprofile)",
       "Edit(~/.zshenv)",
-      "Edit(~/.bashrc)"
+      "Edit(~/.bashrc)",
+      "Edit(~/.netrc)"
     ]
   }
 }

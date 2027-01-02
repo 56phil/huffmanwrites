@@ -88,7 +88,7 @@ claude -p "$PROMPT" \
   -n "digest-assembly-$TARGET" \
   --permission-mode acceptEdits \
   --append-system-prompt "$WRITER_SAFETY_PROMPT" \
-  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./pending/**),Edit(./pending/**),Write(//tmp/**),Write(//var/folders/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*),Bash(python3 scripts/hero-image.py*),Bash(python3 scripts/grade-hero-navy.py*)" \
+  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Edit(./pending/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*),Bash(python3 scripts/hero-image.py*),Bash(python3 scripts/grade-hero-navy.py*)" \
   2>> "$ERR_LOG" | tee -a "$OUT_LOG" > "$WRITER_OUT"
 WRC=$?
 set -e

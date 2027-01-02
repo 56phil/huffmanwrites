@@ -134,7 +134,7 @@ claude -p "$PROMPT" \
   -n "digest-reflection-$TARGET" \
   --permission-mode acceptEdits \
   --append-system-prompt "$WRITER_SAFETY_PROMPT" \
-  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(./pending/**),Edit(./pending/**),Write(./static/img/articles/**),Write(//tmp/**),Write(//var/folders/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*),Bash(python3 scripts/hero-image.py*),Bash(python3 scripts/grade-hero-navy.py*)" \
+  --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Edit(./pending/**),Glob(./**),Grep(./**),WebSearch,WebFetch,Bash(date *),Bash(mkdir *),Bash(python3 scripts/check-emdashes.py*),Bash(python3 scripts/check-prepositions.py*),Bash(python3 scripts/hero-image.py*),Bash(python3 scripts/grade-hero-navy.py*)" \
   >> "$OUT_LOG" 2>> "$ERR_LOG"
 WRC=$?
 set -e

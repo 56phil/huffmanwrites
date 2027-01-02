@@ -131,7 +131,7 @@ if [ "$APPLIED" -ne 1 ]; then
       -n "reading-list-cycle-$TARGET" \
       --permission-mode acceptEdits \
       --append-system-prompt "$WRITER_SAFETY_PROMPT" \
-      --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Write(//tmp/**),Write(//var/folders/**),Edit(//var/folders/**),Glob(./**),Grep(./**)" \
+      --allowedTools "Read(./**),Read(//tmp/**),Read(//private/tmp/**),Read(//var/folders/**),Read(//private/var/folders/**),Edit(//var/folders/**),Glob(./**),Grep(./**)" \
       >> "$OUT_LOG" 2>> "$ERR_LOG"
     RC=$?
     set -e

@@ -4673,20 +4673,20 @@ class TestRunnerSandbox(unittest.TestCase):
     # SITREP and the digest may write a draft, and neither may write the other's
     # page or the scripts that publish it.
     OUTPUTS = {
-        "chiefs-weekly-report-runner.sh": "Write(./content/posts/sports/**)",
-        "daily-sitrep-runner.sh": "Write(./content/posts/sitrep/**)",
-        "docket-weekly-report-runner.sh": "Write(./content/posts/essays/**)",
-        "senate-report-runner.sh": "Write(./content/posts/essays/**)",
-        "weekly-satire-runner.sh": "Write(./content/posts/essays/**)",
-        "running-bill-draft-runner.sh": "Write(./content/posts/essays/**)",
-        "ground-stop-conclusion-release-runner.sh": "Write(./content/posts/essays/**)",
-        "musk-money-report-runner.sh": "Write(./content/posts/civics/**)",
-        "ninety-days-report-runner.sh": "Write(./content/posts/investing/**)",
-        "repair-plan-runner.sh": "Write(./future-pieces/**)",
-        "digest-reflection-runner.sh": "Write(./pending/**)",
-        "digest-assembly-runner.sh": "Write(./pending/**)",
-        "wiki-check-runner.sh": "Write(./wiki/**)",
-        "reading-list-cycle-runner.sh": "Write(//var/folders/**)",
+        "chiefs-weekly-report-runner.sh": "Edit(./content/posts/sports/**)",
+        "daily-sitrep-runner.sh": "Edit(./content/posts/sitrep/**)",
+        "docket-weekly-report-runner.sh": "Edit(./content/posts/essays/**)",
+        "senate-report-runner.sh": "Edit(./content/posts/essays/**)",
+        "weekly-satire-runner.sh": "Edit(./content/posts/essays/**)",
+        "running-bill-draft-runner.sh": "Edit(./content/posts/essays/**)",
+        "ground-stop-conclusion-release-runner.sh": "Edit(./content/posts/essays/**)",
+        "musk-money-report-runner.sh": "Edit(./content/posts/civics/**)",
+        "ninety-days-report-runner.sh": "Edit(./content/posts/investing/**)",
+        "repair-plan-runner.sh": "Edit(./future-pieces/**)",
+        "digest-reflection-runner.sh": "Edit(./pending/**)",
+        "digest-assembly-runner.sh": "Edit(./pending/**)",
+        "wiki-check-runner.sh": "Edit(./wiki/**)",
+        "reading-list-cycle-runner.sh": "Edit(//var/folders/**)",
     }
 
     def grants(self):
@@ -4787,21 +4787,33 @@ class TestRunnerSandbox(unittest.TestCase):
                 self.assertNotIn("Bash(diff *),", grant)
                 self.assertNotIn("Bash(diff *)\"", grant)
 
-    def test_no_grant_leaves_write_or_edit_whole_system(self):
-        # An unscoped Write is persistence: `~/.zshrc` and
+    def test_no_grant_leaves_edit_whole_system(self):
+        # An unscoped file write is persistence: `~/.zshrc` and
         # `~/Library/LaunchAgents/*.plist` both outlive the run and execute
         # later, with the keychain unlocked and no gate in the path.
+        #
+        # The rule form is `Edit(...)` and not `Write(...)`, and that is a
+        # measurement rather than a preference. Claude Code prints, once per
+        # rule per session, "Write(<path>) is not matched by file permission
+        # checks — only Edit(path) rules are (Edit rules cover all file-editing
+        # tools)". Every runner carried three or four inert `Write(...)` grants
+        # for that reason, two of which had no `Edit` twin at all and named
+        # temp roots no brief ever wrote to, and the twenty warnings they
+        # produced per run were the lines the 02JAN27 OAuth failure had to be
+        # read out of. Do not add `Write(...)` back to a grant.
         for name, grant in self.grants():
             with self.subTest(runner=name):
-                for tool in ("Write", "Edit"):
-                    self.assertNotRegex(grant, rf"(?:^|,){tool}(?:,|$)",
-                                        f"{name} grants a bare {tool}")
-                    paths = re.findall(rf"{tool}\(([^)]*)\)", grant)
-                    self.assertTrue(paths, f"{name} grants no {tool} rule")
-                    for path in paths:
-                        self.assertTrue(
-                            path.startswith("./") or path in self.TEMP,
-                            f"{name} writes {path}, outside the project and temp")
+                self.assertNotRegex(grant, r"(?:^|,)Edit(?:,|$)",
+                                    f"{name} grants a bare Edit")
+                paths = re.findall(r"Edit\(([^)]*)\)", grant)
+                self.assertTrue(paths, f"{name} grants no Edit rule")
+                for path in paths:
+                    self.assertTrue(
+                        path.startswith("./") or path in self.TEMP,
+                        f"{name} writes {path}, outside the project and temp")
+                self.assertNotIn("Write(", grant,
+                                 f"{name} carries a Write(...) rule, which no "
+                                 f"file permission check matches")
 
     def test_each_writer_can_still_write_where_its_brief_delivers(self):
         # The confinement is only worth having if the delivery path survives it,
@@ -13375,7 +13387,10 @@ class TestDigestReflection(unittest.TestCase):
     def test_the_runner_makes_the_plate_and_checks_it(self):
         text = (SCRIPTS / "digest-reflection-runner.sh").read_text(encoding="utf-8")
         grant = re.search(r'--allowedTools "([^"]+)"', text).group(1)
-        self.assertIn("Write(./static/img/articles/**)", grant)
+        self.assertIn("Edit(./pending/**)", grant)
+        self.assertNotIn("Write(", grant,
+                         "a Write(...) grant is inert; the plate files are made "
+                         "by hero-image.py through Bash, not the Write tool")
         self.assertIn("Bash(python3 scripts/hero-image.py*)", grant)
         self.assertIn("Bash(python3 scripts/grade-hero-navy.py*)", grant)
         code = "\n".join(ln for ln in text.splitlines()
